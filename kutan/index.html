@@ -3801,6 +3801,18 @@ const TANGO_GUN = ['加佐郡', '与謝郡', '丹波郡', '竹野郡', '熊野�
 const WAKASA_GUN = ['遠敷郡', '三方郡', '大飯郡'];
 const KOSEI_GUN = ['高島郡', '滋賀郡'];
 const YAMASHIRO_GUN = ['愛宕郡', '葛野郡', '乙訓郡', '紀伊郡', '宇治郡', '久世郡', '綴喜郡', '相楽郡'];
+/* 崩御・薨去の鳴物停止・普請停止、即位礼などの祝いで商いが一時動く(土地:商い → 倍率) */
+const MOURN_TENSHI = {'kyo:kashi':.85,'kyo:sake':.88,'kyo:gofuku':.9,'kyo:zaimoku':.9};
+const MOURN_IN = {'kyo:kashi':.9,'kyo:sake':.93,'kyo:gofuku':.93};
+const MOURN_NYOIN = {'kyo:kashi':.93,'kyo:gofuku':.95};
+const MOURN_SHOGUN = {'edo:kashi':.85,'edo:sake':.88,'edo:gofuku':.9,'edo:zaimoku':.9,'*:kashi':.96};
+const CELEB_KYO = {'kyo:kashi':1.12,'kyo:gofuku':1.1,'kyo:sake':1.05};
+const CELEB_EDO = {'edo:kashi':1.1,'edo:gofuku':1.08};
+const NOTE_MK = '鳴物停止・普請停止の触れが出て、京の菓子・酒・呉服の商いがしばし冷える';
+const NOTE_MN = '京で鳴物停止の触れが出て、菓子・呉服の商いがしばし冷える';
+const NOTE_ME = '鳴物停止・普請停止の触れが出て、江戸の菓子・酒・呉服の商いがしばし冷える';
+const NOTE_CK = '祝いに京の菓子・呉服がよく売れる';
+const NOTE_CE = '祝いに江戸の菓子・呉服がよく売れる';
 const HIST = [
   {y:1772,s:0,k:'fire',loc:'edo',p:.45,t:'明和の大火',b:'目黒行人坂から出た火が江戸の町の大半を焼く。'},
   {y:1774,s:2,k:'news',t:'『解体新書』刊行',b:'杉田玄白らが蘭書を訳した『解体新書』を世に出す。蘭学が広まりはじめる。'},
@@ -3903,12 +3915,75 @@ const HIST = [
   {y:1867,s:3,k:'ikki',areas:YAMASHIRO_GUN,loss:2,t:'山城のええじゃないか',b:'踊る人々が「ええじゃないか」と囃しながら富商や庄屋・役人の家に押し入り、酒食や金品を振る舞わせる。'},
   {y:1868,s:1,k:'ikki',areas:['綴喜郡','相楽郡','久世郡','乙訓郡','紀伊郡'],loss:4,t:'明治元年の大水害',b:'大雨で木津川・宇治川・桂川が一度にあふれ、南山城・乙訓の田が壊滅。鳥羽・伏見の戦いの負担も重なり、京都府へ年貢減免と救い米を求める。'},
   {y:1874,s:2,k:'ikki',areas:['綴喜郡','相楽郡','久世郡','乙訓郡','愛宕郡','葛野郡'],loss:3,t:'山城の地租改正紛争',b:'土地の測量と収穫米・地価の査定が重すぎるとして、村々が地価の修正を求めて京都府と長く争う。'},
+  /* 天子様・院・女院 */
+  {y:1770,s:3,k:'news',t:'後桜町天皇の譲位',b:'後桜町天皇が位を譲られ、甥の後桃園天皇が践祚される。'},
+  {y:1771,s:1,k:'mood',mods:CELEB_KYO,note:NOTE_CK,t:'後桃園天皇の即位礼',b:'御所で後桃園天皇の即位礼が行われる。'},
+  {y:1779,s:3,k:'mood',mods:MOURN_TENSHI,note:NOTE_MK,t:'後桃園天皇の崩御',b:'後桃園天皇が二十二歳で崩御される。皇子がなく、閑院宮家から祐宮(のちの光格天皇)が迎えられて践祚される。'},
+  {y:1780,s:3,k:'mood',mods:CELEB_KYO,note:NOTE_CK,t:'光格天皇の即位礼',b:'御所で光格天皇の即位礼が行われる。'},
+  {y:1783,s:3,k:'mood',mods:MOURN_NYOIN,note:NOTE_MN,t:'盛化門院の崩御',b:'後桃園天皇の女御、盛化門院(近衛維子)が崩御される。'},
+  {y:1790,s:0,k:'mood',mods:MOURN_NYOIN,note:NOTE_MN,t:'青綺門院の崩御',b:'桜町天皇の女御で皇太后の青綺門院(二条舎子)が崩御される。'},
+  {y:1795,s:3,k:'mood',mods:MOURN_NYOIN,note:NOTE_MN,t:'恭礼門院の崩御',b:'桃園天皇の女御で後桃園天皇の母、恭礼門院(一条富子)が崩御される。'},
+  {y:1813,s:3,k:'mood',mods:MOURN_IN,note:NOTE_MK,t:'後桜町上皇の崩御',b:'最後の女帝、後桜町上皇が崩御される。'},
+  {y:1817,s:0,k:'news',t:'光格天皇の譲位',b:'光格天皇が位を譲られ、仁孝天皇が践祚される。光格上皇の院政がはじまる。'},
+  {y:1817,s:2,k:'mood',mods:CELEB_KYO,note:NOTE_CK,t:'仁孝天皇の即位礼',b:'御所で仁孝天皇の即位礼が行われる。'},
+  {y:1823,s:1,k:'mood',mods:MOURN_NYOIN,note:NOTE_MN,t:'新皇嘉門院の崩御',b:'仁孝天皇の女御、新皇嘉門院(鷹司繋子)が崩御される。'},
+  {y:1840,s:3,k:'mood',mods:MOURN_IN,note:NOTE_MK,t:'光格上皇の崩御',b:'光格上皇が崩御される。'},
+  {y:1846,s:0,k:'mood',mods:MOURN_TENSHI,note:NOTE_MK,t:'仁孝天皇の崩御',b:'仁孝天皇が崩御され、孝明天皇が践祚される。'},
+  {y:1846,s:1,k:'mood',mods:MOURN_NYOIN,note:NOTE_MN,t:'新清和院の崩御',b:'光格天皇の中宮で皇太后の新清和院(欣子内親王)が崩御される。'},
+  {y:1847,s:2,k:'mood',mods:CELEB_KYO,note:NOTE_CK,t:'孝明天皇の即位礼',b:'御所で孝明天皇の即位礼が行われる。'},
+  {y:1847,s:3,k:'mood',mods:MOURN_NYOIN,note:NOTE_MN,t:'新朔平門院の崩御',b:'仁孝天皇の女御で皇太后の新朔平門院(鷹司祺子)が崩御される。'},
+  {y:1866,s:3,k:'mood',mods:MOURN_TENSHI,note:NOTE_MK,t:'孝明天皇の崩御',b:'公武合体を望まれた孝明天皇が、三十六歳で崩御される。'},
+  {y:1867,s:0,k:'news',t:'明治天皇の践祚',b:'十六歳の睦仁親王(明治天皇)が践祚される。'},
+  {y:1868,s:2,k:'mood',mods:CELEB_KYO,note:NOTE_CK,t:'明治天皇の即位礼',b:'御所で明治天皇の即位礼が行われる。'},
+  /* 公方様(将軍)の代替わり */
+  {y:1786,s:2,k:'mood',mods:MOURN_SHOGUN,note:NOTE_ME,t:'将軍家治の薨去',b:'十代将軍徳川家治が薨去される。'},
+  {y:1787,s:1,k:'mood',mods:CELEB_EDO,note:NOTE_CE,t:'家斉の将軍宣下',b:'一橋家から入った十五歳の徳川家斉が、十一代将軍となる。'},
+  {y:1837,s:2,k:'news',t:'家慶の将軍宣下',b:'家斉が将軍を退いて大御所となり、徳川家慶が十二代将軍となる。'},
+  {y:1841,s:0,k:'mood',mods:MOURN_SHOGUN,note:NOTE_ME,t:'大御所家斉の薨去',b:'五十年にわたり将軍を務めた大御所徳川家斉が薨去される。'},
+  {y:1853,s:1,k:'mood',mods:MOURN_SHOGUN,note:NOTE_ME,t:'将軍家慶の薨去',b:'黒船の来航からまもなく、十二代将軍徳川家慶が薨去される。'},
+  {y:1853,s:3,k:'news',t:'家定の将軍宣下',b:'徳川家定が十三代将軍となる。'},
+  {y:1858,s:2,k:'mood',mods:MOURN_SHOGUN,note:NOTE_ME,t:'将軍家定の薨去',b:'十三代将軍徳川家定が薨去される。跡継ぎをめぐって一橋派と南紀派が争った末、紀州の慶福が継ぐ。'},
+  {y:1858,s:3,k:'news',t:'家茂の将軍宣下・安政の大獄',b:'紀州の慶福が家茂と名を改めて十四代将軍となる。大老井伊直弼は条約や継嗣に異を唱えた者を厳しく罰する(安政の大獄)。'},
+  {y:1862,s:0,k:'news',t:'和宮の降嫁',b:'孝明天皇の妹、和宮が将軍家茂に嫁がれる(公武合体)。'},
+  {y:1863,s:0,k:'mood',mods:CELEB_KYO,note:'将軍の供回りで京の町がにぎわう',t:'将軍家茂の上洛',b:'将軍家茂が、三代家光以来二百二十九年ぶりに京へ上る。'},
+  {y:1866,s:2,k:'mood',mods:{...MOURN_SHOGUN,'osaka:kashi':.88,'osaka:sake':.9},note:NOTE_ME,t:'将軍家茂の薨去',b:'長州征伐のさなか、将軍家茂が大坂城で二十一歳で薨去される。'},
+  {y:1866,s:3,k:'news',t:'慶喜の将軍宣下',b:'一橋慶喜が十五代将軍となる。'},
+  /* 参勤交代・幕政 */
+  {y:1788,s:1,k:'news',t:'諸国巡見使の御通行',b:'新しい公方さまの代替わりにあたり、諸国の政や民の暮らしを見て回る巡見使が、御公儀から遣わされた。'},
+  {y:1838,s:1,k:'news',t:'諸国巡見使の御通行',b:'家慶公の代替わりにあたり、御公儀から諸国へ巡見使が遣わされた。'},
+  {y:1772,s:0,k:'news',t:'田沼意次、老中となる',b:'側用人の田沼意次が老中に進む。株仲間を広く認め、運上・冥加金を取り立てる商いを重んじる政が続く。'},
+  {y:1793,s:2,k:'news',t:'松平定信の退任',b:'寛政の改革を進めた老中松平定信が退く。'},
+  {y:1808,s:2,k:'news',t:'フェートン号事件',b:'英国の軍艦が長崎に押し入り、長崎奉行が責めを負って自害する。'},
+  {y:1825,s:0,k:'news',t:'異国船打払令',b:'近海に来る異国船は、ためらわず打ち払えと公儀が命じる。'},
+  {y:1828,s:2,k:'news',t:'シーボルト事件',b:'蘭館医シーボルトが国禁の日本地図を持ち出そうとしたことが露見する。'},
+  {y:1839,s:1,k:'news',t:'蛮社の獄',b:'公儀の異国船への応じ方を批判した渡辺崋山・高野長英らが罰せられる。'},
+  {y:1843,s:2,k:'news',t:'水野忠邦の失脚',b:'上知令が大名・旗本の反発を受け、天保の改革を進めた老中水野忠邦が退けられる。'},
+  {y:1862,s:2,k:'mood',mods:{'edo:kashi':.9,'edo:gofuku':.88,'edo:sake':.93},len:4,note:'大名屋敷の人が国へ帰り、江戸の上物の商いが細る',t:'文久の改革・参勤交代の緩和',b:'参勤交代を三年に一度に緩め、江戸に置かれていた大名の妻子の帰国を許す。'},
+  /* 幕末・維新の京・伏見 */
+  {y:1862,s:1,k:'news',t:'寺田屋騒動',b:'伏見の船宿寺田屋で、島津久光の命により薩摩の尊攘派が討たれる。'},
+  {y:1863,s:2,k:'news',t:'八月十八日の政変・天誅組の変',b:'会津・薩摩が長州勢と尊攘派の公家を京から追う。大和では天誅組が五条の代官所を襲う。'},
+  {y:1864,s:1,k:'news',t:'池田屋事件',b:'京三条の旅籠池田屋に集まった尊攘派の志士を、新選組が襲う。'},
+  {y:1866,s:0,k:'news',t:'薩長同盟・寺田屋遭難',b:'京で薩摩と長州が手を結ぶ。伏見の寺田屋では坂本龍馬が伏見奉行所の捕り方に襲われ、からくも逃れる。'},
+  {y:1867,s:3,k:'news',t:'坂本龍馬の暗殺・王政復古の大号令',b:'京の近江屋で坂本龍馬と中岡慎太郎が討たれる。十二月九日、王政復古の大号令が下り、幕府は廃される。'},
+  {y:1868,s:0,k:'fire',loc:'fushimi',p:.55,heavy:1,t:'鳥羽・伏見の戦い',b:'旧幕府の軍と薩摩・長州の軍が鳥羽と伏見で戦い、伏見の町の多くが戦火で焼ける。'},
+  {y:1868,s:0,k:'news',t:'五箇条の御誓文・神仏分離令',b:'新政府が五箇条の御誓文を示す。神と仏を分ける令が出て、各地で寺の仏具や堂が壊される騒ぎも起こる。'},
+  {y:1869,s:1,k:'news',t:'版籍奉還',b:'諸藩の大名が領地と領民を朝廷に返し、知藩事となる。'},
+  {y:1872,s:3,k:'news',t:'太陽暦への改暦',b:'明治五年十二月三日を明治六年一月一日とし、太陽暦に改める。'},
+  {y:1873,s:0,k:'news',t:'徴兵令',b:'満二十歳の男子に兵役を課す徴兵令が出る。'},
+  {y:1876,s:0,k:'news',t:'廃刀令・秩禄処分',b:'士族の帯刀が禁じられ、家禄も公債に替えて打ち切られる。'},
 ];
 function histEvents(s) {
   const ik = [];
   for (const h of HIST) if (h.y === s.year && h.s === s.season) { if (h.k === 'ikki') ik.push(h); else applyHist(s, h); }
   if (ik.length) applyIkki(s, ik);
+  /* 参勤交代:毎年夏、大名行列の通る宿場町がにぎわう。文久の改革(1862)ののちは三年に一度、維新で終わる */
+  if (s.season === 1 && s.year < 1868 && (s.year < 1862 || s.year % 3 === 1)) {
+    const t = turnOf(s);
+    for (const loc of SANKIN_TOWNS) for (const [ty, m] of [['kashi', 1.08], ['sake', 1.05], ['umatoi', 1.15]]) if (!s.booms[loc + ':' + ty]) s.booms[loc + ':' + ty] = { until: t, mult: m };
+    if (s.stores.some(x => SANKIN_TOWNS.includes(x.loc))) log(s, '参勤交代の大名行列が街道の宿場を通り、宿場町の菓子・酒・馬の商いがにぎわう。', 'ev');
+  }
 }
+const SANKIN_TOWNS = ['kameyama', 'sonobe', 'fukuchiyama', 'sasayama', 'hikami', 'ayabe', 'obama', 'otsu', 'fushimi'];
 /* 同じ季の一揆・騒動はまとめて一つの知らせにする。村の信が下がり、当家が庄屋の村があれば施米するか選ぶ */
 function applyIkki(s, list) {
   const lines = [], mine = new Set(), towns = new Set();
@@ -3960,6 +4035,10 @@ function applyHist(s, h) {
     let loss = 0;
     for (const st of s.stores.filter(x => x.type === 'ryogae')) loss += st.scale * 40;
     if (loss) { s.money -= loss; extra.push(`貸付の焦げ付きで${fmtMoney(s, loss)}の損`); }
+  }
+  if (h.k === 'mood') {
+    for (const [key, m] of Object.entries(h.mods)) if (!s.booms[key]) s.booms[key] = { until: t + (h.len || 1), mult: m };
+    if (h.note) extra.push(h.note);
   }
   if (h.k === 'haihan') {
     let loss = 0;
