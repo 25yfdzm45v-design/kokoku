@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="皇國經綸"><meta name="theme-color" content="#181e2c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
-<title>帝國經綸 Ver.73</title>
+<title>帝國經綸 Ver.74</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* 作戰室の机上：鐵紺の地に國防色の罫。金は見出し、朱は戰と裁可印にのみ使ふ */
@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.73</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.74</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -556,9 +556,9 @@ umi:{n:'人口施策',c:{fund:6},d:'出生 +0.3%/年（十季で漸減・上限3
 fer:{n:'資源開發',c:{fund:8,iron:1},d:'毎季 炭+1.5・鐵+1・油+0.5・瓦+0.5・肥料で食+1、人口の伸び↑・税收↑',f:()=>{S.mine=(S.mine||0)+1;lv('fer')}},
 kok:{n:'國土開發',c:{fund:7,coal:1},d:'農業收量 +6%・水力電力 +20・模倣 +2・協調 +1・人口の伸び↑・税收↑（治水・植林・灌漑）',f:()=>{S.fert+=.06;S.elec+=20;S.hyd=(S.hyd||0)+20;up('imi',2);up('kyo',1);lv('kok')}},
 fis:{n:'海洋開發',c:{fund:6,oil:1},d:'漁獲 +3・健康 +2・海底油田と瓦斯田の開發と産出↑・電力 +10・税收↑',f:()=>{S.fish+=.375;S.elec+=10;up('ken',2);lv('fis');S.D.forEach((x,i)=>{const d=DD[i];if(d[4]=='sea'&&S.tech.sea&&rs(d[2]).o==P)x.v=Math.min(1,x.v+.1)})}},
-sav:{n:'貯蓄奬勵',c:{fund:5},d:'貯蓄 +3（國帑と工業成長が增す）',f:()=>up('sav',3),e:()=>S.sav<200},
+sav:{n:'貯蓄奬勵',c:{fund:5},d:'貯蓄 +3（國帑と工業成長が增す）',f:()=>up('sav',3)},
 inf:{n:'情報',c:{fund:6},d:'情報 +5・能力 +2・機密收集で研究點・全分野の伸び率↑（成算・察知・蜂起・講和・撹乱）',f:()=>{up('inf',5);up('nou',2);lv('inf');const v=S.inf*.2*(1+S.imi/300);S.sci+=v;lg('情報活動、機密收集で研究點 +'+Math.round(v))}},
-ika:{n:'醫學研究',c:{fund:7},d:'醫學 +5・健康 +3・能力 +2・死亡率低下で人口の伸び↑（經年で低下せず）',f:()=>{up('ika',5);up('ken',3);up('nou',2);lvP('ika')},e:()=>S.ika<200},
+ika:{n:'醫學研究',c:{fund:7},d:'醫學 +5・健康 +3・能力 +2・死亡率低下で人口の伸び↑（經年で低下せず）',f:()=>{up('ika',5);up('ken',3);up('nou',2);lvP('ika')}},
 yak:{n:'藥品生産',c:{fund:6},d:'醫藥品の産出 毎季 +2・健康 +2・死亡率低下で人口の伸び↑・税收↑',f:()=>{S.phar+=2;up('ken',2);lv('yak')}},
 sei:{n:'総動員',c:{fund:8},d:'民心 +8（協調で增す）・勤勉 +1・信仰 +1・協調 +1・全分野の伸び率↑',f:()=>{lv('sei');up('stab',8*(1+S.kyo/400));up('kin',1);up('fai',1);up('kyo',1)}},
 mu:{n:'軍需生産',c:{fund:8,iron:3},d:'武器彈藥の産出 毎季 +2（工業力に比例、電力を使ふ）',f:()=>S.arms+=2},
@@ -946,9 +946,9 @@ const MRK=new Set(['kin','nou','shun','ken','sav','fai','kyo','imi','inf','ika']
 const PGB={jp:3.3,cn:2.79,us:1.82,su:1.75,fr:1.405,de:1.2,gb:.85};
 const PGA=[[1950,.5,.9],[1970,.3,.7],[1990,.1,.5],[2010,-.2,.2],[2021,-.3,.1]];
 function pgEra(y){const A=PGA;if(y<=A[0][0])return[A[0][1],A[0][2]];for(let i=1;i<A.length;i++){const a=A[i-1],b=A[i];if(y<=b[0]){const t=(y-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}}const z=A[A.length-1];return[z[1],z[2]]}
-function pgPI(){const t=S.tech||{},pc=(Math.min(3,L('umi')*.3)+L('com')*.05+.03*(L('kok')+L('yak')+L('hea')+L('ika'))+.02*L('fer')+(t.med?.3:0))/2.5;return cl(.5+.5*Math.min(1,pc)+cl((S.ken-85)*.003+(S.ika-100)*.0006,-.3,.1),0,1.1)}
-function pgTgt(){const b=PGB[P],[lo,hi]=pgEra(S.y+(S.q||0)/4);return Math.min(1.25*b,b*(lo+(hi-lo)*pgPI()))}
-function pgr(fam,u){const b=PGB[P];if(b){const t=pgTgt();let g=S.pgR==null?t:S.pgR;if(u){g+=(t-g)*.2;S.pgR=g}return g-(fam?2.5:0)}const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
+function pgPI(){const t=S.tech||{},pc=(L('com')*.05+.03*(L('kok')+L('yak')+L('hea')+L('ika'))+.02*L('fer')+(t.med?.3:0))/2.5;return cl(.5+.5*Math.min(1,pc)+cl((S.ken-85)*.003+(S.ika-100)*.0006,-.3,.1),0,1.1)}
+function pgTgt(){const b=PGB[P],[lo,hi]=pgEra(S.y+(S.q||0)/4);return Math.min(1.25*b,b*(lo+(hi-lo)*pgPI())+Math.min(3,L('umi')*.3))}
+function pgr(fam,u){const b=PGB[P];if(b){const t=pgTgt();let g=S.pgR==null?t:S.pgR;if(u){g+=(t-g)*.5;S.pgR=g}return g-(fam?2.5:0)}const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
 function homeNi(){S.R.forEach(r=>{if(!r.ni&&r.o==P&&r.or==P&&HSPL.includes(r.id))r.ni=1})}
 /* 舊い保存：新しい地は親の地の所有者・人口比・邦人を引き繼ぐ */
 function splitMig(O){const B=Object.fromEntries(S.R.map(r=>[r.id,r])),RI=Object.fromEntries(RD.map((d,i)=>[d[0],i])),base={};Object.values(SPLIT).forEach(pa=>{if(O[pa])base[pa]=O[pa].p});const k13=!!O.hkd;let ch=0;Object.entries(SPLIT).forEach(([id,pa])=>{if(O[id]||!O[pa])return;const r=B[id],q=B[pa],d=RD[RI[id]];ch=1;const np=Math.min(k13&&!SPR.has(id)?d[3]:d[3]*base[pa]/(SPLIT0[pa]||1),q.p*.9),p0=q.p;r.p=np;q.p=p0-np;r.o=d[2]==RD[RI[pa]][2]?q.o:d[2];r.c=r.o==q.o?q.c:0;if(q.jp){r.jp=q.jp*np/p0;q.jp-=r.jp}else r.jp=0});if(ch&&S.pl=='jp'&&!O.hkd)S.ad=null}
@@ -1202,13 +1202,15 @@ score=c=>Math.round(c.gdp+c.pop*.5+Object.keys(S.ach).length*50+(S.kin+S.shun+S.
 /* 効果が上限に達した施策は押せない（能力は200・民心と關係は100が上限） */
 const MXA={inf:()=>S.inf>=200&&S.nou>=200,edu:()=>S.stab>=100&&S.nou>=200&&S.kin>=200&&S.kyo>=200&&S.imi>=200,hea:()=>S.ken>=200&&S.shun>=200,umi:()=>S.ken>=200&&S.fai>=200&&L('umi')*.3>=3,ika:()=>S.ika>=200&&S.ken>=200&&S.nou>=200,sav:()=>S.sav>=200};
 ['de','it','gb','fr','es','nl','pt','tr','us','su'].forEach(k=>MXA[k]=()=>(S.rel[k]||0)>=100);
+function atCap(k){const c=k=='stab'?100:k=='kyo'?(P=='jp'?300:200):Math.max(200,S[k]);return (S[k]||0)>=c-.5}
+Object.assign(MXA,{sav:()=>atCap('sav'),ika:()=>atCap('ika'),inf:()=>atCap('inf')&&atCap('nou'),edu:()=>atCap('stab')&&['nou','kin','kyo','imi'].every(atCap)});
 function amx(k){return MXA[k]?!!MXA[k]():false}
 function ab(k){const a=A[k];if(a.x&&!a.x())return'';const mx=amx(k),en=!mx&&can(a.c)&&(!a.e||a.e());return`<button class="act" data-a="do:${k}"${en?'':' disabled'}><b>${a.n}</b><span>${a.d}</span><i>${mx?'効果は上限':cs(a.c)}</i></button>`}
 const mrBars=c=>`<h2>民力</h2><div class="q2">${[['能力','nou'],['勤勉','kin'],['俊敏','shun'],['模倣','imi'],['協調','kyo'],['健康','ken'],['信仰','fai'],['貯蓄','sav'],['情報','inf'],['醫學','ika']].map(([n,k])=>qb(n,S[k],200)).join('')}</div><p class="p">民力 ${M().toFixed(2)}　行動數は（勤勉＋俊敏）÷25、使ひ殘しは毎季5倍まで。<br>工業力 ${f(S.ind)}・出生奬勵 +${Math.min(3,L('umi')*.3).toFixed(1)}%/年・食糧 生産 ${c.food.toFixed(1)} ／ 需要 ${c.need.toFixed(1)}</p>`;
 const qb=(n,v,m)=>`<div class="q"><span>${n}</span><div class="bar"><i style="width:${cl(v/m*100,0,100)}%"></i></div><span>${Math.round(v)}</span></div>`;
 const PN={
 adm:()=>adPanel(),
-nai:c=>`${bondPanel()}<p class="p one">内政の效き目は年を經ても減らない（工場の償却は事業の利益で賄ふ）。重ねるほど積み上がり、伸びは次第に緩やかになる。全ての投資は相乗して稅收・研究を押し上げ（×${syn().toFixed(2)}）、雇用で民心が毎季 +${Math.min(.8,.08*Math.sqrt(ivx())).toFixed(2)}。${lqView()}</p><p class="p one">生産性 +${Math.round((.02*L('ind')+.03*L('elc'))*100)}%・税收 +${(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')+L('com')*3).toFixed(1)}%・工業と人口の相乘 ×${(Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(c.pe/87,.2)).toFixed(2)}・民力と全分野の伸び ×${gmul0().toFixed(2)}（協調 ×${kyoF().toFixed(2)}）＝×${gmul().toFixed(2)}・内地人口の伸び 年${pgr(0).toFixed(2)}%${P=='jp'?'・外地の大和民族 年'+ojRate().toFixed(2)+'%（出生 平均5.5人・通婚の子を含む）・自主移民 年0.215%（約'+Math.round(emHome().reduce((a,r)=>a+r.p,0)*.215)+'萬人）':''}</p><div class="fl"><button class="sm${S.eAuto?' on':''}" data-a="eauto">電力の自動整備 ${S.eAuto?'入':'切'}</button></div><p class="p">電力 ${Math.round(c.eF*100)}%（供給 ${f(S.elec+c.gas*15)}／需要 ${f(c.elecD)}萬瓩）。入にすると、不足する季ごとに帑と鐵で電源を建てて需要に合はせる（1基 +${eY()}萬瓩・帑10・鐵2、行動は使はない）。1基の電力は研究（大容量火力・超高壓送電・原子力）で增える。</p><h2>内政</h2><div class="g">${['kok','fis','fer','elc','sho','ind','com','edu','lab','ika','yak','hea','umi','sav','inf','sei'].map(ab).join('')}</div>${pvPanel(c)}`,
+nai:c=>`${bondPanel()}<p class="p one">内政の效き目は年を經ても減らない（工場の償却は事業の利益で賄ふ）。重ねるほど積み上がり、伸びは次第に緩やかになる。全ての投資は相乗して稅收・研究を押し上げ（×${syn().toFixed(2)}）、雇用で民心が毎季 +${Math.min(.8,.08*Math.sqrt(ivx())).toFixed(2)}。${lqView()}</p><p class="p one">生産性 +${Math.round((.02*L('ind')+.03*L('elc'))*100)}%・税收 +${(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')+L('com')*3).toFixed(1)}%・工業と人口の相乘 ×${(Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(c.pe/87,.2)).toFixed(2)}・民力と全分野の伸び ×${gmul0().toFixed(2)}（協調 ×${kyoF().toFixed(2)}）＝×${gmul().toFixed(2)}・内地人口の伸び 年${pgr(0).toFixed(2)}%${PGB[P]?'（施策を反映した目標 年'+pgTgt().toFixed(2)+'%・上限 '+(PGB[P]*1.25).toFixed(2)+'%）':''}${P=='jp'?'・外地の大和民族 年'+ojRate().toFixed(2)+'%（出生 平均5.5人・通婚の子を含む）・自主移民 年0.215%（約'+Math.round(emHome().reduce((a,r)=>a+r.p,0)*.215)+'萬人）':''}</p><div class="fl"><button class="sm${S.eAuto?' on':''}" data-a="eauto">電力の自動整備 ${S.eAuto?'入':'切'}</button></div><p class="p">電力 ${Math.round(c.eF*100)}%（供給 ${f(S.elec+c.gas*15)}／需要 ${f(c.elecD)}萬瓩）。入にすると、不足する季ごとに帑と鐵で電源を建てて需要に合はせる（1基 +${eY()}萬瓩・帑10・鐵2、行動は使はない）。1基の電力は研究（大容量火力・超高壓送電・原子力）で增える。</p><h2>内政</h2><div class="g">${['kok','fis','fer','elc','sho','ind','com','edu','lab','ika','yak','hea','umi','sav','inf','sei'].map(ab).join('')}</div>${pvPanel(c)}`,
 gun:c=>{const E=S.E,ws=P=='jp'?[['cn','支那',E.cn],['su','魯西亞',E.su],['us','米國',E.us],['gb','英國',E.gb]]:PS().sl.map(([x,n])=>[x,n,E[x]]);
  return`<div class="st">${cell('裝備',eqF().toFixed(2))}${cell('陸軍',f(S.army))}${cell('海軍',f(S.navy))}${cell('航空',f(S.air))}${cell('陸戰力',f(lnP()))}${cell('海戰力',f(nvP()))}${cell('原爆',S.bomb)}</div>
 <h2>軍備</h2><div class="g">${['mu','arm','nav','air','bom','ll'].map(ab).join('')}</div>
