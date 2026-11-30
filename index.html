@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="皇國經綸"><meta name="theme-color" content="#181e2c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
-<title>帝國經綸 Ver.68</title>
+<title>帝國經綸 Ver.69</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* 作戰室の机上：鐵紺の地に國防色の罫。金は見出し、朱は戰と裁可印にのみ使ふ */
@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.68</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.69</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -451,8 +451,8 @@ function denMig(){const R=S.R,d={};R.forEach((r,i)=>{if(r.o==P&&r.p>0)d[i]=r.p/c
  for(const k in d){const i=+k,r=R[i];if(d[i]<=1)continue;const nb=RD[i][7].split('|').map(id=>ri(id)).filter(j=>j>=0&&d[j]!=null&&d[j]*1.15<d[i]);if(!nb.length)continue;const out=r.p*.003*Math.min(1,d[i]-1);nb.forEach(j=>mv.push([i,j,out/nb.length*Math.min(1,(d[i]-d[j])/d[i])]))}
  mv.forEach(([i,j,x])=>{const a=R[i],b=R[j];if(!(x>0)||a.p<=x*2)return;const jr=a.p>0?Math.min(1,(a.jp||0)/a.p):0,loc=Math.max(1e-9,a.p-(a.jp||0)),ol=a.lo!=null?Math.min(1,a.lo/loc):0,xl=x*(1-jr);a.p-=x;a.jp=Math.max(0,(a.jp||0)-x*jr);if(a.lo!=null)a.lo=Math.max(0,a.lo-xl*ol);b.p+=x;b.jp=(b.jp||0)+x*jr;if(xl*ol>0)b.lo=(b.lo||0)+xl*ol})}
 function colMig(r,i){if(P!='jp'||r.ni||r.id==HM()||!(isC(i)||r.an))return;const loc=Math.max(0,r.p-(r.jp||0)),x=loc*.0005;if(x>0){r.p-=x;if(r.lo!=null)r.lo=Math.max(0,r.lo-x*r.lo/Math.max(1e-9,loc));toHome(x)}}
-const ns=(pl='jp',sc=1937)=>{const o=ns1(pl);if(pl=='jp')o.fund=90;if(sc==1930)sc30(o,pl);else nzB(o);if(pl=='cn')cnInit(o,sc);o.bgd=1;o.ap=10+Math.floor((o.kin+o.shun)/25);o.oj=ojInit(o,pl,sc);o.oj0=o.oj;return o};
-const ns1=(pl='jp')=>{const o=ns0();o.E.jp=100;o.E.it=50;o.E.pol=60;if(pl=='jp')return o;const D=PLD[pl],q=NQ[pl];Object.assign(o,{pl,kin:q[0],nou:q[1],shun:q[2],ken:q[3],sav:q[4],fai:q[5],kyo:q[6],imi:q[7],inf:q[8],ika:q[9],zai:0,war:{},army:D.ar[0],navy:D.ar[1],air:D.ar[2],rel:{...D.rel},L:{},ind:null,log:['一九三七年正月　'+(pl=='de'?'第三帝國總統':D.n+'の'+D.t)+'として國を率ゐる']});o.R.forEach(r=>{if(r.o==pl)r.c=r.id==D.hm?100:D.core.includes(r.id)?90:70});o.ap=Math.floor((o.kin+o.shun)/25);return o};
+const ns=(pl='jp',sc=1937)=>{const o=ns1(pl);if(pl=='jp')o.fund=90;if(sc==1930)sc30(o,pl);else nzB(o);if(pl=='cn')cnInit(o,sc);o.bgd=1;o.ap=3*Math.floor((o.kin+o.shun)/25);o.oj=ojInit(o,pl,sc);o.oj0=o.oj;return o};
+const ns1=(pl='jp')=>{const o=ns0();o.E.jp=100;o.E.it=50;o.E.pol=60;if(pl=='jp')return o;const D=PLD[pl],q=NQ[pl];Object.assign(o,{pl,kin:q[0],nou:q[1],shun:q[2],ken:q[3],sav:q[4],fai:q[5],kyo:q[6],imi:q[7],inf:q[8],ika:q[9],zai:0,war:{},army:D.ar[0],navy:D.ar[1],air:D.ar[2],rel:{...D.rel},L:{},ind:null,log:['一九三七年正月　'+(pl=='de'?'第三帝國總統':D.n+'の'+D.t)+'として國を率ゐる']});o.R.forEach(r=>{if(r.o==pl)r.c=r.id==D.hm?100:D.core.includes(r.id)?90:70});o.ap=3*Math.floor((o.kin+o.shun)/25);return o};
 /* 雲上保存：claude.ai で開いた時は、閲覧者ごとの非公開領域にも自動記録と記録枠を書く。ブラウザの保存が消えても續けられる */
 var CDB=null,CDu=null,cdQ={},cdBusy=0,cdT=0,CSL={},xm='';
 function cdRef(k){return CDB.doc('data/users/'+CDu+'/'+k)}
