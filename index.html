@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="皇國經綸"><meta name="theme-color" content="#181e2c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
-<title>帝國經綸 Ver.59</title>
+<title>帝國經綸 Ver.60</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* 作戰室の机上：鐵紺の地に國防色の罫。金は見出し、朱は戰と裁可印にのみ使ふ */
@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.59</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.60</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -643,7 +643,7 @@ const HG={us:1.2,gb:.45,de:.6,fr:.35,it:.7,su:1.1,jp:1.2,cn:.8,nl:1.2,es:.8,pt:.
 /* 移民は景氣次第：成長が弱いと移民が來ず人口の伸びが落ち、内需が細つて成長も弱まる */
 const IMM={us:.45,gb:.15,fr:.2,nl:.15,de:.05,swe:.1,che:.2,es:.05,pt:.05};
 function eref(o){return (NQ[o]?NQ[o][4]:100)/50}
-function ngr(o){const q=NQ[o],b=(HG[o]??.9)+(q?(q[3]-100)*.004+(q[9]-100)*.002:0),im=IMM[o]||0,eg=S&&S.egL&&S.egL[o]!=null?S.egL[o]:eref(o);return Math.max(0,Math.min(3,b-im+im*Math.max(0,Math.min(2,eg/Math.max(.1,eref(o))))))}
+function ngr(o){if(PGB[o]){const[lo,hi]=pgEra(S&&S.y||1937);return PGB[o]*(lo+hi)/2}const q=NQ[o],b=(HG[o]??.9)+(q?(q[3]-100)*.004+(q[9]-100)*.002:0),im=IMM[o]||0,eg=S&&S.egL&&S.egL[o]!=null?S.egL[o]:eref(o);return Math.max(0,Math.min(3,b-im+im*Math.max(0,Math.min(2,eg/Math.max(.1,eref(o))))))}
 function egr(o){return eref(o)*Math.max(.3,Math.min(1.5,.5+.5*ngr(o)/Math.max(.1,HG[o]??.9)))}
 function gnpO(o){const ax=S&&S.AIX&&S.AIX[o];if(ax&&ax.gnp)return ax.gnp;const st=(o=='de'&&S.ev.dec)||(o=='su'&&S.ev.suc)?20:70;return S.NI[o]*(npe(o)/87)*(.7+.3*st/100)}
 function mrq(q){return Math.pow((q[0]+q[1]+q[2]+q[3])/240,1.5)*(1+q[9]/1000)*(.85+q[6]/400)}
@@ -877,7 +877,10 @@ function lqMig(){if(S.lv){for(const k in S.lv)lv(k,S.lv[k]);delete S.lv}if(S.com
 function L(k){let v=0;if(S.lt){const T=S.lt[k]||0;v=T<=10?T:10*(1+Math.log(T/10))}else{const a=S.lq&&S.lq[k];if(a)for(let i=0;i<10;i++)v+=a[i]*(10-i)/10}return v+(S.pm&&S.pm[k]||0)*.5}
 function lvP(k){S.pm=S.pm||{};S.pm[k]=(S.pm[k]||0)+1}
 function gmul(){return Math.min(2,1+.02*(L('inf')+L('sei')))}
-function pgr(fam){const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
+const PGB={jp:3.3,cn:2.79,us:1.82,su:1.75,fr:1.405,de:1.2,gb:.85};
+function pgEra(y){return y<=1950?[.5,.9]:y<=1970?[.3,.7]:y<=1990?[.1,.5]:y<=2010?[-.2,.2]:y<=2020?[-.25,.15]:[-.3,.1]}
+function pgPI(){const t=S.tech||{};return cl((Math.min(3,L('umi')*.3)+L('com')*.05+.03*(L('kok')+L('yak')+L('hea')+L('ika'))+.02*L('fer')+(t.med?.3:0))/2.5+cl((S.ken-55)*.003+(S.ika-50)*.0006,-.1,.2),0,1.2)}
+function pgr(fam){const b=PGB[P];if(b){const[lo,hi]=pgEra(S.y);return Math.min(1.25*b,b*(lo+(hi-lo)*pgPI()))-(fam?2.5:0)}const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
 function homeNi(){S.R.forEach(r=>{if(!r.ni&&r.o==P&&r.or==P&&HSPL.includes(r.id))r.ni=1})}
 /* 舊い保存：新しい地は親の地の所有者・人口比・邦人を引き繼ぐ */
 function splitMig(O){const B=Object.fromEntries(S.R.map(r=>[r.id,r])),RI=Object.fromEntries(RD.map((d,i)=>[d[0],i])),base={};Object.values(SPLIT).forEach(pa=>{if(O[pa])base[pa]=O[pa].p});const k13=!!O.hkd;let ch=0;Object.entries(SPLIT).forEach(([id,pa])=>{if(O[id]||!O[pa])return;const r=B[id],q=B[pa],d=RD[RI[id]];ch=1;const np=Math.min(k13&&!SPR.has(id)?d[3]:d[3]*base[pa]/(SPLIT0[pa]||1),q.p*.9),p0=q.p;r.p=np;q.p=p0-np;r.o=d[2]==RD[RI[pa]][2]?q.o:d[2];r.c=r.o==q.o?q.c:0;if(q.jp){r.jp=q.jp*np/p0;q.jp-=r.jp}else r.jp=0});if(ch&&S.pl=='jp'&&!O.hkd)S.ad=null}
