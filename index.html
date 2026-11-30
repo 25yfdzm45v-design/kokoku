@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="皇國經綸"><meta name="theme-color" content="#181e2c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
-<title>帝國經綸 Ver.60</title>
+<title>帝國經綸 Ver.61</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* 作戰室の机上：鐵紺の地に國防色の罫。金は見出し、朱は戰と裁可印にのみ使ふ */
@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.60</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.61</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -649,10 +649,10 @@ function gnpO(o){const ax=S&&S.AIX&&S.AIX[o];if(ax&&ax.gnp)return ax.gnp;const s
 function mrq(q){return Math.pow((q[0]+q[1]+q[2]+q[3])/240,1.5)*(1+q[9]/1000)*(.85+q[6]/400)}
 function rkL(c){natInit();return[[P=='cn'?PS().n:NN[P],c.gnp,1]].concat(Object.keys(BG).filter(o=>o!=P&&S.R.some(r=>r.o==o)).map(o=>[NN[o],gnpO(o),0])).sort((a,b)=>b[1]-a[1])}
 
-const CAP={jp:'nai',de:'deu',su:'sue',us:'NY',gb:'gbr',fr:'fra',it:'ita'};
+const CAP={jp:'nai',de:'deu',su:'sue',us:'NY',gb:'gbr',fr:'fra',it:'ita',pol:'pol'};
 function alv(o){if(o==P)return !S.over;const v=S.ev||{};if(o=='de'&&v.dec)return false;if(o=='su'&&(v.suc||v.suc2))return false;if(o=='fr'&&(v.fall||v.ff))return false;const c=CAP[o],r=c&&rs(c);if(r&&r.o!=o)return false;return S.R.some(x=>x.o==o)}
-function isWW(a,b){if(a==P)return !!S.war[b];if(b==P)return !!S.war[a];const v=S.ev||{},k=[a,b].sort().join('-');if((S.ww||{})[k])return true;return k=='de-su'?!!(v.barb||v.barb2||v.su2):k=='de-gb'?!!(v.eu||v.pl):k=='jp-us'?!!(v.jpw||v.ph||v.jpa):k=='de-us'?!!(v.ue||v.dw||v.us2):k=='jp-su'?!!(v.jp2||v.sudw):false}
-function setWW(a,b){S.ww=S.ww||{};S.ww[[a,b].sort().join('-')]=1}
+function isWW(a,b){if(a==P)return !!S.war[b];if(b==P)return !!S.war[a];const v=S.ev||{},k=[a,b].sort().join('-');if((S.wwp||{})[k])return false;if((S.ww||{})[k])return true;return k=='de-su'?!!(v.barb||v.barb2||v.su2):k=='de-gb'?!!(v.eu||v.pl):k=='jp-us'?!!(v.jpw||v.ph||v.jpa):k=='de-us'?!!(v.ue||v.dw||v.us2):k=='jp-su'?!!(v.jp2||v.sudw):false}
+function setWW(a,b){const k=[a,b].sort().join('-');S.ww=S.ww||{};S.ww[k]=1;if(S.wwp)delete S.wwp[k];S.wws=S.wws||{};if(S.wws[k]==null)S.wws[k]=S.y*4+S.q}
 function emU(){S.Em=S.Em||{};for(const o in S.E)if(S.E[o]!=null)S.Em[o]=Math.max(S.Em[o]||0,S.E[o])}
 const MB={jp:[100,100,50],de:[160,45,130],su:[176,32,96],us:[70,130,70],gb:[60,160,70],fr:[150,70,45],it:[90,60,45],nl:[15,12,8],es:[40,10,10],pt:[8,4,2],th:[10,5,5],tr:[30,5,5],swe:[12,8,5],che:[15,0,3],prs:[10,1,2],tib:[1,0,0],cn:[84,2,6],zxl:[18,0,1],yxs:[18,0,1],lzj:[14,0,1],swn:[13,0,0],xbj:[3,0,0],ccp:[6,0,0]},MB30={jp:[.85,.95,.6],de:[.4,.35,.1],su:[.8,.6,.5],us:[.8,.85,.5],gb:[.8,.9,.5]};
 function milO(o){if(o==P){const k=eqF();return[S.army*k,S.navy*k,S.air*k]}const ax=S.AIX&&S.AIX[o];if(ax&&ax.eqF)return[ax.army*ax.eqF,ax.navy*ax.eqF,ax.air*ax.eqF];const b=MB[o];if(!b)return null;let m=[1,1,1];if(S.sc==1930){const f=MB30[o]||[.85,.9,.5],t=cl((S.y*4+(S.q||0)-1930*4)/28,0,1);m=f.map(x=>x+(1-x)*t)}if(!S.Em)emU();const e=S.E&&S.E[o]!=null&&(S.Em[o]||0)>0?cl(S.E[o]/S.Em[o],.05,1):1,k=eqO(o)/AIK(o)*e;return b.map((v,i)=>v*m[i]*k)}
@@ -660,7 +660,7 @@ let mSort=4;
 function milPanel(){const L=[P,...Object.keys(MB).filter(o=>o!=P&&alv(o))].map(o=>{const m=milO(o);return m&&[o,m[0],m[1],m[2],m[0]+m[1]+m[2]]}).filter(Boolean).sort((a,b)=>b[mSort]-a[mSort]),mx=[0,1,2,3,4].map(i=>i?Math.max(1,...L.map(r=>r[i])):0);
  return`<div class="fl">${[[1,'陸軍'],[2,'海軍'],[3,'航空'],[4,'總合']].map(([k,n])=>`<button class="sm${mSort==k?' on':''}" data-a="msr:${k}">${n}順</button>`).join('')}</div><div class="mt"><span class="h">國</span><span class="h">陸軍</span><span class="h">海軍</span><span class="h">航空</span><span class="h">總合</span>${L.map(r=>`<span class="${r[0]==P?'me':''}">${r[0]==P?PS().n:NN[r[0]]||ON[r[0]]||r[0]}${r[0]!=P&&S.war[r[0]]?' ⚔':''}</span>`+[1,2,3,4].map(i=>`<span class="v${mSort==i?' k':''}"><i style="width:${cl(r[i]/mx[i]*100,0,100)}%"></i>${Math.round(r[i])}</span>`).join('')).join('')}</div><p class="p">昭和十二年の帝國陸軍を100とした實效値（裝備と國力の伸び・交戰による損耗を含む。列強AIは自ら軍備を擴張する）。海軍は艦艇噸數、航空は第一線機數を基に推計。蘇聯・支那は公表數字の誇張を割引いた値（經濟は蘇聯×0.83、支那×0.75）。經濟力の番付とは別物。</p>`}
 
-const AIXL=['jp','de','su','us','gb','cn'],AWK=['R','y','q','sc','ev','E','NI','NI0','NH','ww','Em','egL','gL','bgd','offer','pl','AIX','ts'],AIMIL={de:.5,su:.45,jp:.45,us:.15,gb:.3,cn:.5};
+const AIXL=['jp','de','su','us','gb','cn'],AWK=['R','y','q','sc','ev','E','NI','NI0','NH','ww','wwp','wal','wws','wag','Em','egL','gL','bgd','offer','pl','AIX','ts'],AIMIL={de:.5,su:.45,jp:.45,us:.15,gb:.3,cn:.5};
 function aixInit(){if(S.AIX)return;const Sp=S,Pp=P,X={};for(const x of AIXL){if(x==Pp)continue;try{const o=ns(x,Sp.sc||1937);['R','log','ntf','AIX','ev','E','NI','NI0','NH','ww','Em','egL','gL','offer'].forEach(k=>delete o[k]);o.log=[];X[x]=o}catch(e){console.error(e)}}S=Sp;P=Pp;S.AIX=X}
 function aiAll(){if(!S.AIX)aixInit();for(const x of AIXL)if(x!=P&&S.AIX[x]&&alv(x))aiTurn(x);for(const x of AIXL){const a=S.AIX[x];if(a&&S.E[x]!=null)a.Es=S.E[x]}}
 function aiTurn(x){const A0=S.AIX[x],Sp=S,Pp=P,w={};w[Pp]=!!Sp.war[x];AIXL.forEach(o=>{if(o!=x&&o!=Pp)w[o]=isWW(x,o)});
@@ -682,9 +682,44 @@ function aiPlay(){const war=Object.values(S.war).some(Boolean),ms=war?.65:(AIMIL
 function aiEco(c){const t=S.tech||{};S.oil+=c.oil-c.oilU;S.mun=Math.max(0,S.mun+c.munP-c.munU);S.medi=Math.max(0,(S.medi||0)+(c.medP||0)-(c.medU||0));S.coal+=c.coal-c.coalU;S.iron+=c.iron-c.ironU;S.ura=(S.ura||0)+(c.ura||0);
  if(t.syn&&S.coal>=4){S.coal-=4;S.oil+=2}S.resF=S.coal<0||S.iron<0?.85:1;S.coal=Math.max(0,S.coal);S.iron=Math.max(0,S.iron);S.os=S.oil<0?1:0;S.oil=Math.max(0,S.oil);
  S.fund+=c.inc-c.upk-bondNet();if(S.fund<0)up('stab',-3);S.food+=c.food-c.need;let fam=0;if(S.food<0){S.food=0;fam=1;up('ken',-2*(1-S.ika/200));up('stab',-3)}
- const gr=pgr(fam);S.R.forEach((r,i)=>{if(r.o!=P)return;if(r.id==HM()||r.ni){r.p*=1+gr/400;if(r.ni)r.c=100;return}r.p*=1+Math.min(3.85,1+Math.min(3,L('umi')*.3)*.4-(fam?1:0))/400;r.c=Math.min(100,r.c+(isC(i)||r.an?.4:.3)+S.ika/500)});
+ const gr=pgr(fam,1);S.R.forEach((r,i)=>{if(r.o!=P)return;if(r.id==HM()||r.ni){r.p*=1+gr/400;if(r.ni)r.c=100;return}r.p*=1+Math.min(3.85,1+Math.min(3,L('umi')*.3)*.4-(fam?1:0))/400;r.c=Math.min(100,r.c+(isC(i)||r.an?.4:.3)+S.ika/500)});
  if(S.ken<S.ika)up('ken',(S.ika-S.ken)*.02);S.rq=(S.rq||[]).filter(id=>!S.tech[id]);if(S.rq.length){const sh=c.sci+S.sci/S.rq.length;S.sci=0;S.rq.slice().forEach(id=>{S.tp[id]=(S.tp[id]||0)+tcap(id,sh);tdone(id)})}else S.sci+=c.sci;
  if(!fam&&S.stab<50+S.fai*.3)up('stab',.4+S.fai/200+S.kyo/400);S.ind*=1+S.sav/20000*gmul();S.ap=S.ap+apMax()}
+
+const ACT=['jp','de','su','us','gb','cn','fr','it','pol'],HW=[['jp','cn',1937*4+2],['de','pol',1939*4+3],['de','gb',1939*4+3],['de','fr',1939*4+3],['it','fr',1940*4+1],['it','gb',1940*4+1],['de','su',1941*4+2],['jp','us',1941*4+3],['jp','gb',1941*4+3],['de','us',1941*4+3],['su','jp',1945*4+2]],IDE={de:'f',it:'f',jp:'f',su:'c',us:'d',gb:'d',fr:'d',pol:'d',cn:'n'},TOTW=['de-su','cn-jp','de-gb','jp-us','de-us','de-fr','de-pol'];
+const nmN=o=>o==P?PS().n:(NN[o]||ON[o]||o),wkey=(a,b)=>[a,b].sort().join('-');
+function hasAl(a,b){if(a==P)return hasT(b,'all');if(b==P)return hasT(a,'all');return !!(S.wal||{})[wkey(a,b)]}
+function setAl(a,b){S.wal=S.wal||{};S.wal[wkey(a,b)]=1}
+function pwO(o){const m=milO(o);if(!m)return 1;const q=o==P?(S.kin+S.nou+S.shun+S.ken)/240*(.9+S.kyo/1000):qm(o);return Math.max(1,(m[0]+m[1]*.6+m[2]*.8)*q)}
+function hBias(x,y,d){const h=HW.find(w=>w[0]==x&&w[1]==y);if(!h)return 0;return d>=h[2]?Math.min(1,.6+(d-h[2])*.05):Math.max(0,.6-(h[2]-d)*.08)}
+function ideoH(x,y){const a=IDE[x],b=IDE[y];if(!a||!b)return 0;if(a==b)return -.2;return(a=='f'&&b=='c')||(a=='c'&&b=='f')?.3:a=='f'||b=='f'?.1:0}
+function landB(x,y){const mine=new Set(S.R.filter(r=>r.o==x).map(r=>r.id));return S.R.some((r,i)=>r.o==y&&String(RD[i][7]||'').split('|').some(a=>mine.has(a)))}
+function reach(x,y){const mine=new Set(S.R.filter(r=>r.o==x).map(r=>r.id));if(S.R.some((r,i)=>r.o==y&&String(RD[i][7]||'').split('|').some(a=>mine.has(a))))return true;const m=milO(x);return !!m&&m[1]>=40}
+function nWar(x){return ACT.concat([P]).filter(o=>o!=x&&alv(o)&&isWW(x,o)).length}
+function aiScore(x,y,b){const d=S.y*4+S.q;if(hasAl(x,y)||!alv(x)||!alv(y))return -9;if(!reach(x,y))return -9;if(b==null)b=hBias(x,y,d);let dp=pwO(y);ACT.concat([P]).forEach(z=>{if(z!=x&&z!=y&&alv(z)&&hasAl(y,z)&&!isWW(x,z))dp+=.5*pwO(z)});let s=b+.35*Math.log2(pwO(x)/dp)-.2*nWar(x)+ideoH(x,y);if(y==P&&['nap','neu','all'].some(t=>hasT(x,t)))s-=.6;if(x=='jp'&&y=='su'&&d<1945*4)s-=.4;if(x=='us'&&d<1941*4+3)s-=1;return s}
+function aiOK(x,y){if(!S.AIX||x==P||!S.AIX[x])return true;return aiScore(x,y)>.25}
+function aiDecl(x,y,why){const d=S.y*4+S.q,v=S.ev;S.wag=S.wag||{};S.wag[wkey(x,y)]=x;if(y==P){if(P=='jp')decl(x);else decl2(x);lg(nmN(x)+'、'+(why||'')+'我が國に宣戰を布告す');ntf(nmN(x)+'が宣戰布告');return}
+ setWW(x,y);const k=wkey(x,y);if(k=='de-su')v.barb=1;if(k=='de-gb')v.eu=1;if(k=='de-us')v.ue=1;if(k=='jp-us'){if(P=='cn')v.ph=1;if(P=='de')v.jpw=1}lg(nmN(x)+'、'+(why||'')+nmN(y)+'に宣戰す')}
+function aiCollapse(l,w){const v=S.ev;S.wwp=S.wwp||{};ACT.forEach(o=>{if(o!=l&&o!=P)S.wwp[wkey(l,o)]=1});if(l=='de')v.dec=1;if(l=='su'&&P!='su')v.suc=1;if(l=='fr')v.fall=1;lg(nmN(l)+'、'+nmN(w)+'に降伏す')}
+function aiDip(){const d=S.y*4+S.q,live=ACT.filter(o=>o!=P&&alv(o)),pre=o=>o=='de'&&S.sc==1930&&S.y<1933;S.wag=S.wag||{};Object.keys(S.war||{}).forEach(x=>{if(S.war[x]&&!S.wag[wkey(x,P)])S.wag[wkey(x,P)]=P});
+ // 史實の同盟（條件が揃ふ時のみ）
+ if(d>=1939*4+1)[['gb','fr'],['gb','pol'],['fr','pol']].forEach(([a,b])=>{if(a!=P&&b!=P&&alv(a)&&alv(b)&&!isWW(a,b)&&!hasAl(a,b))setAl(a,b)});
+ if(d>=1939*4+1&&!hasAl('de','it')&&P!='de'&&P!='it'&&alv('de')&&alv('it')&&!isWW('de','it')&&!pre('de')){setAl('de','it');lg('獨伊、鋼鐵協約を結ぶ')}
+ if(d>=1940*4+2&&P!='jp'&&P!='de'&&!hasAl('de','jp')&&alv('de')&&alv('jp')&&!isWW('de','jp')&&(isWW('de','gb')||isWW('jp','us')||isWW('jp','gb'))){setAl('de','jp');setAl('it','jp');lg('日獨伊三國同盟成る')}
+ // 共通の敵を持つ國は同盟する
+ for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){const a=live[i],b=live[j];if(hasAl(a,b)||isWW(a,b))continue;const ce=ACT.concat([P]).find(z=>z!=a&&z!=b&&alv(z)&&isWW(a,z)&&isWW(b,z)&&ideoH(a,b)<.3&&ideoH(a,z)>=.1&&ideoH(b,z)>=.1);if(ce&&Math.random()<.4){setAl(a,b);lg(nmN(a)+'と'+nmN(b)+'、對'+nmN(ce)+'の同盟を結ぶ')}}
+ // 同盟國の戰に加はる
+ live.forEach(x=>{if(pre(x))return;ACT.concat([P]).forEach(a=>{if(a==x||!hasAl(x,a)||!alv(a))return;ACT.concat([P]).forEach(z=>{if(z==x||z==a||!alv(z)||!isWW(a,z)||isWW(x,z)||hasAl(x,z))return;if((hBias(x,z,d)>0||ideoH(x,z)>=.3||(S.wag||{})[wkey(a,z)]==z)&&!(x=='us'&&d<1941*4+3)&&aiScore(x,z,.3+hBias(x,z,d))>.2&&Math.random()<.35)aiDecl(x,z,'同盟國'+nmN(a)+'に與し、')})})});
+ // 獨自の開戰判斷（史實に偏るが國力の現状で變はる）
+ live.forEach(x=>{if(pre(x)||!S.AIX||!S.AIX[x]||x=='us')return;for(const y of ACT.concat([P])){if(y==x||!alv(y)||isWW(x,y))continue;const hb=hBias(x,y,d),h=HW.find(w=>w[0]==x&&w[1]==y),sc=aiScore(x,y);const ok=hb>0?sc>(h&&d<h[2]?.9:.6):d>=1938*4&&landB(x,y)&&ideoH(x,y)>=.1&&pwO(x)>=2.5*pwO(y)&&sc>.9;if(ok&&Math.random()<.25){aiDecl(x,y);break}}});
+ // 列強同士の戰鬪・領土の推移・講和
+ for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){const a=live[i],b=live[j];if(!alv(a)||!alv(b)||!isWW(a,b))continue;const pa=pwO(a),pb=pwO(b),E=S.E;
+  if(E[a]!=null)E[a]=Math.max(5,E[a]-3*pb/(pa+pb));if(E[b]!=null)E[b]=Math.max(5,E[b]-3*pa/(pa+pb));
+  const [w,l,rt]=pa>=pb?[a,b,pa/pb]:[b,a,pb/pa];
+  if(rt>1.2&&Math.random()<.3*Math.min(1,rt-1)){const mine=new Set(S.R.filter(r=>r.o==w).map(r=>r.id)),nw=(milO(w)||[0,0])[1],nl=(milO(l)||[0,0])[1],h=S.R.filter((r,k)=>r.o==l&&String(RD[k][7]||'').split('|').some(q=>mine.has(q))&&(!RD[k][6]||nw>=nl*.8)).sort((p,q)=>(p.id==CAP[l])-(q.id==CAP[l])||p.c-q.c);
+   if(h.length&&Math.random()<150/(150+(RD[ri(h[0].id)][5]||0))){const r=h[0];r.o=w;r.c=10;if(r.id==CAP[l])aiCollapse(l,w);else if(Math.random()<.5)lg(nmN(w)+'軍、'+nm(r)+'を占領')}}
+  const k=wkey(a,b),st=(S.wws||{})[k];if(!TOTW.includes(k)&&st!=null&&d-st>=8&&rt<1.33&&Math.random()<.05){S.wwp=S.wwp||{};S.wwp[k]=1;lg(nmN(a)+'と'+nmN(b)+'、講和す')}}}
+function dipPanel(){const L=ACT.filter(o=>alv(o)),w=[],a=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const x=L[i],y=L[j];if(x==P||y==P)continue;if(isWW(x,y))w.push(nmN(x)+'⚔'+nmN(y));else if(hasAl(x,y))a.push(nmN(x)+'・'+nmN(y))}return`<h2>列強の動向</h2><p class="p">交戰：${w.join('　')||'なし'}<br>同盟：${a.join('　')||'なし'}</p><p class="p">列強AIは史實を下敷きに、國力の差・二正面の負擔・同盟關係を量って開戰・講和・同盟を自ら判斷する。</p>`}
 function rank(c){const L=rkL(c),mx=L[0][1];return L.map((x,i)=>`<div class="q qr"><span${x[2]?' style="color:#c9a227;font-weight:700"':''}>${i+1}・${x[0]}</span><div class="bar"><i style="width:${cl(x[1]/mx*100,0,100)}%"></i></div><span>${Math.round(x[1])}</span></div>`).join('')} function drel(k,v){rel(k,v)}
 function fronts(){const a=new Set();S.R.forEach(r=>{if(atW(r.o))a.add(TH[r.id])});return a}
 function mf(t){const n=Math.max(1,fronts().size);return(S.fo?S.fo==t?1.3:.85:1)/(1+.2*(n-1))}
@@ -878,9 +913,11 @@ function L(k){let v=0;if(S.lt){const T=S.lt[k]||0;v=T<=10?T:10*(1+Math.log(T/10)
 function lvP(k){S.pm=S.pm||{};S.pm[k]=(S.pm[k]||0)+1}
 function gmul(){return Math.min(2,1+.02*(L('inf')+L('sei')))}
 const PGB={jp:3.3,cn:2.79,us:1.82,su:1.75,fr:1.405,de:1.2,gb:.85};
-function pgEra(y){return y<=1950?[.5,.9]:y<=1970?[.3,.7]:y<=1990?[.1,.5]:y<=2010?[-.2,.2]:y<=2020?[-.25,.15]:[-.3,.1]}
-function pgPI(){const t=S.tech||{};return cl((Math.min(3,L('umi')*.3)+L('com')*.05+.03*(L('kok')+L('yak')+L('hea')+L('ika'))+.02*L('fer')+(t.med?.3:0))/2.5+cl((S.ken-55)*.003+(S.ika-50)*.0006,-.1,.2),0,1.2)}
-function pgr(fam){const b=PGB[P];if(b){const[lo,hi]=pgEra(S.y);return Math.min(1.25*b,b*(lo+(hi-lo)*pgPI()))-(fam?2.5:0)}const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
+const PGA=[[1950,.5,.9],[1970,.3,.7],[1990,.1,.5],[2010,-.2,.2],[2021,-.3,.1]];
+function pgEra(y){const A=PGA;if(y<=A[0][0])return[A[0][1],A[0][2]];for(let i=1;i<A.length;i++){const a=A[i-1],b=A[i];if(y<=b[0]){const t=(y-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}}const z=A[A.length-1];return[z[1],z[2]]}
+function pgPI(){const t=S.tech||{},pc=(Math.min(3,L('umi')*.3)+L('com')*.05+.03*(L('kok')+L('yak')+L('hea')+L('ika'))+.02*L('fer')+(t.med?.3:0))/2.5;return cl(.5+.5*Math.min(1,pc)+cl((S.ken-85)*.003+(S.ika-100)*.0006,-.3,.1),0,1.1)}
+function pgTgt(){const b=PGB[P],[lo,hi]=pgEra(S.y+(S.q||0)/4);return Math.min(1.25*b,b*(lo+(hi-lo)*pgPI()))}
+function pgr(fam,u){const b=PGB[P];if(b){const t=pgTgt();let g=S.pgR==null?t:S.pgR;if(u){g+=(t-g)*.2;S.pgR=g}return g-(fam?2.5:0)}const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
 function homeNi(){S.R.forEach(r=>{if(!r.ni&&r.o==P&&r.or==P&&HSPL.includes(r.id))r.ni=1})}
 /* 舊い保存：新しい地は親の地の所有者・人口比・邦人を引き繼ぐ */
 function splitMig(O){const B=Object.fromEntries(S.R.map(r=>[r.id,r])),RI=Object.fromEntries(RD.map((d,i)=>[d[0],i])),base={};Object.values(SPLIT).forEach(pa=>{if(O[pa])base[pa]=O[pa].p});const k13=!!O.hkd;let ch=0;Object.entries(SPLIT).forEach(([id,pa])=>{if(O[id]||!O[pa])return;const r=B[id],q=B[pa],d=RD[RI[id]];ch=1;const np=Math.min(k13&&!SPR.has(id)?d[3]:d[3]*base[pa]/(SPLIT0[pa]||1),q.p*.9),p0=q.p;r.p=np;q.p=p0-np;r.o=d[2]==RD[RI[pa]][2]?q.o:d[2];r.c=r.o==q.o?q.c:0;if(q.jp){r.jp=q.jp*np/p0;q.jp-=r.jp}else r.jp=0});if(ch&&S.pl=='jp'&&!O.hkd)S.ad=null}
@@ -947,10 +984,10 @@ function war2(){const W=S.war,E=S.E;S.wt2=S.wt2||{};
  for(const id in S.bk){const i=ri(id),r=S.R[i];if(!atW(r.o)){delete S.bk[id];continue}S.oil=Math.max(0,S.oil-1);const nx=NAV.filter(x=>W[x]).some(x=>(E[x]||0)*qm(x)*eqO(x)*.9>nvP()*1.3);if(nx)S.bk[id]=Math.max(0,S.bk[id]-15);else S.bk[id]+=bks(r,i)*.5;bkc(id)}
  S.army=Math.max(0,S.army)}
 function gbStory(v,d,E,pc){
- if(!v.pl&&d>=1939*4+3&&!S.war.de&&alv('de')){v.pl=1;if(pc.de&&S.rel.de>=80)lg('第三帝國、波蘭に侵攻す。英國は宥和を續け參戰せず');else{decl2('de');lg('第三帝國、波蘭に侵攻す。英國、第三帝國に宣戰す')}}
+ if(!v.pl&&d>=1939*4+3&&!S.war.de&&alv('de')&&aiOK('de','gb')){v.pl=1;if(pc.de&&S.rel.de>=80)lg('第三帝國、波蘭に侵攻す。英國は宥和を續け參戰せず');else{decl2('de');lg('第三帝國、波蘭に侵攻す。英國、第三帝國に宣戰す')}}
  if(!v.ff&&d>=1940*4+2&&S.war.de&&alv('de')&&alv('fr')){v.ff=1;S.army*=.85;up('stab',-5);lg('佛蘭西降伏、ダンケルクより撤退す。英本國は孤立す');frFall()}
  if(!v.bob&&d>=1940*4+3&&S.war.de){v.bob=1;if(S.air>=60){up('stab',5);lg('英本土航空戰に勝ち、第三帝國の上陸を挫く')}else{up('stab',-8);S.ind=Math.round(S.ind*.93);lg('英本土航空戰に苦戰、工業地帶が爆撃を受く')}}
- if(!v.jpa&&d>=1941*4+3&&!S.war.jp&&alv('jp')&&!(pc.jp&&S.rel.jp>=60)){v.jpa=1;decl2('jp');lg('日本、馬來・香港を襲ふ')}
+ if(!v.jpa&&d>=1941*4+3&&!S.war.jp&&alv('jp')&&aiOK('jp','gb')&&!(pc.jp&&S.rel.jp>=60)){v.jpa=1;decl2('jp');lg('日本、馬來・香港を襲ふ')}
  if(!v.usj&&d>=1941*4+3&&!S.war.us&&alv('us')&&(S.war.de||S.war.jp)){v.usj=1;S.rel.us=Math.max(S.rel.us||0,90);lg('米國、參戰す')}
  if(v.usj){if(S.war.de)E.de=Math.max(5,E.de-1.5);if(S.war.jp)E.jp=Math.max(5,(E.jp||0)-1.2);S.oil+=2;S.mun+=2}
  if(S.war.de&&E.de<=10&&!S.offer.de){S.offer.de=1;lg('第三帝國、降伏を申し入る')}
@@ -975,7 +1012,7 @@ function cnStory(v,d,E){const own=id=>{const r=rs(id);return r&&r.o==P},adj=id=>
   if(!v.c35&&d>=1935*4+2){v.c35=1;let n=0;['jyu','cdu'].forEach(id=>{const r=rs(id);if(r&&r.o=='swn'){r.o=P;r.c=35;n++}});if(n)lg('四川、中央に歸順す')}
   if(!v.c36&&d>=1936*4+2){v.c36=1;let n=0;['knn','hai','kmg'].forEach(id=>{const r=rs(id);if(r&&['lzj','swn'].includes(r.o)){r.o=P;r.c=35;n++}});if(n)lg('兩廣事變收まり、廣東・廣西・雲南、中央に歸す')}
   if(!v.xa&&d>=1936*4+3){v.xa=1;if(!S.war.ccp){S.rel.ccp=Math.max(S.rel.ccp||0,0);up('stab',4);lg('西安事件。内戰を停め、國共合作して抗日に當る')}}}
- if(!v.rk&&d>=1937*4+2&&alv('jp')){v.rk=1;if(!S.war.jp){decl2('jp');lg('盧溝橋事件。日本と全面戰爭に入る')}E.jp=Math.max(E.jp||0,120);let n=0;['hok','tjn','umo'].forEach(id=>{const r=rs(id);if(r&&r.o=='yxs'){take(id,'jp');n++}});if(n)lg('北平・天津・内蒙古、日本軍の手に陷つ')}
+ if(!v.rk&&d>=1937*4+2&&alv('jp')&&aiOK('jp','cn')){v.rk=1;if(!S.war.jp){decl2('jp');lg('盧溝橋事件。日本と全面戰爭に入る')}E.jp=Math.max(E.jp||0,120);let n=0;['hok','tjn','umo'].forEach(id=>{const r=rs(id);if(r&&r.o=='yxs'){take(id,'jp');n++}});if(n)lg('北平・天津・内蒙古、日本軍の手に陷つ')}
  if(!v.hfj&&d>=1937*4+3&&S.war.jp){v.hfj=1;const r=rs('shd');if(r&&r.o=='yxs'){take('shd','jp');up('stab',-2);lg('韓復榘、戰はずして山東を棄つ。日本軍、濟南・青島に入る')}}
  if(!v.qmv&&!own('chu')&&S.war.jp){const j=rs('jyu');if(j&&(j.o==P||j.o=='swn')){v.qmv=1;j.o=P;j.c=Math.max(j.c,60);up('stab',20);lg('首都南京を失ふ。國民政府、重慶へ遷都して抗戰を續く')}}
  if(S.war.jp){
@@ -984,7 +1021,7 @@ function cnStory(v,d,E){const own=id=>{const r=rs(id);return r&&r.o==P},adj=id=>
   if(!v.wjw&&d>=1940*4&&alv('jp')){v.wjw=1;up('stab',-6);lg('汪兆銘、日本と通じ南京に國民政府を僭稱す')}
   if(!v.n4a&&d>=1941*4&&alv('ccp')&&!S.war.ccp){v.n4a=1;S.rel.ccp=(S.rel.ccp||0)-30;up('stab',-3);lg('皖南事變。國共の對立、再び深まる')}
   if(!v.avg&&d>=1941*4+2&&(S.rel.us||0)>=20&&!S.war.us&&alv('us')){v.avg=1;S.air+=6;lg('米義勇航空隊（飛虎隊）、來援す')}
-  if(!v.ph&&d>=1941*4+3&&alv('jp')&&alv('us')&&!isWW('jp','us')&&!S.war.us){v.ph=1;setWW('jp','us');setWW('gb','jp');S.rel.us=Math.max(S.rel.us||0,80);S.rel.gb=Math.max(S.rel.gb||0,60);up('stab',5);lg('日本、眞珠灣を奇襲。米英、對日參戰す。中國は連合國の一員となる')}
+  if(!v.ph&&d>=1941*4+3&&alv('jp')&&alv('us')&&!isWW('jp','us')&&!S.war.us&&aiOK('jp','us')){v.ph=1;setWW('jp','us');setWW('gb','jp');S.rel.us=Math.max(S.rel.us||0,80);S.rel.gb=Math.max(S.rel.gb||0,60);up('stab',5);lg('日本、眞珠灣を奇襲。米英、對日參戰す。中國は連合國の一員となる')}
   if(!v.ichi&&d>=1944*4+1&&alv('jp')){v.ichi=1;E.jp=(E.jp||0)+50;lg('日本軍、大陸打通作戰（一號作戰）を發動す')}
   const usw=isWW('jp','us');if(alv('jp')){if(!usw)E.jp=cl(E.jp||100,60,150);else E.jp=Math.max(5,(E.jp||100)-((S.y-1941)*5+4))}
   if(!v.ab45&&usw&&d>=1945*4+2&&alv('jp')){v.ab45=1;E.jp=Math.min(E.jp,8);lg('米國、廣島・長崎に原子爆彈を投下。蘇聯も對日參戰す')}
@@ -995,14 +1032,14 @@ function cnStory(v,d,E){const own=id=>{const r=rs(id);return r&&r.o==P},adj=id=>
  if(v.v_jp&&!v.rcv){v.rcv=1;let n=0;S.R.forEach(r=>{if(r.o=='jp'&&(CNG.includes(r.or)||r.id=='man'||r.id=='tai')){r.o=P;r.c=40;n++}});lg('抗戰勝利。淪陷區・滿洲・臺灣 '+n+'地を收復す');up('stab',10)}}
 function world2(){const v=S.ev,d=S.y*4+S.q,E=S.E,pc=pactMap();if(P=='cn')cnStory(v,d,E);
  if(P=='de'){if(!v.us2&&S.war.gb&&d>=1942*4&&!S.war.us&&alv('us')&&!pc.us){v.us2=1;decl2('us');lg('米國、英佛を援けて參戰す')}
-  if(!v.su2&&!S.war.su&&alv('su')&&!pc.su&&d>=1942*4&&Math.random()<.25){v.su2=1;decl2('su');lg('魯西亞、背後より侵攻す')}
-  if(!v.jpw&&d>=1941*4+3&&S.rel.jp>=50&&!S.war.jp&&alv('jp')&&alv('us')&&!isWW('jp','us')){v.jpw=1;setWW('jp','us');lg('日本、對米英開戰。米英は太平洋にも兵を割く')}
+  if(!v.su2&&!S.war.su&&alv('su')&&aiOK('su','de')&&!pc.su&&d>=1942*4&&Math.random()<.25){v.su2=1;decl2('su');lg('魯西亞、背後より侵攻す')}
+  if(!v.jpw&&d>=1941*4+3&&S.rel.jp>=50&&!S.war.jp&&alv('jp')&&alv('us')&&!isWW('jp','us')&&aiOK('jp','us')){v.jpw=1;setWW('jp','us');lg('日本、對米英開戰。米英は太平洋にも兵を割く')}
   if(v.jpw){E.us=Math.max(5,E.us-1.5);E.gb=Math.max(5,E.gb-1)}}
- if(P=='su'){if(!v.barb2&&d>=1941*4+2&&!S.war.de&&alv('de')&&!(pc.de&&S.rel.de>=80)){v.barb2=1;decl2('de');S.army*=.85;lg('第三帝國、不意に侵攻す。大祖國戰爭始まる')}
-  if(!v.jp2&&d>=1941*4+2&&!S.war.jp&&alv('jp')&&!pc.jp&&Math.random()<.2){v.jp2=1;decl2('jp');lg('日本、北進す')}
+ if(P=='su'){if(!v.barb2&&d>=1941*4+2&&!S.war.de&&alv('de')&&aiOK('de','su')&&!(pc.de&&S.rel.de>=80)){v.barb2=1;decl2('de');S.army*=.85;lg('第三帝國、不意に侵攻す。大祖國戰爭始まる')}
+  if(!v.jp2&&d>=1941*4+2&&!S.war.jp&&alv('jp')&&aiOK('jp','su')&&!pc.jp&&Math.random()<.2){v.jp2=1;decl2('jp');lg('日本、北進す')}
   if(S.war.de){E.de=Math.max(5,E.de-(d>=1940*4?1.5:0)-(d>=1942*4?2.5:0));if(d>=1942*4&&S.rel.us>=0){S.oil+=4;S.mun+=3}}}
- if(P=='us'){if(!v.ph&&d>=1941*4+3&&!S.war.jp&&alv('jp')&&!pc.jp){v.ph=1;decl2('jp');S.navy*=.8;lg('日本、眞珠灣を奇襲す')}
-  if(!v.dw&&S.war.jp&&!S.war.de&&alv('de')&&!pc.de){v.dw=1;decl2('de');lg('第三帝國、米國に宣戰す')}
+ if(P=='us'){if(!v.ph&&d>=1941*4+3&&!S.war.jp&&alv('jp')&&aiOK('jp','us')&&!pc.jp){v.ph=1;decl2('jp');S.navy*=.8;lg('日本、眞珠灣を奇襲す')}
+  if(!v.dw&&S.war.jp&&!S.war.de&&alv('de')&&aiOK('de','us')&&!pc.de){v.dw=1;decl2('de');lg('第三帝國、米國に宣戰す')}
   if(d>=1941*4+2&&!v.suc2&&E.de>5&&alv('de')&&alv('su')){E.su=Math.min(100,E.su-4*E.de/100+1+(S.war.de?1:0));E.de=Math.max(5,E.de-3*E.su/100-(S.war.de?1.5:0));if(E.su<=15){v.suc2=1;lg('魯西亞、第三帝國に屈す')}}
   if(S.war.de&&E.de<=10&&!S.offer.de){S.offer.de=1;lg('第三帝國、降伏を申し入る')}}
  if(P=='gb')gbStory(v,d,E,pc)}
@@ -1072,12 +1109,12 @@ function war(){const W=S.war,E=S.E;
  ['cn','su','us'].forEach(x=>{if(W[x]&&S.E[x]<2000/NQ[x][5]&&!S.offer[x]&&!offCD(x)&&canSur(x)){S.offer[x]=1;lg(SN(x)+'、降伏を申し入る')}});
  S.army=Math.max(0,S.army)}
 function euro(){const E=S.E,v=S.ev,d=S.y*4+S.q;if(!v.bal&&d>=1940*4+2){v.bal=1;const t=['est','lat','blt'].map(id=>rs(id)).filter(r=>r&&r.o=='nt');if(t.length){t.forEach(r=>r.o='su');lg('魯西亞、波羅的海三國を併合す（獨ソ密約に基づく）')}}
- if(!v.eu&&d>=1939*4+3&&alv('de')&&alv('gb')){v.eu=1;setWW('de','gb');E.gb-=20;lg(S.war.gb?'第三帝國、波蘭に侵攻。英國は東西二正面となる':'第三帝國、波蘭に侵攻。歐州大戰勃發')}
+ if(!v.eu&&d>=1939*4+3&&alv('de')&&alv('gb')&&aiOK('de','gb')){v.eu=1;setWW('de','gb');E.gb-=20;lg(S.war.gb?'第三帝國、波蘭に侵攻。英國は東西二正面となる':'第三帝國、波蘭に侵攻。歐州大戰勃發')}
  if(!v.fall&&d>=1940*4+2&&v.eu&&alv('de')&&alv('fr')){v.fall=1;E.fr=8;E.nl=10;lg('佛蘭兩國、第三帝國に屈す。南方の守り手薄となる');frFall()}
  if(!v.int&&d>=1941*4&&alv('de')&&alv('su')&&!isWW('de','su')){v.int=1;if(S.rel.de>=40||S.inf>=80)lg('密電：第三帝國、本年夏に魯西亞侵攻を計畫。極東魯軍は西送の見込み')}
- if(!v.barb&&d>=1941*4+2&&alv('de')&&alv('su')&&!isWW('de','su')){v.barb=1;setWW('de','su');if(!S.war.su&&!S.war.de)S.dc='hoku';lg(S.war.de?'第三帝國、魯西亞にも侵攻。獨軍は東西二正面となる':S.war.su?'第三帝國、魯西亞に侵攻。帝國と東西より魯西亞を挾撃す':'第三帝國、魯西亞に侵攻。獨魯戰開始')}
+ if(!v.barb&&d>=1941*4+2&&alv('de')&&alv('su')&&!isWW('de','su')&&aiOK('de','su')){v.barb=1;setWW('de','su');if(!S.war.su&&!S.war.de)S.dc='hoku';lg(S.war.de?'第三帝國、魯西亞にも侵攻。獨軍は東西二正面となる':S.war.su?'第三帝國、魯西亞に侵攻。帝國と東西より魯西亞を挾撃す':'第三帝國、魯西亞に侵攻。獨魯戰開始')}
  if(S.rel.ind_wjw!=null)S.rel.ind_wjw=100;if(!v.wjw&&d>=1940*4+1&&S.war.cn&&!S.dc&&(rs('sha').o==P||rs('chu').o==P)){v.wjw=1;S.dc='wang'}if(!v.hull&&d>=1941*4+3&&S.emb&&!S.war.us&&!S.dc){v.hull=1;S.dc='hull'}
- if(!v.ue&&!S.ev.usw&&alv('de')&&alv('us')&&!isWW('de','us')&&((S.war.us&&S.al.ax&&d>=1941*4+3)||(d>=1943*4&&v.eu))){v.ue=1;setWW('de','us');lg(S.war.us&&S.al.ax?'第三帝國、米國に宣戰。米國は二正面戰爭へ':'米國、歐州戰に參戰')}
+ if(!v.ue&&!S.ev.usw&&alv('de')&&alv('us')&&!isWW('de','us')&&aiOK('de','us')&&((S.war.us&&S.al.ax&&d>=1941*4+3)||(d>=1943*4&&v.eu))){v.ue=1;setWW('de','us');lg(S.war.us&&S.al.ax?'第三帝國、米國に宣戰。米國は二正面戰爭へ':'米國、歐州戰に參戰')}
  if(v.barb&&!v.mos&&d>=1941*4+3&&!v.dec&&!v.suc){v.mos=1;if(S.war.su||(!S.neu&&S.army>=150)){E.su-=15;lg('極東魯軍、帝國を恐れて動けず。獨軍、莫斯科に迫る')}else{E.su+=8;v.fe=1;lg('極東魯軍、西へ轉進し莫斯科は持ち堪ふ。極東は手薄となる')}}
  if(v.barb&&!v.dec&&!v.suc){const gW=v.eu&&!S.ev.usw?.3*cl(E.gb/60,0,1):0,uW=v.ue&&!S.ev.usw?.8*(S.war.us?.6:1):0,es=1/(1+gW+uW),ll=0;S.esh=es;E.su=Math.min(100,E.su-6*E.de/100*Math.sqrt(qm('de')*eqO('de')/(qm('su')*eqO('su')))*es+1+ll-(S.rel.tr>=60?1:0));E.de-=5*E.su/100*Math.sqrt(qm('su')*eqO('su')/(qm('de')*eqO('de')))*es+gW*2+uW*5;
   if(E.su<=15){v.suc=1;if(S.NI)S.NI.su*=.5;E.su=10;if(S.war.su){S.offer.su=1;lg('魯西亞崩壞。極東魯軍、降伏を申し入る')}else lg('魯西亞崩壞。西比利亞は無主の地となる')}
@@ -1090,13 +1127,13 @@ function next(){if(S.over)return;invK.clear();chkSur();if(S.cs){rd();toast('割�
  if(S.oil<0){S.oil=0;if(!S.os)lg('石油枯渇。軍の行動力半減');S.os=1}else S.os=0;
  S.fund+=c.inc-c.upk-bondNet();gifSeason(c);if(S.fund<0){up('stab',-3);lg('國帑缺乏、民心離反')}
  S.food+=c.food-c.need;let fam=0;if(S.food<0){S.food=0;fam=1;up('ken',-2*(1-S.ika/200));up('stab',-3);lg('食糧不足、國民の健康損なはる')}
- const gr=pgr(fam);
+ const gr=pgr(fam,1);
  S.R.forEach((r,i)=>{if(r.o!=P)return;if(r.id==HM()){r.p*=1+gr/400;S.zai*=1+gr/400;return}if(r.ni){r.p*=1+gr/400;r.c=100;if(HSPL.includes(r.id))r.jp=r.p;return}
   const gh=Math.min(3.85,1+Math.min(3,L('umi')*.3)*.4-(fam?1:0));colMig(r,i);if(r.jp>0&&r.id!=HMO[P])ojG(r);else{r.p*=1+gh/400;if(r.id==HMO[P])r.jp=r.p}r.c=Math.min(100,r.c+(isC(i)||r.an?.4:atW(r.or)?-.8:.3)+(RD[i][8].includes('e')?1:0)+S.ika/500);
   if(r.c<5){r.o=r.or;r.c=0;lg(RD[i][1]+'で叛亂、支配を失ふ')}});
  volEm();denMig();if(S.ken<S.ika)up('ken',(S.ika-S.ken)*.02);S.rq=S.rq.filter(id=>!S.tech[id]);if(S.rq.length){const sh=c.sci+S.sci/S.rq.length;S.sci=0;S.rq.slice().forEach(id=>{S.tp[id]=(S.tp[id]||0)+tcap(id,sh);tdone(id)})}else S.sci+=c.sci;
  adEff();natInit();S.egL=S.egL||{};S.gL=S.gL||{};for(const o in BG){S.NH[o]*=1+ngr(o)/400;S.NI[o]*=1+egr(o)/400;const g=gnpO(o),g0=S.gL[o];if(g0>0){const ob=Math.max(-20,Math.min(20,(g/g0-1)*400));S.egL[o]=(S.egL[o]??eref(o))*.75+ob*.25}S.gL[o]=g}S.R.forEach(r=>{if(BG[r.o]&&r.o!=P&&!(S.AIX&&S.AIX[r.o]))r.p*=1+ngr(r.o)/400});
- c100();emU();lmC();story30();if(P=='jp'){war();euro()}else{war2();world2()}allyHelp();tAI();jfEff();aidFlow();warDrift();gueCost();gueEnd();eAuto();pvSeason();aiAll();if(!fam&&S.stab<50+S.fai*.3)up('stab',.4+S.fai/200+S.kyo/400);if(!fam&&S.stab<100)up('stab',Math.min(.8,.08*Math.sqrt(ivx())));
+ c100();emU();lmC();story30();if(P=='jp'){war();euro()}else{war2();world2()}allyHelp();tAI();jfEff();aidFlow();warDrift();gueCost();gueEnd();eAuto();pvSeason();aiAll();try{aiDip()}catch(e){console.error('aiDip',e)}if(!fam&&S.stab<50+S.fai*.3)up('stab',.4+S.fai/200+S.kyo/400);if(!fam&&S.stab<100)up('stab',Math.min(.8,.08*Math.sqrt(ivx())));
  S.ind*=1+S.sav/20000*gmul();lqAge();if(++S.q>3){S.q=0;S.y++}
  if(!S.q){const h=HCM.find(([y])=>y==S.y);if(h)lg('〔'+S.y+'〕'+h[1])}
  S.ap=S.ap+apMax();
@@ -1159,7 +1196,7 @@ shi:c=>`<div class="st">${cell('石油 産出',c.oil.toFixed(1),'消費 '+c.oilU
 ken:c=>`<p class="p one">原爆研究の突貫：模倣・情報・勤勉と研究所（科學振興）で最短期間が縮む。現在 ×${tboost().toFixed(2)}・原子爆彈 最短${Math.ceil(16/tboost())}季、二號・F號 最短${Math.ceil(4/tboost())}季</p><p class="p">研究點 毎季 +${c.sci.toFixed(1)}・研究所 ${S.lab}${S.sci>=1?`・未配分 ${f(S.sci)}`:''}。着手中の研究は、それぞれ毎季この研究點をまるごと得る。幾つ同時に着手しても遲れない。「集中研究」で行動を1つ使ふと、その研究に1季分の研究點を上乘せできる。未配分の點（機密收集や完成時の餘り）は着手中の研究に分けて足す。中斷しても進み具合は殘る。</p>`+TD.map(x=>{const id=x[0],dn=S.tech[id],cu=S.rq.includes(id),a=av(x),pg=Math.min(100,(S.tp[id]||0)/x[2]*100),n=Math.max(1,S.rq.length);
  const st=dn?'完成':cu?`研究中 ${Math.round(pg)}%・あと約${Math.max(1,Math.ceil((x[2]-(S.tp[id]||0))/Math.max(.1,tcap(id,c.sci))))}季`:pg>0?`中斷中 ${Math.round(pg)}%`:a?'':(TY[id]&&S.y<TY[id]?TY[id]+'年より（核分裂の發見後）':'要 '+x[3].split(',').map(tn).join('・'));
  return`<div class="row"><div><span class="nm">${tn(x[0])}</span><div class="meta">${x[4]} ・${x[2]}點${st?' ・'+st:''}</div>${!dn&&pg>0?`<div class="bar"><i style="width:${pg}%"></i></div>`:''}</div><div class="bt">${cu?`<button class="sm on" data-a="rf:${id}"${can({fund:5})?'':' disabled'}>集中研究 帑5</button>`:''}${a?`<button class="sm" data-a="rs:${id}">${cu?'中斷':'研究に着手'}</button>`:''}</div></div>`}).join(''),
-gai:()=>`${P=='cn'?cnPanel():''}<h2>國別經濟力番付</h2><div>${rank(calc())}</div><h2>軍備番付</h2>${milPanel()}${S.y>=1945?postPanel():''}${envoyPanel()}<p class="p">國内總生産＝工業力 × 人口 × 民心 × 電力。全ての國を同じ式で算出し、列國の工業力は貯蓄で、人口は健康と醫學で毎季伸びる。領土を失へば人口が減り、外地・植民地の人口は本國より輕く數へる。國力はこの國内總生産に民力を掛けたもの。</p><h2>民力番付</h2><div class="tw">${ntab()}</div><p class="p">民力＝（能力・勤勉・俊敏・健康の平均）の1.5乘 × 協調 × 醫學。國力に掛かり、敵の守備と戰力にも乘る。敵の情報は守備に、米國の勤勉と貯蓄は戰時の増産に、信仰は降伏の遲速に、協調は國力と戰力に、行動數（勤勉＋俊敏を25で割る）は敵の反攻と回復の頻度に効く。</p><h2>關係</h2><div>${Object.keys(S.rel).filter(k=>k!=P&&k!='ind').map(k=>[k,NN[k]||ON[k]||k]).sort((a,b)=>(S.rel[b[0]]||0)-(S.rel[a[0]]||0)).map(([k,n])=>{const rv=S.rel[k]||0,st=P!='jp'?(atW(k)?'交戰':(S.pact||{})[k]?'不可侵':''):k=='th'&&S.al.th?'同盟':k=='de'&&S.al.ax?'同盟':(k=='us'||k=='gb'||k=='nl')&&S.war.us?'交戰':k=='gb'&&rv>=40?'通商':k=='nl'&&rv>=40?'協定':k=='pt'&&rv>=50?'通商':k=='tr'&&rv>=60?'協力':k=='es'&&S.ev.es?'協力':k=='fr'&&S.ev.fall?'維希':k=='us'&&S.emb?'禁輸':k=='su'&&S.ev.suc?'崩壞':k=='su'&&S.war.su?'交戰':k=='su'&&S.neu?'中立':'';return qb(n+(st?' '+st:''),rv+100,200).replace(/<span>\d+<\/span><\/div>$/,`<span>${Math.round(rv)}</span></div>`)}).join('')}</div>
+gai:()=>`${P=='cn'?cnPanel():''}${dipPanel()}<h2>國別經濟力番付</h2><div>${rank(calc())}</div><h2>軍備番付</h2>${milPanel()}${S.y>=1945?postPanel():''}${envoyPanel()}<p class="p">國内總生産＝工業力 × 人口 × 民心 × 電力。全ての國を同じ式で算出し、列國の工業力は貯蓄で、人口は健康と醫學で毎季伸びる。領土を失へば人口が減り、外地・植民地の人口は本國より輕く數へる。國力はこの國内總生産に民力を掛けたもの。</p><h2>民力番付</h2><div class="tw">${ntab()}</div><p class="p">民力＝（能力・勤勉・俊敏・健康の平均）の1.5乘 × 協調 × 醫學。國力に掛かり、敵の守備と戰力にも乘る。敵の情報は守備に、米國の勤勉と貯蓄は戰時の増産に、信仰は降伏の遲速に、協調は國力と戰力に、行動數（勤勉＋俊敏を25で割る）は敵の反攻と回復の頻度に効く。</p><h2>關係</h2><div>${Object.keys(S.rel).filter(k=>k!=P&&k!='ind').map(k=>[k,NN[k]||ON[k]||k]).sort((a,b)=>(S.rel[b[0]]||0)-(S.rel[a[0]]||0)).map(([k,n])=>{const rv=S.rel[k]||0,st=P!='jp'?(atW(k)?'交戰':(S.pact||{})[k]?'不可侵':''):k=='th'&&S.al.th?'同盟':k=='de'&&S.al.ax?'同盟':(k=='us'||k=='gb'||k=='nl')&&S.war.us?'交戰':k=='gb'&&rv>=40?'通商':k=='nl'&&rv>=40?'協定':k=='pt'&&rv>=50?'通商':k=='tr'&&rv>=60?'協力':k=='es'&&S.ev.es?'協力':k=='fr'&&S.ev.fall?'維希':k=='us'&&S.emb?'禁輸':k=='su'&&S.ev.suc?'崩壞':k=='su'&&S.war.su?'交戰':k=='su'&&S.neu?'中立':'';return qb(n+(st?' '+st:''),rv+100,200).replace(/<span>\d+<\/span><\/div>$/,`<span>${Math.round(rv)}</span></div>`)}).join('')}</div>
 <h2>外交</h2><div class="g">${P=='jp'?['de','it','th','ax','gb','fr','fin','es','nl','pt','tr','us','su'].map(ab).join(''):Object.keys(S.rel).filter(k=>k!=P).map(dipB).join('')}</div>${tPanel()}
 <div${P=='jp'?'':' hidden'}><h2>植民地の獨立派指導者</h2><p class="p">支援すると攻略が容易になり、占領後の支配も高まる。信頼80以上で宗主國が弱れば蜂起工作が可能（成算は情報次第）。</p></div>`+Object.keys(P=='jp'?S.L:{}).map(id=>{const r=rs(id),v=S.L[id],o=r.o,ok=!fr(r);return`<div class="row"><div><span class="nm">${RD[ri(id)][1]} 獨立派</span><span class="o" style="color:${oc(o)}">${ON[o]}</span><div class="meta">信頼 ${Math.round(v)}</div><div class="bar"><i style="width:${v}%"></i></div></div><div class="bt">${ok?`<button class="sm" data-a="sp:${id}"${can({fund:5})&&v<100?'':' disabled'}>支援 帑5</button><button class="sm r" data-a="up:${id}"${can({fund:10})&&v>=80&&ef(o)<=.7?'':' disabled'}>蜂起工作 帑10</button>`:''}</div></div>`}).join(''),
 ho:c=>`${P=='jp'?'':`<p class="p">${PS().g}</p>`}<p class="p"${P=='jp'?'':' hidden'}>行動數は勤勉と俊敏の合計を25で割った數。使ひ殘しは毎季の5倍まで持ち越せる。裁可で季が進む。國力は工業力・民力・人口・民心で決まる。石油は米國頼みゆゑ大慶油田を急げ（地質探査で發見）。昭和16年夏、第三帝國は魯西亞に侵攻し極東魯軍は手薄になる。解放した地は盟邦となり資源の半ばを供す。原爆は二號・F號研究と原子爆彈研究の後、鈾10で製造。</p>
