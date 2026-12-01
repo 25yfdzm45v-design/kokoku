@@ -1047,12 +1047,14 @@ function crStep(){const d=.01+Math.min(.02,.002*L('dok')+.002*L('ngi'));crR().fo
 function crPanel(){const R=crR().slice().sort((a,b)=>(b.cr??1)-(a.cr??1)).slice(0,10),c=calc(),k=crCost(c),nm=r=>P=='jp'&&JAR[r.id]||RD[ri(r.id)][1];return`<h2>治安</h2><p class="p">犯罪率（1が平常）全國 ${crA().toFixed(2)}。外地からの流入が多い地で高まり、年を追って同化で平準化する（同化促進・内外一體で早まり、治安強化で下がる）。都市・失業・格差でも上がる。高いと税收が落ち（×${crM().toFixed(3)}）、治安經費が掛かる（毎季 國 ${yen(k[0])}・地方 ${yen(k[1])}）。</p><div class="fl">${R.map(r=>`<span class="chip${(r.cr??1)>1.2?' k':''}">${nm(r)} ${(r.cr??1).toFixed(2)}${r.gi>.005?'・外地出身'+(r.gi/r.p*100).toFixed(1)+'%':''}</span>`).join('')}</div>`}
 /* 農業開發：溫暖な地（三期作）は增産策が1.6倍效き、北方の平野は開發次第で飛躍的に伸びる。[最大倍率,開發で加はる量]。
    史實の伸びを參考：東北三省の穀物 1930年代 約1800萬噸→2020年 約1億3700萬噸（約7.6倍）、臺灣の米 1920年代→1970年代 約3.5倍、比律賓の米 1940→2020 約9倍、泰・越南 約6倍。未開發の國でも果たした伸びなので、開發を重ねれば屆く */
-const AGP={man:[7,0],enk:[3,0],kar:[1,1],kka:[1,1],umo:[4,0],cho:[1.5,0],tai:[3.5,0],nan:[2,0],nsw:[2,0],phi:[6,0],fin:[5,0],thi:[5,0],jaw:[5,0],sum:[4,0],bir:[3,0],mal:[3,0],hai:[3,0],knn:[3,0],ran:[2,0]};
+const AGP={man:[7,0],enk:[4,0],kar:[1,1],kka:[1,1],umo:[4,0],cho:[1.5,0],tai:[3.5,0],nan:[2,0],nsw:[2,0],phi:[6,0],fin:[5,0],thi:[5,0],jaw:[5,0],sum:[4,0],bir:[3,0],mal:[3,0],hai:[3,0],knn:[3,0],ran:[2,0]};
 const WRM=new Set(['tai','nan','nsw','phi','fin','thi','jaw','sum','bir','mal','sgp','hai','knn','ran','hkg']);
 function agM(r,d){const a=AGP[r.id],g=r.agd||0;return a?d*(1+(a[0]-1)*g)+a[1]*g:d}
 function agV(){const t=S.tech||{};return(.0005+.0015*Math.sqrt(L('kok')+L('fer')))*(1+.25*((t.fe1?1:0)+(t.fe2?1:0)+(t.fe3?1:0)))}
-function agStep(){const v=agV();S.R.forEach(r=>{if(r.o==P&&AGP[r.id]&&(r.agd||0)<1)r.agd=Math.min(1,(r.agd||0)+v*Math.max(.2,(r.c||0)/100))})}
-function agPanel(){const A2=S.R.filter(r=>r.o==P&&AGP[r.id]);if(!A2.length)return'';return`<h2>農業開發</h2><p class="p">溫暖な地（臺灣・南洋・南方）は三期作ができ、增産策が1.6倍效く。北方の平野（滿洲・沿海州・樺太・内蒙古）と各地の田畑は、開發が進むほど收量が伸びる（最大の倍率は史實の伸びを參考）。開發は國土開發・資源開發の積み重ね・肥料の研究・支配の度合で進む（今は支配100で毎季 +${(agV()*100).toFixed(2)}%）。土地を失っても開發は殘る。</p><div class="fl">${A2.map(r=>{const a=AGP[r.id],g=r.agd||0;return`<span class="chip">${RD[ri(r.id)][1]} ${Math.round(g*100)}%・×${(1+(a[0]-1)*g).toFixed(1)}${a[1]?'＋'+(a[1]*g).toFixed(1):''}／最大×${a[0]}${a[1]?'＋'+a[1]:''}${WRM.has(r.id)?'・三期作':''}</span>`}).join('')}</div>`}
+/* 滿洲・沿海州は支那の農民（山東・河北から渡った移住者）が耕すので開發が一・五倍速い */
+const AGF={man:1.5,enk:1.5};
+function agStep(){const v=agV();S.R.forEach(r=>{if(r.o==P&&AGP[r.id]&&(r.agd||0)<1)r.agd=Math.min(1,(r.agd||0)+v*(AGF[r.id]||1)*Math.max(.2,(r.c||0)/100))})}
+function agPanel(){const A2=S.R.filter(r=>r.o==P&&AGP[r.id]);if(!A2.length)return'';return`<h2>農業開發</h2><p class="p">溫暖な地（臺灣・南洋・南方）は三期作ができ、增産策が1.6倍效く。北方の平野（滿洲・沿海州・樺太・内蒙古）と各地の田畑は、開發が進むほど收量が伸びる。滿洲と沿海州は支那の農民が耕すので開發が一・五倍速い（最大の倍率は史實の伸びを參考）。開發は國土開發・資源開發の積み重ね・肥料の研究・支配の度合で進む（今は支配100で毎季 +${(agV()*100).toFixed(2)}%）。土地を失っても開發は殘る。</p><div class="fl">${A2.map(r=>{const a=AGP[r.id],g=r.agd||0;return`<span class="chip">${RD[ri(r.id)][1]} ${Math.round(g*100)}%・×${(1+(a[0]-1)*g).toFixed(1)}${a[1]?'＋'+(a[1]*g).toFixed(1):''}／最大×${a[0]}${a[1]?'＋'+a[1]:''}${WRM.has(r.id)?'・三期作':''}</span>`}).join('')}</div>`}
 /* 輸出：餘った食糧・資源を相手國に賣る。多いほど親密度が上がり、相手の我が國への依存が高まるほど、その國から攻められにくい */
 const TRG=[['food','食糧',1],['coal','石炭',.6],['iron','鐵',.8],['oil','石油',1.6]];
 function dpF(x,y){return y==P?1-.8*Math.min(1,(S.dep||{})[x]||0):1}
