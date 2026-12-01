@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="皇國經綸"><meta name="theme-color" content="#181e2c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
-<title>帝國經綸 Ver.76</title>
+<title>帝國經綸 Ver.77</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* 作戰室の机上：鐵紺の地に國防色の罫。金は見出し、朱は戰と裁可印にのみ使ふ */
@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.76</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.77</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -396,10 +396,15 @@ R:RD.map(r=>({id:r[0],o:r[2],p:r[3],c:r[4],or:r[2]})),D:DD.map(d=>({v:d[5]})),lo
 
 const PF30={nai:64.45/70.6,csm:64.45/70.6,nsw:64.45/70.6,wal:.98,nir:.98,hkd:64.45/70.6,thk:64.45/70.6,chb:64.45/70.6,kin:64.45/70.6,cgs:64.45/70.6,kyu:64.45/70.6,cho:21.06/22,tai:4.59/5.5,kar:.98,nan:.7,man:30/37,kwa:.95/1.37,ind:338/380,jaw:.893,sum:.893,kal:.893,ran:.893,phi:.84,deu:.96,gbr:.98,fra:1,ita:.94,sue:.9,ukr:.93,blr:.93},
 G30={jp:.59,us:1.04,de:.71,su:.93,gb:.97,fr:.94,it:.87,cn:.76,nl:.84,es:.66,th:.62,pt:.62,tr:1.2,swe:.69,che:.85,prs:.4,tib:.25,zxl:.76,yxs:.76,lzj:.76,swn:.76,xbj:.76,ccp:.76};
+
+function sc21(o,pl){o.y=1921;o.q=3;o.sc21=1;const PF={jp:.87,su:.87,us:.86,gb:.95,de:.95,fr:.97};o.R.forEach(r=>{let f=PF[r.or]||(CNG.includes(r.or)?.97:.93);if(r.id=='cho')f=.83;r.p*=f});
+ if(o.ind)o.ind*=.8;o.fund=Math.round((o.fund||40)*.8);if(pl=='jp'){o.army*=1.1;o.navy*=1.1;o.air*=.4;['shd','enk','kka'].forEach(id=>{const r=o.R.find(x=>x.id==id);if(r){r.o='jp';r.c=id=='shd'?40:25}})}else if(pl=='de'){o.army*=.25;o.navy*=.3;o.air*=0}else{o.air*=.5}
+ o.trust=pl=='de'?35:pl=='su'?25:60;o.demo=pl=='jp'?40:pl=='us'||pl=='gb'||pl=='fr'?80:pl=='de'?55:20;o.log=[pl=='jp'?'大正十年十月　皇太子裕仁親王、攝政に就き、大日本帝國を率ゐる':'一九二一年　'+PLD[pl].n+'の'+PLD[pl].t+'として國を率ゐる']}
+function eraY(y,q){const d=y*4+(q||0);return d<1927*4?'大正'+kn(y-1911):'昭和'+kn(y-1925)}
 function sc30(o,pl){o.sc=1930;o.y=1930;o.R.forEach(r=>{r.p*=PF30[r.id]??.93});o.R.forEach(r=>{if(CNG.includes(r.or))r.p*=1.045;else if(r.or=='su')r.p*=1.04});{const j=o.R.find(r=>r.id=='jxi');if(j){j.o='ccp';j.or='ccp'}}const m=o.R.find(r=>r.id=='man');m.o='zxl';m.or='zxl';m.c=0;{const ya=o.R.find(r=>r.id=='yan');if(ya){ya.o='yxs';ya.or='yxs'}}o.war={};o.E.de=50;o.E.jp=80;o.E.cn=90;
  if(pl=='jp'){Object.assign(o,{ind:76,elec:520,army:85,navy:95,air:30,zai:1.5,stab:60,fund:90,mun:40});o.rel.de=60;o.rel.us=10;o.rel.gb=10;o.log=['昭和五年正月　昭和恐慌のさなか、御代を差配す']}
  else{const f={de:[.4,.35,.1],su:[.8,.6,.5],us:[.8,.85,.5],gb:[.8,.9,.5],cn:[.9,.8,.6]}[pl];o.army=Math.round(o.army*f[0]);o.navy=Math.round(o.navy*f[1]);o.air=Math.round(o.air*f[2]);o.log=[pl=='de'?'一九三〇年正月　國民社會主義獨逸勞働者黨の黨首として政權奪取を目指す':'一九三〇年正月　'+PLD[pl].n+'の'+PLD[pl].t+'として國を率ゐる']}}
-function story30(){if(S.sc!=1930)return;const v=S.ev,d=S.y*4+S.q,E=S.E;
+function story30(){if(S.sc!=1930)return;if(S.sc21)story21();if(S.y<1930)return;const v=S.ev,d=S.y*4+S.q,E=S.E;
  if(d<1939*4){E.de=Math.min(100,E.de+2);if(P!='jp'&&E.jp!=null)E.jp=Math.min(100,E.jp+1)}
  if(P=='de'&&!S.nzb&&d>=1933*4){lg('ヒトラー政權成る。第三帝國の始まり');nzB(S);lg('總統の下、民力各25上がり、大日本帝國との親密度100となる')}
  if(P!='jp')return;
@@ -451,7 +456,7 @@ function denMig(){const R=S.R,d={};R.forEach((r,i)=>{if(r.o==P&&r.p>0)d[i]=r.p/c
  for(const k in d){const i=+k,r=R[i];if(d[i]<=1)continue;const nb=RD[i][7].split('|').map(id=>ri(id)).filter(j=>j>=0&&d[j]!=null&&d[j]*1.15<d[i]);if(!nb.length)continue;const out=r.p*.003*Math.min(1,d[i]-1);nb.forEach(j=>mv.push([i,j,out/nb.length*Math.min(1,(d[i]-d[j])/d[i])]))}
  mv.forEach(([i,j,x])=>{const a=R[i],b=R[j];if(!(x>0)||a.p<=x*2)return;const jr=a.p>0?Math.min(1,(a.jp||0)/a.p):0,loc=Math.max(1e-9,a.p-(a.jp||0)),ol=a.lo!=null?Math.min(1,a.lo/loc):0,xl=x*(1-jr);a.p-=x;a.jp=Math.max(0,(a.jp||0)-x*jr);if(a.lo!=null)a.lo=Math.max(0,a.lo-xl*ol);b.p+=x;b.jp=(b.jp||0)+x*jr;if(xl*ol>0)b.lo=(b.lo||0)+xl*ol})}
 function colMig(r,i){if(P!='jp'||r.ni||r.id==HM()||!(isC(i)||r.an))return;const loc=Math.max(0,r.p-(r.jp||0)),x=loc*.0005;if(x>0){r.p-=x;if(r.lo!=null)r.lo=Math.max(0,r.lo-x*r.lo/Math.max(1e-9,loc));toHome(x)}}
-const ns=(pl='jp',sc=1937)=>{const o=ns1(pl);if(pl=='jp')o.fund=90;if(sc==1930)sc30(o,pl);else nzB(o);if(pl=='cn')cnInit(o,sc);o.bgd=1;o.ap=3*Math.floor((o.kin+o.shun)/25);o.oj=ojInit(o,pl,sc);o.oj0=o.oj;return o};
+const ns=(pl='jp',sc=1937)=>{const o=ns1(pl);if(pl=='jp')o.fund=90;if(sc==1930||sc==1921)sc30(o,pl);else nzB(o);if(sc==1921)sc21(o,pl);if(pl=='cn')cnInit(o,sc);o.bgd=1;o.ap=3*Math.floor((o.kin+o.shun)/25);o.oj=ojInit(o,pl,sc);o.oj0=o.oj;return o};
 const ns1=(pl='jp')=>{const o=ns0();o.E.jp=100;o.E.it=50;o.E.pol=60;if(pl=='jp')return o;const D=PLD[pl],q=NQ[pl];Object.assign(o,{pl,kin:q[0],nou:q[1],shun:q[2],ken:q[3],sav:q[4],fai:q[5],kyo:q[6],imi:q[7],inf:q[8],ika:q[9],zai:0,war:{},army:D.ar[0],navy:D.ar[1],air:D.ar[2],rel:{...D.rel},L:{},ind:null,log:['一九三七年正月　'+(pl=='de'?'第三帝國總統':D.n+'の'+D.t)+'として國を率ゐる']});o.R.forEach(r=>{if(r.o==pl)r.c=r.id==D.hm?100:D.core.includes(r.id)?90:70});o.ap=3*Math.floor((o.kin+o.shun)/25);return o};
 /* 雲上保存：claude.ai で開いた時は、閲覧者ごとの非公開領域にも自動記録と記録枠を書く。ブラウザの保存が消えても續けられる */
 var CDB=null,CDu=null,cdQ={},cdBusy=0,cdT=0,CSL={},xm='';
@@ -459,6 +464,7 @@ function cdRef(k){return CDB.doc('data/users/'+CDu+'/'+k)}
 function cdPut(k,j){if(!CDB)return;cdQ[k]=j||null;clearTimeout(cdT);cdT=setTimeout(cdFl,1200)}
 async function cdFl(){if(cdBusy||!CDB)return;cdBusy=1;let k;while((k=Object.keys(cdQ)[0])){const j=cdQ[k]||JSON.stringify(S);delete cdQ[k];let o;try{o=JSON.parse(j)}catch(e){continue}try{await cdRef(k).set({j,y:o.y||0,q:o.q||0,pl:o.pl||'jp',t:o.ts||Date.now()})}catch(e){if(e&&e.code=='unavailable'){await new Promise(r=>setTimeout(r,1500+Math.random()*1500));try{await cdRef(k).set({j,y:o.y||0,q:o.q||0,pl:o.pl||'jp',t:o.ts||Date.now()})}catch(e2){}}else if(e&&(e.code=='quota_exceeded'||e.code=='invalid_argument'))toast('雲上へ保存できなかった（容量）')}}cdBusy=0}
 function cdAdopt(j){const pv=S;try{S=JSON.parse(j)}catch(e){S=pv;return 0}mig();if(!S||S.v!==31){S=pv;return 0}fixR();P=S.pl||'jp';relFix();lqMig();rep=[];seen=S.log[0];had=true;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}return 1}
+Object.defineProperties(PLD.jp,{t:{get:()=>{try{return S&&S.y*4+(S.q||0)<1927*4?'攝政':'天皇'}catch(e){return'天皇'}},set(){},enumerable:true},lb:{get:()=>{try{return scSel==1921?'大日本帝國攝政宮':'大日本帝國天皇'}catch(e){return'大日本帝國天皇'}},set(){},enumerable:true}});
 const NZ=()=>{try{return !S||S.sc!=1930||!!S.nzb||S.y*4+(S.q||0)>=1933*4}catch(e){return true}};
 for(const M of [NN,ON])Object.defineProperty(M,'de',{get:()=>NZ()?'第三帝國':'獨逸',set(){},enumerable:true,configurable:true});
 Object.defineProperties(PLD.de,{n:{get:()=>NZ()?'第三帝國':'獨逸國',set(){},enumerable:true},t:{get:()=>NZ()?'第三帝國總統':'黨首',set(){},enumerable:true},h1:{get:()=>'帝國經綸',set(){},enumerable:true},lb:{get:()=>{try{return scSel==1930?'獨逸黨首':'第三帝國總統'}catch(e){return '第三帝國總統'}},set(){},enumerable:true}});
@@ -511,7 +517,7 @@ function toast(m){if(AIRUN)return;const t=$('#ts');t.textContent=m;t.hidden=fals
 const $=s=>document.querySelector(s),ri=id=>S.R.findIndex(r=>r.id==id),rs=id=>S.R[ri(id)],nm=r=>RD[S.R.indexOf(r)][1],
 cl=(v,a,b)=>Math.max(a,Math.min(b,v)),rn=()=>.5+Math.random(),
 kn=n=>{n=Math.floor(n);if(n<10)return NUM[n];const h=n/100|0,t=n%100/10|0,o=n%10;return(h?(h>1?NUM[h]:'')+'百':'')+(t?(t>1?NUM[t]:'')+'十':'')+(o?NUM[o]:'')},
-ds=()=>P=='jp'?`昭和${kn(S.y-1925)}年${QN[S.q]}`:`${S.y}年${QN[S.q]}`,lg=m=>{S.log.unshift(ds()+'　'+m);S.log.length=Math.min(S.log.length,150)},
+ds=()=>P=='jp'?`${eraY(S.y,S.q)}年${QN[S.q]}`:`${S.y}年${QN[S.q]}`,lg=m=>{S.log.unshift(ds()+'　'+m);S.log.length=Math.min(S.log.length,150)},
 up=(k,v)=>{const c=k=='stab'?100:k=='kyo'?(P=='jp'?300:200):Math.max(200,S[k]);let n=cl(S[k]+(v>0&&MRK.has(k)?v*gmul():v),0,c);if(n>=c-.5&&n<c)n=c;return S[k]=n},
 rel=(k,v)=>{S.rel[k]=cl(S.rel[k]+v,-100,100);if(k=='us'&&S.rel.us<-30&&!S.emb&&!S.war.us){S.emb=1;lg('米國、對日石油・屑鐵の禁輸を斷行')}},
 M=()=>(S.kin+S.shun+S.ken+S.nou)/240,oF=()=>(S.oil>0?1:.5)*(S.mun>0?1:.6)*(.9+S.kyo/1000)*eqF(),eqF=()=>Math.pow(Math.max(1,S.ind)/102,.3),
@@ -537,7 +543,7 @@ function calc(){homeNi();const c={food:0,coal:0,iron:0,oil:0,ura:0,gold:0,gas:0}
  effI();const eE=effE(),Fu=(S.ind*.1+Math.max(0,S.elec-(S.hyd||0))*.004)/eE,mx=S.mix,gU=Math.min(c.gas||0,Fu*mx.g),nU=S.tech&&S.tech.nuc&&(S.ura||0)>0?Fu*mx.n:0;c.effE=eE;c.fE=effF();c.uraU=nU*.05;c.oilU=Fu*mx.o+(Fu*mx.g-gU)+S.army*(n?.02:.008)+S.navy*(nw?.06:.02)+S.air*(n?.03:.012);
  c.coalU=Fu*mx.c+(Fu*mx.n-nU);c.elecD=(S.ind*6.5+S.arms*8)*(S.effE0||eE)/eE;c.elS=(S.elec+c.gas*15)*({su:.72,cn:.45}[P]||1);c.eF=Math.min({su:.7,cn:.5}[P]||1,c.elS/c.elecD);c.munP=(S.arms*S.ind/100*(1+.03*L('ind'))+S.ind*.03)*c.eF;c.munU=(n?S.army*.03+S.navy*.02:0)+(P=='su'?S.army*.03+S.air*.03:P=='cn'?S.army*.015+S.air*.02:0);c.medP=(S.phar+S.ika*.02)*(1+.03*L('ind'));c.medU=n?(S.army+S.navy)*.01:0;c.ironU=S.ind*.05;c.pe=pe;c.pop=pop;
  c.gnp=S.ind*(pe/87)*(.7+.3*S.stab/100)*(S.resF||1)*(.6+.4*c.eF)*(1+.02*L('ind')+.03*L('elc'));c.mr=Math.pow(M(),1.5)*(1+S.ika/1000)*(.85+S.kyo/400);c.gdp=c.gnp*c.mr;
- c.inc=c.gdp*.45*(.7+S.sav/300)*(1+L('com')*.03)*(1+.01*(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')))*Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(pe/87,.2)+c.gold;c.upk=S.army*.05+S.navy*.07+S.air*.05+n*2+c.imp;c.inc*=(1+pvInc())*syn()*c.fE;
+ c.inc=c.gdp*.45*(.7+S.sav/300)*(1+L('com')*.03)*(1+.01*(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')))*Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(pe/87,.2)+c.gold;c.upk=S.army*.05+S.navy*.07+S.air*.05+n*2+c.imp;c.inc*=(1+pvInc())*syn()*c.fE*ecoInc();
  c.sci=(c.gdp*.04*S.nou/60+S.lab*3+Object.keys(S.tr||{}).filter(k=>S.tr[k].all).length+S.ika*.02+(S.al.ax&&!S.ev.dec?2:0))*(1+S.imi/200)*gmul()*syn();return c}
 const can=c=>S.ap>0&&!S.over&&Object.keys(c).every(k=>S[k]>=c[k]);
 function spend(c){if(!can(c))return 0;for(const k in c)S[k]-=c[k];return 1}
@@ -546,6 +552,14 @@ const pOK=x=>x=='cn'?S.R.filter(r=>r.or=='cn'&&r.o==P).length>=3:S.E[x]<50;
 function endW(x){if(S.gue)S.gue[x]=0;if(P!='jp')return endW2(x);S.war[x]=0;S.offer[x]=0;{const n=S.R.filter(r=>r.o==P&&wk(r.or)==x).length;lg(SN(x)+'との戰終はる。占領地'+n+'を保ち、治安は回復に向かふ')}if(x=='us'){S.war.gb=0;S.emb=0;S.rel.us=-20;S.rel.gb=-20;S.rel.nl=-20;S.ev.usw=1}if(x=='su'){S.ev.suw=1;S.rel.su=-20}up('stab',6)}
 function peace(x){if(Math.random()<(x=='cn'?.5:.6)+S.inf/500){endW(x);lg(SN(x)+'と講和成る。占領地は帝國に歸す')}else lg('講和交渉不調')}
 const A={
+tight:{n:'金融引締め',c:{fund:2},d:'物價↓・景氣↓・為替高（效は數季で漸減）',f:()=>polAdd('tight')},
+ease:{n:'金融緩和',c:{fund:2},d:'景氣↑・物價↑・為替安（效は數季で漸減）',f:()=>polAdd('ease')},
+pub:{n:'公共投資',c:{fund:15},d:'景氣↑↑・電力 +10・民心 +1（財政赤字が殖える）',f:()=>{polAdd('pub');S.elec+=10;up('stab',1)}},
+aust:{n:'緊縮財政',c:{},d:'帑 +12（歳出削減）・景氣↓・民心 −2',f:()=>{polAdd('aust');S.fund+=12;up('stab',-2)}},
+bloc:{n:'ブロック經濟',c:{fund:5},get d(){return'勢力圈内の交易に切替（屬領が多いほど税收+）・世界不況の波及↓・國際信任↓'+(S.tpol=='bloc'?'（實施中）':'')},f:()=>{S.tpol='bloc';lg('ブロック經濟に移る')}},
+free:{n:'自由貿易',c:{fund:5},get d(){return'税收 +3%・世界景氣の波及↑・國際信任↑・列國との關係 +'+(S.tpol=='free'?'（實施中）':'')},f:()=>{S.tpol='free';Object.keys(S.rel).forEach(k=>{if(!atW(k))rel(k,3)});lg('自由貿易を宣す')}},
+tarU:{n:'關税引上げ',c:{fund:1},get d(){return'關税收入↑・國内産業保護・列國との關係↓・信任↓（現 '+(S.tar||0)+'）'},f:()=>{S.tar=Math.min(3,(S.tar||0)+1)},e:()=>(S.tar||0)<3},
+tarD:{n:'關税引下げ',c:{fund:1},get d(){return'物價↓・列國との關係↑・信任↑・關税收入↓（現 '+(S.tar||0)+'）'},f:()=>{S.tar=Math.max(-2,(S.tar||0)-1)},e:()=>(S.tar||0)>-2},
 sho:{n:'省力開發',c:{fund:8,iron:1},get d(){effI();return'燃料效率 +'+(1.5*espd()).toFixed(2)+'%（上限 '+Math.round(effCap()*100)+'%）・燃料を石炭から石油・瓦斯・原子力へ轉換・税收と成長↑'},f:()=>{effI();S.eff=Math.min(effCap(),S.eff+.015*espd());lv('sho')}}, elc:{n:'電源開發',c:{fund:10,iron:2},get d(){return'電力 +'+eY()+'萬瓩・全産業の生産性 +3%・税收↑'},f:()=>{S.elec+=eY();lv('elc')}},
 com:{n:'商業振興',c:{fund:8},d:'税收 +3%・人口增加 +0.05%/年・健康 +1・民心 +2',f:()=>{lv('com');up('ken',1);up('stab',2)}},
 ind:{n:'工業振興',c:{fund:10,iron:3,coal:3},d:'工業力 +5・健康 +2・生産性 +2%・軍需と藥品の産出 +3%・税收↑',f:()=>{S.ind+=5;up('ken',2);lv('ind')}},
@@ -616,9 +630,9 @@ function wRows(){const E=S.E;return PS().sl.map(([x,n])=>[x,n,E[x]]).map(([x,n,e
 function ntab(){const L=[[NN[P],[S.kin,S.nou,S.shun,S.ken,S.sav,S.fai,S.kyo,S.imi,S.inf,S.ika],1]].concat(Object.keys(NQ).filter(k=>k!=P&&!isI(k)).map(k=>[NN[k],NQ[k],0])).map(x=>[...x,mrq(x[1])]).sort((a,b)=>b[3]-a[3]);
  return`<table><tr><th>位</th><th>國</th><th>民力</th>${DO.map(j=>`<th>${QL[j]}</th>`).join('')}<th>行動</th><th>裝備</th></tr>${L.map((x,i)=>`<tr${x[2]?' class="jp"':''}><td>${i+1}</td><td>${x[0]}</td><td>${x[3].toFixed(2)}</td>${DO.map(j=>`<td>${Math.round(x[1][j])}</td>`).join('')}<td>${Math.floor((x[1][0]+x[1][2])/25)}</td><td>${(x[2]?eqF():eqO(Object.keys(NN).find(k=>NN[k]==x[0]))).toFixed(2)}</td></tr>`).join('')}</table>`}
 function slot(i){let x=null;try{x=JSON.parse(localStorage.getItem(K+'s'+i))}catch(e){}const c=CSL['s'+i];if(c){try{const y=JSON.parse(c);if(!x||(y.ts||0)>=(x.ts||0))return y}catch(e){}}return x}
-function dsOf(x){const p=x.pl||'jp';return p=='jp'?`昭和${kn(x.y-1925)}年${QN[x.q]}`:PLD[p].n+'・'+x.y+'年'+QN[x.q]}
+function dsOf(x){const p=x.pl||'jp';return p=='jp'?`${eraY(x.y,x.q)}年${QN[x.q]}`:PLD[p].n+'・'+x.y+'年'+QN[x.q]}
 function menu(){const sl=[1,2,3,4].map(i=>{const x=slot(i);return`<div class="row"><div><span class="nm">記録 ${kn(i)}</span><div class="meta">${x?dsOf(x)+' ・方針達成 '+Object.keys(x.ach||{}).length+(x.over?' ・終局':''):'空き'}</div></div><div class="bt">${fromGame?`<button class="sm" data-a="ms:${i}">${cf=='ms'+i?'もう一度押すと上書き':'ここへ記録'}</button>`:''}${x?`<button class="sm" data-a="ml:${i}">${cf=='ml'+i?'もう一度押すと讀込':'この記録から始める'}</button>`:''}</div></div>`}).join('');
- return`<h2>始め方</h2><div style="display:grid;gap:6px;max-width:320px">${[[1930,'昭和五年正月（昭和恐慌下）'],[1937,'昭和十二年正月（支那事變下）']].map(([y,l])=>`<button class="sm${scSel==y?' on':''}" data-a="msc:${y}">${l}</button>`).join('')}</div><p class="p">列強（日・獨・蘇・米・英・中）のAIも、プレーヤーと同じ行動數・内政施策・軍備・研究・資源と經濟の制約で國を運營する。</p><p class="p">${scSel==1930?'滿洲は未だ張學良の支配下で、帝國は關東州と滿鐵附屬地のみ。人口と工業力は昭和12年より少なく、支那とは平時。柳條湖事件・國際聯盟脱退・盧溝橋事件などで道を選ぶ。':'滿洲國は建國濟み、支那事變の最中から始まる。'}</p><div class="g" style="grid-template-columns:1fr 1fr">${Object.keys(PLD).map(k=>`<button class="act" data-a="mn:${k}"><b>${cf=='mn'+k?'もう一度押すと開始':PLD[k].lb}</b><span>${k=='jp'?(scSel==1930?'昭和五年':'昭和十二年'):(scSel==1930?'一九三〇年':'一九三七年')}正月から新たに始める</span></button>`).join('')}</div><div class="g"><button class="act" data-a="mc"><b>${fromGame?'ゲームに戻る':'續きから'}</b><span>${had||fromGame?ds()+'（自動記録）':'記録なし・昭和十二年正月から'}</span></button></div>
+ return`<h2>始め方</h2><div style="display:grid;gap:6px;max-width:320px">${[[1921,'大正十年十月（攝政就任）'],[1930,'昭和五年正月（昭和恐慌下）'],[1937,'昭和十二年正月（支那事變下）']].map(([y,l])=>`<button class="sm${scSel==y?' on':''}" data-a="msc:${y}">${l}</button>`).join('')}</div><p class="p">列強（日・獨・蘇・米・英・中）のAIも、プレーヤーと同じ行動數・内政施策・軍備・研究・資源と經濟の制約で國を運營する。</p><p class="p">${scSel==1921?'皇太子裕仁親王が攝政に就いた大正十年から。ワシントン會議・西比利亞撤兵・關東大震災・普選・金融恐慌・張作霖爆殺・金解禁などの岐路を經て昭和へ。戰を起こせば國際社會の信任を失ふ。經濟運營（景氣對策・通商政策）と國賓外交で國を富ませる道もある（この場面は日本のみ）。':scSel==1930?'滿洲は未だ張學良の支配下で、帝國は關東州と滿鐵附屬地のみ。人口と工業力は昭和12年より少なく、支那とは平時。柳條湖事件・國際聯盟脱退・盧溝橋事件などで道を選ぶ。':'滿洲國は建國濟み、支那事變の最中から始まる。'}</p><div class="g" style="grid-template-columns:1fr 1fr">${Object.keys(PLD).filter(k=>scSel!=1921||k=='jp').map(k=>`<button class="act" data-a="mn:${k}"><b>${cf=='mn'+k?'もう一度押すと開始':PLD[k].lb}</b><span>${k=='jp'?(scSel==1930?'昭和五年':'昭和十二年'):(scSel==1930?'一九三〇年':'一九三七年')}正月から新たに始める</span></button>`).join('')}</div><div class="g"><button class="act" data-a="mc"><b>${fromGame?'ゲームに戻る':'續きから'}</b><span>${had||fromGame?ds()+'（自動記録）':'記録なし・昭和十二年正月から'}</span></button></div>
 <h2>記録枠</h2><p class="p">${fromGame?'「ここへ記録」で今の進み具合を保存する。':'ゲームの途中、上の「記録・始め方」から保存できる。'}自動記録は行動と裁可のたびに更新される。${CDB?'claude.ai の雲上（あなただけが見られる領域）にも保存してゐるので、ブラウザの保存が消えても、別の端末で開いても續けられる。':'今はこのブラウザの中にだけ保存してゐる。ブラウザの履歴やサイトデータを消すと記録も消えるので、下の「書き出す」で控へを取っておくとよい。'}</p>${sl}<h2>記録の控へ</h2><p class="p">今の記録を文字列にして写し取り、別の端末やブラウザで貼り付けて續けられる。</p><div class="bt"><button class="sm${xm=='xo'?' on':''}" data-a="xo">書き出す</button><button class="sm${xm=='xi'?' on':''}" data-a="xi">貼り付けて讀込</button></div>${xm?`<textarea id="xt" rows="5" style="width:100%;box-sizing:border-box;margin-top:8px;font-size:11px;background:var(--pn2);color:inherit;border:1px solid var(--ln);border-radius:4px" ${xm=='xo'?'readonly':'placeholder="ここに記録の文字列を貼り付ける"'}>${xm=='xo'?JSON.stringify(S).replace(/&/g,'&amp;').replace(/</g,'&lt;'):''}</textarea><div class="bt" style="margin-top:6px">${xm=='xo'?'<button class="sm" data-a="xc">写す</button>':`<button class="sm" data-a="xl">${cf=='xl'?'もう一度押すと讀込（今の局は消える）':'この記録で始める'}</button>`}</div>`:''}`}
 const TMIN={ni:4,f:4,ab:16},TY={ni:1939,f:1939};
 function ntf(m){S.ntf=S.ntf||[];if(!S.ntf.includes(m))S.ntf.push(m);if(S.ntf.length>12)S.ntf.shift()}
@@ -661,7 +675,7 @@ function milPanel(){const L=[P,...Object.keys(MB).filter(o=>o!=P&&alv(o))].map(o
  return`<div class="fl">${[[1,'陸軍'],[2,'海軍'],[3,'航空'],[4,'總合']].map(([k,n])=>`<button class="sm${mSort==k?' on':''}" data-a="msr:${k}">${n}順</button>`).join('')}</div><div class="mt"><span class="h">國</span><span class="h">陸軍</span><span class="h">海軍</span><span class="h">航空</span><span class="h">總合</span>${L.map(r=>`<span class="${r[0]==P?'me':''}">${r[0]==P?PS().n:NN[r[0]]||ON[r[0]]||r[0]}${r[0]!=P&&S.war[r[0]]?' ⚔':''}</span>`+[1,2,3,4].map(i=>`<span class="v${mSort==i?' k':''}"><i style="width:${cl(r[i]/mx[i]*100,0,100)}%"></i>${Math.round(r[i])}</span>`).join('')).join('')}</div><p class="p">昭和十二年の帝國陸軍を100とした實效値（裝備と國力の伸び・交戰による損耗を含む。列強AIは自ら軍備を擴張する）。海軍は艦艇噸數、航空は第一線機數を基に推計。蘇聯・支那は公表數字の誇張を割引いた値（經濟は蘇聯×0.83、支那×0.75）。經濟力の番付とは別物。</p>`}
 
 const AIXL=['jp','de','su','us','gb','cn'],AWK=['R','y','q','sc','ev','E','NI','NI0','NH','ww','wwp','wal','wws','wag','Em','egL','gL','bgd','offer','pl','AIX','ts'],AIMIL={de:.5,su:.45,jp:.45,us:.15,gb:.3,cn:.5};
-function aixInit(){if(S.AIX)return;const Sp=S,Pp=P,X={};for(const x of AIXL){if(x==Pp)continue;try{const o=ns(x,Sp.sc||1937);['R','log','ntf','AIX','ev','E','NI','NI0','NH','ww','Em','egL','gL','offer'].forEach(k=>delete o[k]);o.log=[];X[x]=o}catch(e){console.error(e)}}S=Sp;P=Pp;S.AIX=X}
+function aixInit(){if(S.AIX)return;const Sp=S,Pp=P,X={};for(const x of AIXL){if(x==Pp)continue;try{const o=ns(x,Sp.sc21?1921:(Sp.sc||1937));['R','log','ntf','AIX','ev','E','NI','NI0','NH','ww','Em','egL','gL','offer'].forEach(k=>delete o[k]);o.log=[];X[x]=o}catch(e){console.error(e)}}S=Sp;P=Pp;S.AIX=X}
 function aiAll(){if(!S.AIX)aixInit();for(const x of AIXL)if(x!=P&&S.AIX[x]&&alv(x))aiTurn(x);for(const x of AIXL){const a=S.AIX[x];if(a&&S.E[x]!=null)a.Es=S.E[x]}}
 function aiTurn(x){const A0=S.AIX[x],Sp=S,Pp=P,w={};w[Pp]=!!Sp.war[x];AIXL.forEach(o=>{if(o!=x&&o!=Pp)w[o]=isWW(x,o)});
  if(A0.Es!=null&&Sp.E[x]!=null&&Sp.E[x]<A0.Es&&A0.Es>0){const r=Math.max(.5,Math.sqrt(Sp.E[x]/A0.Es));A0.army*=r;A0.navy*=r;A0.air*=r}
@@ -672,6 +686,7 @@ function aiTurn(x){const A0=S.AIX[x],Sp=S,Pp=P,w={};w[Pp]=!!Sp.war[x];AIXL.forEa
  for(const k in T){if(AWK.includes(k)){if(T[k]!==Sp[k])Sp[k]=T[k]}else if(k!='war'&&k!='over'&&k!='dc'&&k!='cs')A0[k]=T[k]}A0.q0=A0.q0||1;A0.log=(T.log||[]).slice(0,20)}
 function aiPlay(){const war=Object.values(S.war).some(Boolean),ms=war?.65:(AIMIL[P]||.3);let g=40;const c=calc();
  if(!S.rq||!S.rq.length){const t=TD.find(t=>!S.tech[t[0]]&&!['ni','f','ab','nuc'].includes(t[0])&&String(t[3]||'').split(',').filter(Boolean).every(q=>S.tech[q]));if(t)S.rq=[t[0]]}
+ if((S.cyc||0)<-.3&&S.ap>0&&A.pub&&can(A.pub.c)&&spend(A.pub.c)){A.pub.f();S.ap--}if((S.infl||0)>9&&S.ap>0&&A.tight&&can(A.tight.c)&&spend(A.tight.c)){A.tight.f();S.ap--}
  const ok=k=>A[k]&&!amx(k)&&(!A[k].x||A[k].x())&&(!A[k].e||A[k].e())&&can(A[k].c)&&S.fund-(A[k].c.fund||0)>=6;
  while(S.ap>0&&g-->0){const mil=Math.random()<ms;let L;
   if(mil)L=(S.mun<10||(c.munP-c.munU)<0)?['mu','arm','air']:P=='cn'?['arm','air','mu']:['arm','air','nav','mu'];
@@ -684,7 +699,7 @@ function aiEco(c){const t=S.tech||{};S.oil+=c.oil-c.oilU;S.mun=Math.max(0,S.mun+
  S.fund+=c.inc-c.upk-bondNet();if(S.fund<0)up('stab',-3);S.food+=c.food-c.need;let fam=0;if(S.food<0){S.food=0;fam=1;up('ken',-2*(1-S.ika/200));up('stab',-3)}
  const gr=pgr(fam,1);S.R.forEach((r,i)=>{if(r.o!=P)return;if(r.id==HM()||r.ni){r.p*=1+gr/400;if(r.ni)r.c=100;return}r.p*=1+Math.min(3.85,1+Math.min(3,L('umi')*.3)*.4-(fam?1:0))/400;r.c=Math.min(100,r.c+(isC(i)||r.an?.4:.3)+S.ika/500)});
  if(S.ken<S.ika)up('ken',(S.ika-S.ken)*.02);S.rq=(S.rq||[]).filter(id=>!S.tech[id]);if(S.rq.length){const sh=c.sci+S.sci/S.rq.length;S.sci=0;S.rq.slice().forEach(id=>{S.tp[id]=(S.tp[id]||0)+tcap(id,sh);tdone(id)})}else S.sci+=c.sci;
- if(!fam&&S.stab<50+S.fai*.3)up('stab',.4+S.fai/200+S.kyo/400);S.ind*=1+S.sav/20000*gmul()*Math.pow(effF(),2);mixStep();inflStep(c);prjStep();S.ap=S.ap+apMax()}
+ if(!fam&&S.stab<50+S.fai*.3)up('stab',.4+S.fai/200+S.kyo/400);S.ind*=1+S.sav/20000*gmul()*Math.pow(effF(),2);mixStep();inflStep(c);prjStep();econStep(c);S.ap=S.ap+apMax()}
 
 const ACT=['jp','de','su','us','gb','cn','fr','it','pol'],HW=[['jp','cn',1937*4+2],['de','pol',1939*4+3],['de','gb',1939*4+3],['de','fr',1939*4+3],['it','fr',1940*4+1],['it','gb',1940*4+1],['de','su',1941*4+2],['jp','us',1941*4+3],['jp','gb',1941*4+3],['de','us',1941*4+3],['su','jp',1945*4+2]],IDE={de:'f',it:'f',jp:'f',su:'c',us:'d',gb:'d',fr:'d',pol:'d',cn:'n'},TOTW=['de-su','cn-jp','de-gb','jp-us','de-us','de-fr','de-pol'];
 const nmN=o=>o==P?PS().n:(NN[o]||ON[o]||o),wkey=(a,b)=>[a,b].sort().join('-');
@@ -696,9 +711,9 @@ function ideoH(x,y){const a=IDE[x],b=IDE[y];if(!a||!b)return 0;if(a==b)return -.
 function landB(x,y){const mine=new Set(S.R.filter(r=>r.o==x).map(r=>r.id));return S.R.some((r,i)=>r.o==y&&String(RD[i][7]||'').split('|').some(a=>mine.has(a)))}
 function reach(x,y){const mine=new Set(S.R.filter(r=>r.o==x).map(r=>r.id));if(S.R.some((r,i)=>r.o==y&&String(RD[i][7]||'').split('|').some(a=>mine.has(a))))return true;const m=milO(x);return !!m&&m[1]>=40}
 function nWar(x){return ACT.concat([P]).filter(o=>o!=x&&alv(o)&&isWW(x,o)).length}
-function aiScore(x,y,b){const d=S.y*4+S.q;if(hasAl(x,y)||!alv(x)||!alv(y))return -9;if(!reach(x,y))return -9;if(b==null)b=hBias(x,y,d);let dp=pwO(y);ACT.concat([P]).forEach(z=>{if(z!=x&&z!=y&&alv(z)&&hasAl(y,z)&&!isWW(x,z))dp+=.5*pwO(z)});let s=b+.35*Math.log2(pwO(x)/dp)-.2*nWar(x)+ideoH(x,y);if(y==P&&['nap','neu','all'].some(t=>hasT(x,t)))s-=.6;if(x=='jp'&&y=='su'&&d<1945*4)s-=.4;if(x=='us'&&d<1941*4+3)s-=1;return s}
+function aiScore(x,y,b){const d=S.y*4+S.q;if(hasAl(x,y)||!alv(x)||!alv(y))return -9;if(!reach(x,y))return -9;if(b==null)b=hBias(x,y,d);let dp=pwO(y);ACT.concat([P]).forEach(z=>{if(z!=x&&z!=y&&alv(z)&&hasAl(y,z)&&!isWW(x,z))dp+=.5*pwO(z)});let s=b+.35*Math.log2(pwO(x)/dp)-.2*nWar(x)+ideoH(x,y);if(y==P&&['nap','neu','all'].some(t=>hasT(x,t)))s-=.6;if(y==P)s+=(50-(S.trust??60))/250;if(x=='jp'&&y=='su'&&d<1945*4)s-=.4;if(x=='us'&&d<1941*4+3)s-=1;return s}
 function aiOK(x,y){if(!S.AIX||x==P||!S.AIX[x])return true;return aiScore(x,y)>.25}
-function aiDecl(x,y,why){const d=S.y*4+S.q,v=S.ev;S.wag=S.wag||{};S.wag[wkey(x,y)]=x;if(y==P){if(P=='jp')decl(x);else decl2(x);lg(nmN(x)+'、'+(why||'')+'我が國に宣戰を布告す');ntf(nmN(x)+'が宣戰布告');return}
+function aiDecl(x,y,why){const d=S.y*4+S.q,v=S.ev;S.wag=S.wag||{};S.wag[wkey(x,y)]=x;if(S.AIX&&S.AIX[x])S.AIX[x].trust=Math.max(0,(S.AIX[x].trust??60)-15);if(y==P){S._aiD=1;if(P=='jp')decl(x);else decl2(x);S._aiD=0;lg(nmN(x)+'、'+(why||'')+'我が國に宣戰を布告す');ntf(nmN(x)+'が宣戰布告');return}
  setWW(x,y);const k=wkey(x,y);if(k=='de-su')v.barb=1;if(k=='de-gb')v.eu=1;if(k=='de-us')v.ue=1;if(k=='jp-us'){if(P=='cn')v.ph=1;if(P=='de')v.jpw=1}lg(nmN(x)+'、'+(why||'')+nmN(y)+'に宣戰す')}
 function aiCollapse(l,w){const v=S.ev;S.wwp=S.wwp||{};ACT.forEach(o=>{if(o!=l&&o!=P)S.wwp[wkey(l,o)]=1});if(l=='de')v.dec=1;if(l=='su'&&P!='su')v.suc=1;if(l=='fr')v.fall=1;lg(nmN(l)+'、'+nmN(w)+'に降伏す')}
 function aiDip(){const d=S.y*4+S.q,live=ACT.filter(o=>o!=P&&alv(o)),pre=o=>o=='de'&&S.sc==1930&&S.y<1933;S.wag=S.wag||{};Object.keys(S.war||{}).forEach(x=>{if(S.war[x]&&!S.wag[wkey(x,P)])S.wag[wkey(x,P)]=P});
@@ -733,7 +748,7 @@ function mixStep(){effI();const t=mixT(),r=Math.min(.12,.03*L('sho')*espd());for
 const INB={jp:2,de:1.5,gb:1.5,us:1.5,su:4,cn:6},XMJ=['jp','de','su','us','gb','cn'];
 const stO=o=>o==P?S:(S.AIX&&S.AIX[o])||null;
 function dRat(x){const g=Math.max(1,(x.gnpL||x.gnp||100));return((x.debt||0)+Math.max(0,-(x.fund||0)))/(g*4)}
-function inflStep(c){const w=Object.values(S.war||{}).some(Boolean);let i=(INB[P]||2)+(w?(P=='cn'?15:4):0)+(S.fund<0?5:0)+Math.min(30,dRat(S)*6)+(S.food<=0?3:0);i=cl(i,-2,80);S.infl=S.infl==null?i:S.infl+(i-S.infl)*.3;S.cpi=(S.cpi||1)*(1+S.infl/400);if(S.debt)S.debt/=1+S.infl/400;if(S.infl>10){up('stab',-(S.infl-10)*.05);S.sav=Math.max(0,S.sav-(S.infl-10)*.02)}S.gnpL=c.gnp}
+function inflStep(c){const w=Object.values(S.war||{}).some(Boolean);let i=(INB[P]||2)+cycInf()+(w?(P=='cn'?15:4):0)+(S.fund<0?5:0)+Math.min(30,dRat(S)*6)+(S.food<=0?3:0);i=cl(i,-2,80);S.infl=S.infl==null?i:S.infl+(i-S.infl)*.3;S.cpi=(S.cpi||1)*(1+S.infl/400);if(S.debt)S.debt/=1+S.infl/400;if(S.infl>10){up('stab',-(S.infl-10)*.05);S.sav=Math.max(0,S.sav-(S.infl-10)*.02)}S.gnpL=c.gnp}
 function fxScore(x){return (x.sav||100)/200-dRat(x)*.5-((x.fund||0)<0?.5:0)}
 function fxStep(){S.FX=S.FX||{};const J=stO('jp')||{infl:2,sav:200,fund:1};XMJ.forEach(o=>{if(S.FX[o]==null)S.FX[o]=CUR[o][1]});XMJ.forEach(o=>{if(o=='jp')return;const a=stO(o);if(!a)return;S.FX[o]*=(1+((a.infl||2)-(J.infl||2))/400)*(1+.004*(fxScore(J)-fxScore(a)))});}
 function rer(){if(P=='jp'||!S||!S.FX||S.FX[P]==null)return 1;const J=stO('jp')||{};return(S.FX[P]/CUR[P][1])*((J.cpi||1)/(S.cpi||1))}
@@ -745,6 +760,51 @@ const PRJ=[['suf','水豐ダム（鴨綠江）','jp',1937,['cho','man'],40,24,70
 function prjStep(){const d=S.y*4+(S.q||0);S.prj=S.prj||{};for(const p of PRJ){const[id,n,o,hy,reg,cost,dur,e]=p;if(o!=P)continue;const st=S.prj[id];
  if(!st){if(d>=(hy-2)*4&&d<(hy+6)*4&&reg.some(r=>{const x=rs(r);return x&&x.o==P})){if(AIRUN){S.prj[id]=S.fund>cost*8?{s:'on',q:dur}:{s:'no'}}else if(!S.dc){S.dc='prj';S.prjQ=id}}continue}
  if(st.s=='on'){if(S.fund>=cost){S.fund-=cost;st.q--;if(st.q<=0){st.s='done';S.elec+=e;S.hyd=(S.hyd||0)+e;lg(n+'竣工。水力電力 +'+e+'萬瓩')}}else if(!st.w){st.w=1;lg(n+'、資金不足で工事停滯')}}}}
+
+const POL={ease:1,tight:1,pub:1,aust:1};
+function polAdd(k){S.pol=S.pol||{};S.pol[k]=(S.pol[k]||0)+1}
+const WCY=[[1920,-.6],[1921.5,-.3],[1923,.2],[1923.7,-.2],[1924.5,.2],[1927.2,-.2],[1928,.2],[1929.7,.3],[1930.3,-.7],[1931.5,-.9],[1932.5,-.7],[1934,-.1],[1936,.3],[1937.8,-.1],[1939,.4],[1944,.2],[1946,-.4],[1948,0],[1950.5,.5],[1954,0],[1956,.5],[1958,-.1],[1960,.7],[1965,.1],[1966,.7],[1970,.5],[1971.6,-.1],[1972.5,.6],[1973.9,-.5],[1975,-.4],[1977,.3],[1979.5,.1],[1980.5,-.4],[1982,-.5],[1984,.4],[1986,.2],[1987.5,.6],[1990,.6],[1991.5,-.1],[1993,-.4],[1996,.2],[1997.8,-.4],[1999,.2],[2000.5,.4],[2001.5,-.3],[2003,.1],[2005,.5],[2007.5,.3],[2008.8,-.9],[2009.5,-.6],[2011,.1],[2014,.3],[2019,.1],[2020.3,-.8],[2021,.4],[2023,.2]];
+function wcy(){const y=S.y+(S.q||0)/4,A=WCY;if(y<=A[0][0])return A[0][1];for(let i=1;i<A.length;i++)if(y<=A[i][0]){const a=A[i-1],b=A[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return .3*Math.sin((y-2023)/9*2*Math.PI)}
+function trustV(){return S.trust??60}
+function colShare(){const o=S.R.filter((r,i)=>r.o==P),c=o.filter((r,i)=>!(r.id==HM()||r.ni||(PS().core||[]).includes(r.id)));return o.length?Math.min(1,c.length/o.length*2):0}
+function ecoInc(){return(1+.15*(S.cyc||0))*(1+(trustV()-50)/500)*(1+.02*(S.tar||0))*(S.tpol=='free'?1.03:S.tpol=='bloc'?1+.06*colShare():1)}
+function cycInf(){const p=S.pol||{};return 3*(S.cyc||0)+1.2*(p.ease||0)-1.5*(p.tight||0)+.5*(p.pub||0)-.5*(p.aust||0)-.5*Math.max(0,-(S.tar||0))+.3*Math.max(0,S.tar||0)}
+function trustWar(x){if(S._aiD)return;S.trust=Math.max(0,trustV()-15);Object.keys(S.rel).forEach(k=>{if(k!=x&&!atW(k))rel(k,-8)});lg('開戰により國際社會の信任が下がる（同盟國を含む非交戰國との關係 −8）')}
+function econStep(c){const p=S.pol=S.pol||{},war=Object.values(S.war||{}).filter(Boolean).length,w=S.tpol=='free'?.85:S.tpol=='bloc'?.4:.7;
+ S.own=cl((S.own||0)+(Math.random()-.5)*.15-(S.own||0)*.1,-.5,.5);
+ const tg=cl(w*wcy()+(1-w)*S.own+.12*(p.ease||0)-.1*(p.tight||0)+.15*(p.pub||0)-.12*(p.aust||0)+.03*(S.tar||0)+(war?.1:0),-1,1);
+ S.cyc=(S.cyc||0)+(tg-(S.cyc||0))*.35;for(const k in p)p[k]*=.75;
+ S.ind*=1+.004*S.cyc;up('stab',.5*S.cyc);
+ if(S.trust==null)S.trust=60;const dm=S.demo??50;S.trust=cl(S.trust-.5*war+(50+dm*.2-S.trust)*.03+(S.tpol=='free'?.3:S.tpol=='bloc'?-.3:0)-.1*Math.max(0,S.tar||0),0,100);
+ if(!AIRUN){const dr=(S.trust-50)/120-(S.tpol=='bloc'?.3:0)-.2*Math.max(0,S.tar||0);Object.keys(S.rel).forEach(k=>{if(!atW(k)&&Math.abs(dr)>.01)S.rel[k]=cl(S.rel[k]+dr,-100,100)})}
+ S.unemp=Math.max(1,6-5*S.cyc+(S.pol.aust||0)*.5)}
+function cycTx(){const v=S.cyc||0;return v>.45?'好況':v>.15?'回復':v>-.15?'停滯':v>-.45?'後退':'不況'}
+function keiPanel(){const p=S.pol||{};return`<h2>景氣と經濟指標</h2><div class="sl">${cell('景氣',cycTx(),'指數 '+((S.cyc||0)*100).toFixed(0)+'・世界 '+(wcy()*100).toFixed(0),(S.cyc||0)<-.15)}${cell('失業率',(S.unemp??5).toFixed(1)+'%','')}${cell('物價',(S.cpi||1).toFixed(2),'年'+(S.infl||0).toFixed(1)+'%・'+fxTxt(),(S.infl||0)>10)}${cell('國際信任',Math.round(trustV()),'民主化 '+Math.round(S.demo??50)+'・通商 '+(S.tpol=='free'?'自由貿易':S.tpol=='bloc'?'ブロック':'中立')+'・關税 '+(S.tar||0),trustV()<40)}${cell('税收倍率','×'+ecoInc().toFixed(2),'景氣・信任・通商・關税')}</div>
+<h2>金融政策</h2><div class="g">${['ease','tight'].map(ab).join('')}</div><h2>財政政策</h2><div class="g">${['pub','aust'].map(ab).join('')}</div><h2>通商政策</h2><div class="g">${['free','bloc','tarU','tarD'].map(ab).join('')}</div>
+<p class="p">不況には金融緩和・公共投資で景氣を支へ、好況で物價が高い時は金融引締め・緊縮財政で冷ます。自由貿易は信任と税收を高めるが世界不況の波を受けやすく、ブロック經濟は不況に強いが信任と列國との關係を損ふ。戰爭は國際信任を大きく落とす。</p>${visPanel()}`}
+const VISN=()=>Object.keys(S.rel).filter(k=>k!=P&&(!S.R||S.R.some(r=>r.o==k))&&!atW(k)&&!isI(k));
+function hosT(){if(P!='jp')return PS().t+'夫妻';const d=S.y*4+(S.q||0);return d<1924*4?'攝政宮':d<1927*4?'攝政宮同妃兩殿下':'天皇・皇后兩陛下'}
+function visPanel(){const d=S.y*4+(S.q||0),V=S.vis||{};return`<h2>國賓外交（${hosT()}）</h2><p class="p">訪問：帑12・行動2・關係 +18・信任 +2・民心 +1／招待：帑6・行動1・關係 +10・信任 +1（同じ國へは二年に一度）</p><div class="fl">${VISN().map(k=>{const cd=(V[k]||-99)+8>d;return`<span class="chip">${tN(k)} ${Math.round(S.rel[k]||0)}</span><button class="sm" data-a="vis:${k}"${cd||S.ap<2||S.fund<12?' disabled':''}>訪</button><button class="sm" data-a="inv:${k}"${cd||S.ap<1||S.fund<6?' disabled':''}>招</button>`}).join('')}</div>`}
+function visit(k,inv){const d=S.y*4+(S.q||0);S.vis=S.vis||{};if((S.vis[k]||-99)+8>d||atW(k))return;const c=inv?{fund:6}:{fund:12},ap=inv?1:2;if(S.ap<ap||!spend(c))return;S.ap-=ap;S.vis[k]=d;rel(k,inv?10:18);S.trust=Math.min(100,trustV()+(inv?1:2));if(!inv)up('stab',1);lg(inv?tN(k)+'の元首を國賓として招く（'+hosT()+'御接見）':hosT()+'、'+tN(k)+'を御訪問。親善深まる');fin()}
+function story21(){if(P!='jp')return;const v=S.ev,d=S.y*4+(S.q||0);
+ const ask=(k,c)=>{if(!v[k]&&c&&!S.dc){v[k]=1;S.dc=k;return 1}return 0};
+ if(!v.k21){v.k21=1;S.trust=65;S.demo=40;S.tr=S.tr||{};S.tr.gb=Object.assign(S.tr.gb||{},{all:1});lg('原敬首相、東京驛にて暗殺さる');lg('皇太子殿下、歐州御巡遊（英・佛・白・蘭・伊）より御歸國。英國王室との親交深まる');rel('gb',10)}
+ if(d>=1922*4)ask('wsh',1);
+ if(d>=1922*4+3){ask('shdq',rs('shd')&&rs('shd').o==P);ask('sib',rs('enk')&&rs('enk').o==P)}
+ if(S.ev.sibStay&&rs('enk')&&rs('enk').o==P){S.fund-=4;S.trust=Math.max(0,S.trust-.5)}
+ if(!v.ajx&&d>=1923*4+2){v.ajx=1;if(S.tr&&S.tr.gb&&S.tr.gb.all&&(v.wshY||(S.rel.gb||0)<60)){delete S.tr.gb.all;lg('日英同盟、四國條約により失効す')}}
+ if(!v.eq23&&d>=1923*4+2){v.eq23=1;up('stab',-8);S.fund-=60;S.ind*=.95;const r=rs('nai');if(r)r.p=Math.max(.5,r.p-.1);S.cyc=(S.cyc||0)-.3;lg('關東大震災。死者・行方不明十萬餘、帝都壊滅');S.dc=S.dc||'fuk'}
+ if(!v.mar24&&d>=1924*4){v.mar24=1;up('stab',3);lg('皇太子殿下、良子女王と御成婚')}
+ if(!v.imm24&&d>=1924*4+1){v.imm24=1;rel('us',-15);up('stab',-2);lg('米國、排日移民法を制定。對米感情惡化')}
+ if(d>=1925*4)ask('kks',rs('kka')&&rs('kka').o==P);
+ if(d>=1925*4+1)ask('sen',1);
+ if(!v.tai&&d>=1926*4+3){v.tai=1;lg('大正天皇崩御。攝政宮踐祚し、昭和と改元');up('stab',2)}
+ if(d>=1927*4+1)ask('kin27',1);
+ if(d>=1928*4+1)ask('cho28',1);
+ if(!v.kel&&d>=1928*4+2){v.kel=1;S.trust=Math.min(100,S.trust+4);lg('不戰條約（ケロッグ＝ブリアン條約）に調印')}
+ if(!v.wc29&&d>=1929*4+3){v.wc29=1;lg('紐育株式市場大暴落。世界恐慌始まる')}
+ if(d>=1930*4)ask('kkk',1);
+ if(S.ev.oilCon)S.oil+=1.5}
 function rank(c){const L=rkL(c),mx=L[0][1];return L.map((x,i)=>`<div class="q qr"><span${x[2]?' style="color:#c9a227;font-weight:700"':''}>${i+1}・${x[0]}</span><div class="bar"><i style="width:${cl(x[1]/mx*100,0,100)}%"></i></div><span>${Math.round(x[1])}</span></div>`).join('')} function drel(k,v){rel(k,v)}
 function fronts(){const a=new Set();S.R.forEach(r=>{if(atW(r.o))a.add(TH[r.id])});return a}
 function mf(t){const n=Math.max(1,fronts().size);return(S.fo?S.fo==t?1.3:.85:1)/(1+.2*(n-1))}
@@ -758,6 +818,16 @@ mukden:{t:'柳條湖事件。關東軍、奉天を制壓し滿洲全域へ兵を
 league:{t:'國際聯盟、リットン報告書を採擇し、滿洲國を認めず。',o:[['聯盟脱退','民心 +5・米英 −10',()=>{up('stab',5);rel('us',-10);rel('gb',-10)}],['聯盟に留まる','米英 +5・民心 −5',()=>{rel('us',5);rel('gb',5);up('stab',-5)}]]},
 rokou:{t:'盧溝橋事件。北支にて日支兩軍衝突す。',o:[['全面戰爭','支那と開戰し、主攻を支那へ',()=>{decl('cn');S.fo='支'}],['局地解決','現地で停戰協定を結ぶ。米國 +5',()=>{rel('us',5)}]]},hoku:{t:'第三帝國より對魯參戰の要請が届く。北進か南進か。',o:[['北進','對魯開戰し主攻を北方へ。第三帝國との關係も深まる',()=>{decl('su');S.fo='北';drel('de',20)}],['南進','主攻を南方へ置き、資源地帶を狙ふ',()=>{S.fo='南'}],['靜觀','いずれにも與せず國力を蓄へる',()=>{}]]},
 wang:{t:'汪兆銘、重慶を脱して南京に國民政府を樹立せんとす。帝國はこれを支へるか。',o:[['樹立','占領下の支那の地を汪政權に委ねる（親密度100の屬國・資源の半分を得る・支那戰力 −5・米英 −5）',()=>wangSet()],['見送る','占領地は帝國が直接治める',()=>{}]]},hull:{t:'米國より最後通牒（ハル・ノート）。支那・佛印よりの全面撤兵を求む。',o:[['受諾','占領地より撤兵し、禁輸を解かせる（民心 −10）',()=>{S.R.forEach(r=>{if(r.o==P&&(r.or=='cn'||r.or=='fr')&&!r.an){r.o=r.or;r.c=0}});S.war.cn=0;S.offer.cn=0;S.emb=0;S.rel.us=10;up('stab',-10)}],['拒絶','對米英開戰（奇襲）、主攻を太平洋へ',()=>{decl('us');S.E.us=Math.max(5,S.E.us-nvP()*.15);S.fo='洋'}],['交渉繼續','結論を先送りする',()=>{}]]}};
+
+EV.wsh={t:'ワシントン會議。主力艦比率 米英5・日本3 の海軍軍縮條約に調印するか（四國條約で日英同盟は終了、九國條約で門戸開放・支那の主權尊重を約す）。',o:[['調印','國際協調。國際信任 +12・米英との關係 +15・帑 +30（建艦費削減）・海軍は一割五分減',()=>{S.ev.wshY=1;S.trust=Math.min(100,(S.trust??60)+12);rel('us',15);rel('gb',10);S.navy*=.85;S.fund+=30}],['拒否','八八艦隊を建造し續ける。國際信任 −15・米英との關係 −25・帑 −40・海軍 +一割',()=>{S.ev.wshN=1;S.trust=Math.max(0,(S.trust??60)-15);rel('us',-25);rel('gb',-20);S.navy*=1.1;S.fund-=40}]]};
+EV.shdq={t:'九國條約に基づき、山東（青島・膠濟鐵道）を支那に還附するか。',o:[['還附','國際信任 +6・支那との關係 +20',()=>{const r=rs('shd');if(r){r.o=r.or;r.c=60}S.trust=Math.min(100,(S.trust??60)+6);rel('cn',20)}],['保持','國際信任 −10・支那との關係 −30・米國との關係 −10',()=>{S.trust=Math.max(0,(S.trust??60)-10);rel('cn',-30);rel('us',-10)}]]};
+EV.sib={t:'西比利亞出兵は四年に及ぶ。沿海州から撤兵するか。',o:[['撤兵','國際信任 +6・帑 +10・魯西亞との關係 +15',()=>{const r=rs('enk');if(r){r.o=r.or;r.c=50}S.trust=Math.min(100,(S.trust??60)+6);S.fund+=10;rel('su',15)}],['駐留を續ける','毎季 帑 −4・信任 −0.5・魯西亞との關係 −30',()=>{S.ev.sibStay=1;rel('su',-30)}]]};
+EV.kks={t:'日蘇基本條約。北樺太から撤兵し、石油・石炭の利權を得るか。',o:[['撤兵し利權を得る','毎季 油 +1.5・國際信任 +4・魯西亞との關係 +20',()=>{const r=rs('kka');if(r){r.o=r.or;r.c=50}S.ev.oilCon=1;S.trust=Math.min(100,(S.trust??60)+4);rel('su',20)}],['保持する','魯西亞との關係 −20・信任 −6',()=>{rel('su',-20);S.trust=Math.max(0,(S.trust??60)-6)}]]};
+EV.fuk={t:'帝都復興計劃。後藤新平の大規模案（区畫整理・幹線道路・公園）を採るか。',o:[['大規模案','帑 −40・工業 +3%・景氣↑・電力 +10',()=>{S.fund-=40;S.ind*=1.03;polAdd('pub');polAdd('pub');S.elec+=10}],['縮小案','帑 −15・景氣↑少',()=>{S.fund-=15;polAdd('pub')}]]};
+EV.sen={t:'普通選擧法（滿二十五歳以上の男子に選擧權）の成立。治安維持法を併せて制定するか。',o:[['普選と治安維持法','民主化 +10・民心 +3',()=>{S.demo=Math.min(100,(S.demo??40)+10);up('stab',3)}],['普選のみ','民主化 +18・國際信任 +3・民心 −2',()=>{S.demo=Math.min(100,(S.demo??40)+18);S.trust=Math.min(100,(S.trust??60)+3);up('stab',-2)}],['見送る','民主化 −5・民心 −4',()=>{S.demo=Math.max(0,(S.demo??40)-5);up('stab',-4)}]]};
+EV.kin27={t:'昭和金融恐慌。片岡藏相の失言から取付け騒ぎ、鈴木商店破綻・臺灣銀行休業。',o:[['モラトリアムと日銀特融','帑 −30・景氣の落込みを抑へる・民心 +2',()=>{S.fund-=30;polAdd('ease');polAdd('ease');up('stab',2)}],['市場に委ねる','景氣大きく後退・民心 −5',()=>{S.cyc=(S.cyc||0)-.35;up('stab',-5)}]]};
+EV.cho28={t:'關東軍の河本大作ら、奉天郊外で張作霖を爆殺。',o:[['嚴罰に處す','國際信任 +4・支那との關係 +5・民心 −2・軍の統制が保たれる',()=>{S.ev.kwOK=1;S.trust=Math.min(100,(S.trust??60)+4);rel('cn',5);up('stab',-2)}],['不問に付す','國際信任 −8・支那との關係 −10・軍の獨走を招く',()=>{S.trust=Math.max(0,(S.trust??60)-8);rel('cn',-10)}]]};
+EV.kkk={t:'金解禁（舊平價での金本位制復歸）を斷行するか。世界恐慌の最中である。',o:[['斷行','國際信任 +3・物價↓・為替高・景氣は大きく後退（昭和恐慌）',()=>{S.trust=Math.min(100,(S.trust??60)+3);polAdd('tight');polAdd('tight');S.cyc=(S.cyc||0)-.35}],['見送る','景氣への打撃を避ける・物價やや上昇',()=>{polAdd('ease')}]]};
 EV.prj={get t(){const p=PRJ.find(x=>x[0]==S.prjQ)||PRJ[0];return p[1]+'の建設計劃（史實では'+p[3]+'年の發案）。毎季 '+yen(p[5])+'を'+p[6]+'季にわたり投じ、竣工すれば水力電力 +'+p[7]+'萬瓩（燃料を使はない電源）。'},get o(){const id=S.prjQ;return[['裁可','國家事業として着工する',()=>{S.prj=S.prj||{};S.prj[id]={s:'on',q:(PRJ.find(x=>x[0]==id)||[])[6]||20}}],['却下','計劃を見送る',()=>{S.prj=S.prj||{};S.prj[id]={s:'no'}}]]}};
 const GRP={su:['su'],cn:['cn','zxl','yxs','lzj','swn','xbj','ccp'],us:['us'],gb:['gb'],fr:['fr'],de:['de'],jp:['jp']},GLB={su:'蘇聯舊領',cn:'支那舊領',us:'合衆國舊領',gb:'英國舊領',fr:'佛國舊領',de:'獨逸舊領',jp:'日本舊領'};
 const SEA=['phi','hkg','mal','sgp','bir','fin','thi','sum','jaw','kal','ran'],GPF={ust:r=>r.or=='us'&&/^[A-Z]{2}$/.test(r.id)&&P!='us',sea:r=>SEA.includes(r.id)};GLB.ust='米國諸州';GLB.sea='東南亞細亞';
@@ -1109,7 +1179,7 @@ function tAdd(k,t){S.tr=S.tr||{};(S.tr[k]=S.tr[k]||{})[t]=1;rel(k,5);tMap(k,t,1)
 function tProp(k,t){const p=tAcc(k,t);if(!p||!spend({fund:3}))return;S.ap--;if(Math.random()<p)tAdd(k,t);else{rel(k,-3);lg(tN(k)+'、'+TT.find(x=>x[0]==t)[1]+'の申入れを斷る')}fin()}
 function tBrk(k,t){if(!hasT(k,t))return;delete S.tr[k][t];tMap(k,t,0);rel(k,-20);up('stab',-2);lg(tN(k)+'との'+TT.find(x=>x[0]==t)[1]+'を破棄す');fin()}
 function tWarK(k){const x=S.tr&&S.tr[k];if(!x||!Object.keys(x).length)return;Object.keys(x).forEach(t=>tMap(k,t,0));S.tr[k]={};Object.keys(S.rel).forEach(o=>{if(o!=k)rel(o,-5)});up('stab',-5);lg(tN(k)+'との條約を破りて開戰す。列國の信用を失ふ')}
-function tWar(x){Object.keys(S.tr||{}).forEach(k=>{if(k==x||wk(k)==x)tWarK(k)})}
+function tWar(x){trustWar(x);Object.keys(S.tr||{}).forEach(k=>{if(k==x||wk(k)==x)tWarK(k)})}
 function allyHelp(){Object.keys(S.tr||{}).forEach(k=>{if(!hasT(k,'all')||atW(k))return;Object.keys(S.war).forEach(x=>{if(S.war[x]&&x!=k&&wk(k)!=x&&S.E[x]!=null)S.E[x]=Math.max(5,S.E[x]-1.2*(NQ[k]?qm(k):1))})})}
 function tAI(){if(S.dc||Math.random()>.15)return;const ks=Object.keys(S.rel).filter(k=>k!=P&&!atW(k));for(const k of ks.sort(()=>Math.random()-.5)){const r=S.rel[k]||0,t=[...TT].reverse().find(x=>!hasT(k,x[0])&&!(x[0]!='trd'&&(hasT(k,'all')||(x[0]=='nap'&&hasT(k,'neu'))))&&r>=x[2]+15);if(t){S.prop={k,t:t[0]};S.dc='prop';return}}}
 function tPanel(){S.tr=S.tr||{};const ks=Object.keys(S.rel).filter(k=>k!=P);if(!ks.includes(dpS))dpS=ks[0];const k=dpS,w=atW(k);
@@ -1179,10 +1249,10 @@ function next(){if(S.over)return;invK.clear();chkSur();if(S.cs){rd();toast('割�
  volEm();denMig();if(S.ken<S.ika)up('ken',(S.ika-S.ken)*.02);S.rq=S.rq.filter(id=>!S.tech[id]);if(S.rq.length){const sh=c.sci+S.sci/S.rq.length;S.sci=0;S.rq.slice().forEach(id=>{S.tp[id]=(S.tp[id]||0)+tcap(id,sh);tdone(id)})}else S.sci+=c.sci;
  adEff();natInit();S.egL=S.egL||{};S.gL=S.gL||{};for(const o in BG){S.NH[o]*=1+ngr(o)/400;S.NI[o]*=1+egr(o)/400;const g=gnpO(o),g0=S.gL[o];if(g0>0){const ob=Math.max(-20,Math.min(20,(g/g0-1)*400));S.egL[o]=(S.egL[o]??eref(o))*.75+ob*.25}S.gL[o]=g}S.R.forEach(r=>{if(BG[r.o]&&r.o!=P&&!(S.AIX&&S.AIX[r.o]))r.p*=1+ngr(r.o)/400});
  c100();emU();lmC();story30();if(P=='jp'){war();euro()}else{war2();world2()}allyHelp();tAI();jfEff();aidFlow();warDrift();gueCost();gueEnd();eAuto();pvSeason();aiAll();fxStep();try{aiDip()}catch(e){console.error('aiDip',e)}if(!fam&&S.stab<50+S.fai*.3)up('stab',.4+S.fai/200+S.kyo/400);if(!fam&&S.stab<100)up('stab',Math.min(.8,.08*Math.sqrt(ivx())));
- S.ind*=1+S.sav/20000*gmul()*Math.pow(effF(),2);mixStep();inflStep(c);prjStep();lqAge();if(++S.q>3){S.q=0;S.y++}
+ S.ind*=1+S.sav/20000*gmul()*Math.pow(effF(),2);mixStep();inflStep(c);prjStep();econStep(c);lqAge();if(++S.q>3){S.q=0;S.y++}
  if(!S.q){const h=HCM.find(([y])=>y==S.y);if(h)lg('〔'+S.y+'〕'+h[1])}
  S.ap=S.ap+apMax();
- if(S.y>2027||(S.y==2027&&S.q>=2)){S.over=2;lg(P=='jp'?'昭和百二年、聖壽百二十六にて崩御。御代終はる':'二〇二七年、'+PS().t+'の任を終ふ')}
+ if(S.y>2056||(S.y==2056&&S.q>=1)){S.over=2;lg(P=='jp'?'昭和百三十一年、聖壽百五十五にて崩御。御代終はる':'二〇五六年、'+PS().t+'の任を終ふ')}
  {const k=S.log.indexOf(top);rep=S.log.slice(0,k<0?12:k);seen=S.log[0]}fin();scrollTo(0,0)}
 const G=[
 ['nsi','内鮮一體','朝鮮の支配度を百に',()=>rs('cho').c>=100],
@@ -1202,7 +1272,7 @@ const G=[
 ['p2','内地人口二億','人口爆發',()=>naiP()>=200],
 ['us','對米勝利','米國を講和に追ひ込む',()=>S.ev.usw],
 ['su','北方平定','魯西亞の崩壞または講和',()=>S.ev.suc||S.ev.suw],
-['life','聖壽百二十六','昭和百二年まで御代を全うする',()=>S.over==2]];
+['life','聖壽百五十五','昭和百三十一年まで御代を全うする',()=>S.over==2]];
 function check(){GL().forEach(g=>{if(!S.ach[g[0]]&&g[3]()){S.ach[g[0]]=ds();lg('方針達成：'+g[1])}});if(S.stab<=0&&!S.over){S.over=1;lg(P=='jp'||P=='de'?'民心盡き、帝國瓦解す':'民心盡き、國家瓦解す')}}
 function sv(){if(AIRUN)return;if(S)S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cdPut('auto')}
 function snapQ(){const k=S.y*4+S.q;if(S.sk===k)return;S.sk=k;try{const a=JSON.parse(localStorage.getItem(K+'snap')||'[]');a.push(JSON.stringify(S));while(a.length>2)a.shift();localStorage.setItem(K+'snap',JSON.stringify(a))}catch(e){}}
@@ -1219,10 +1289,11 @@ const MXA={inf:()=>S.inf>=200&&S.nou>=200,edu:()=>S.stab>=100&&S.nou>=200&&S.kin
 function atCap(k){const c=k=='stab'?100:k=='kyo'?(P=='jp'?300:200):Math.max(200,S[k]);return (S[k]||0)>=c-.5}
 Object.assign(MXA,{sav:()=>atCap('sav'),ika:()=>atCap('ika'),inf:()=>atCap('inf')&&atCap('nou'),edu:()=>atCap('stab')&&['nou','kin','kyo','imi'].every(atCap)});
 function amx(k){return MXA[k]?!!MXA[k]():false}
-function ab(k){const a=A[k];if(a.x&&!a.x())return'';const mx=amx(k),en=!mx&&can(a.c)&&(!a.e||a.e());return`<button class="act" data-a="do:${k}"${en?'':' disabled'}><b>${a.n}</b><span>${a.d}</span><i>${mx?'効果は上限':cs(a.c)}</i></button>`}
+function ab(k){const a=A[k];if(a.x&&!a.x())return'';const mx=amx(k),en=!mx&&can(a.c)&&(!a.e||a.e());return`<button class="act" data-a="do:${k}"${en?'':' disabled'}><b>${a.n}${(INV.includes(k)||(S.lt||{})[k])&&L(k)>.05?'<em class="lvb">Lv '+L(k).toFixed(1)+'</em>':POL[k]&&(S.pol||{})[k]>.05?'<em class="lvb">效 '+S.pol[k].toFixed(1)+'</em>':''}</b><span>${a.d}</span><i>${mx?'効果は上限':cs(a.c)}</i></button>`}
 const mrBars=c=>`<h2>民力</h2><div class="q2">${[['能力','nou'],['勤勉','kin'],['俊敏','shun'],['模倣','imi'],['協調','kyo'],['健康','ken'],['信仰','fai'],['貯蓄','sav'],['情報','inf'],['醫學','ika']].map(([n,k])=>qb(n,S[k],200)).join('')}</div><p class="p">民力 ${M().toFixed(2)}　行動數は（勤勉＋俊敏）÷25、使ひ殘しは毎季5倍まで。<br>工業力 ${f(S.ind)}・出生奬勵 +${Math.min(3,L('umi')*.3).toFixed(1)}%/年・食糧 生産 ${c.food.toFixed(1)} ／ 需要 ${c.need.toFixed(1)}</p>`;
 const qb=(n,v,m)=>`<div class="q"><span>${n}</span><div class="bar"><i style="width:${cl(v/m*100,0,100)}%"></i></div><span>${Math.round(v)}</span></div>`;
 const PN={
+kei:()=>keiPanel(),
 adm:()=>adPanel(),
 nai:c=>`${bondPanel()}<p class="p one">内政の效き目は年を經ても減らない（工場の償却は事業の利益で賄ふ）。重ねるほど積み上がり、伸びは次第に緩やかになる。全ての投資は相乗して稅收・研究を押し上げ（×${syn().toFixed(2)}）、雇用で民心が毎季 +${Math.min(.8,.08*Math.sqrt(ivx())).toFixed(2)}。${lqView()}</p><p class="p one">生産性 +${Math.round((.02*L('ind')+.03*L('elc'))*100)}%・税收 +${(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')+L('com')*3).toFixed(1)}%・工業と人口の相乘 ×${(Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(c.pe/87,.2)).toFixed(2)}・民力と全分野の伸び ×${gmul0().toFixed(2)}（協調 ×${kyoF().toFixed(2)}）＝×${gmul().toFixed(2)}・内地人口の伸び 年${pgr(0).toFixed(2)}%${PGB[P]?'（施策を反映した目標 年'+pgTgt().toFixed(2)+'%・上限 '+(PGB[P]*1.25).toFixed(2)+'%）':''}${P=='jp'?'・外地の大和民族 年'+ojRate().toFixed(2)+'%（出生 平均5.5人・通婚の子を含む）・自主移民 年0.215%（約'+Math.round(emHome().reduce((a,r)=>a+r.p,0)*.215)+'萬人）':''}</p><div class="fl"><button class="sm${S.eAuto?' on':''}" data-a="eauto">電力の自動整備 ${S.eAuto?'入':'切'}</button></div><p class="p">電力 ${Math.round(c.eF*100)}%（供給 ${f(S.elec+c.gas*15)}／需要 ${f(c.elecD)}萬瓩）。入にすると、不足する季ごとに帑と鐵で電源を建てて需要に合はせる（1基 +${eY()}萬瓩・帑10・鐵2、行動は使はない）。1基の電力は研究（大容量火力・超高壓送電・原子力）で增える。</p><h2>内政</h2><div class="g">${['kok','fis','fer','elc','sho','ind','com','edu','lab','ika','yak','hea','umi','sav','inf','sei'].map(ab).join('')}</div>${pvPanel(c)}`,
 gun:c=>{const E=S.E,ws=P=='jp'?[['cn','支那',E.cn],['su','魯西亞',E.su],['us','米國',E.us],['gb','英國',E.gb]]:PS().sl.map(([x,n])=>[x,n,E[x]]);
@@ -1249,7 +1320,7 @@ gai:()=>`${P=='cn'?cnPanel():''}${dipPanel()}<h2>國別經濟力番付</h2><div>
 ho:c=>`${P=='jp'?'':`<p class="p">${PS().g}</p>`}<p class="p"${P=='jp'?'':' hidden'}>行動數は勤勉と俊敏の合計を25で割った數。使ひ殘しは毎季の5倍まで持ち越せる。裁可で季が進む。國力は工業力・民力・人口・民心で決まる。石油は米國頼みゆゑ大慶油田を急げ（地質探査で發見）。昭和16年夏、第三帝國は魯西亞に侵攻し極東魯軍は手薄になる。解放した地は盟邦となり資源の半ばを供す。原爆は二號・F號研究と原子爆彈研究の後、鈾10で製造。</p>
 <h2>帝國方針</h2>`+GL().map(g=>{const a=S.ach[g[0]];return`<div class="row"><div><span class="nm" style="color:${a?'var(--au)':'var(--fg)'}">${a?'◉':'○'} ${g[1]}</span><div class="meta">${g[2]}</div></div><div class="meta">${a||''}</div></div>`}).join('')+`<p class="p">總合點 ${f(score(c))}</p>`,
 nen:()=>`<div class="fl"><button class="sm" data-a="back">前期の開始時に戻る</button></div><p class="p">${histNote()}</p><div class="log">${S.log.map(l=>`<div>${l}</div>`).join('')}</div><div><button class="sm" data-a="menu">記録・始め方</button></div>`};
-const TB=[['nai','内政'],['gun','軍事'],['han','版圖'],['adm','行政'],['shi','資源'],['ken','研究'],['gai','外交'],['ho','方針'],['nen','年表']];
+const TB=[['nai','内政'],['kei','經濟'],['gun','軍事'],['han','版圖'],['adm','行政'],['shi','資源'],['ken','研究'],['gai','外交'],['ho','方針'],['nen','年表']];
 function rd(){if(AIRUN)return;tSync();$('h1').textContent=PS().h1;RD[ri('man')][1]=S.sc==1930&&!S.ev.mko&&rs('man').o!=P?'滿洲':'滿洲國';ON.jp=P=='jp'?'帝國':'大日本帝國';if(S.ind==null)plInit();const c=calc(),n=c.inc-c.upk-bondNet(),mx=apMax();
  $('#dt').innerHTML=mode=='menu'?`<span>${scSel==1930?'昭和五年正月':'昭和十二年正月'}</span><small>${scSel==1930?'西暦1930年':'西暦1937年'}</small>`:`<span>${ds()}</span><small>${P=='jp'?'西暦'+S.y+'年 ・ 聖壽 數へ'+kn(S.y-1900):(P=='de'&&NZ()?PS().t:PS().n+'の'+PS().t)}</small>`;
  const ws=PS().sl.map(x=>x[0]).filter(k=>S.war[k]);
@@ -1261,7 +1332,7 @@ function rd(){if(AIRUN)return;tSync();$('h1').textContent=PS().h1;RD[ri('man')][
  $('#ap').innerHTML=`行動 <b>${S.ap}</b><small>毎季+${mx}・持越し上限なし</small>`;$('#mu').textContent=mul>1?'一括 ×5（行動5）':'一括 ×1';$('#st').hidden=stH;$('#stt').textContent=stH?'統計を開く':'統計を畳む';
  $('#nx').disabled=!!S.over;if(mode=='menu'){$('#pn').innerHTML=menu();$('#tb').hidden=$('#st').hidden=true;$('#nx').disabled=true}else $('#tb').hidden=false}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[t,v,w]=b.dataset.a.split(':');
- if(t=='tab'){tab=v;rd();tabTop()}else if(t=='plea')cnPlea();else if(t=='msr'){mSort=+v;rd()}else if(t=='do')multi(act,v);else if(t=='atk')atk(v);else if(t=='ba')bulk(v);else if(t=='dps'){dpS=v;rd()}else if(t=='tpr')tProp(v,w);else if(t=='tbk')tBrk(v,w);else if(t=='dp')multi(dip,v);else if(t=='shf'){shF=v;invK.clear();rd()}else if(t=='adf'){adF=v;adO=0;rd()}else if(t=='ads'){adSel.has(+v)?adSel.delete(+v):adSel.add(+v);rd()}else if(t=='ado'){adO=adO==+v?0:+v;rd()}else if(t=='adm')adMerge();else if(t=='adc'){adSel.clear();rd()}else if(t=='asp')adSplit(+v,w);else if(t=='adt')adDet(+v,+w);else if(t=='adr'){const d=adD(+v),x=document.getElementById('adn'+v);if(d&&x&&x.value.trim()){d.n=x.value.trim().slice(0,16);sv();rd();toast('區名を改めた')}}else if(t=='adx')adReset(v);else if(t=='ni')nik(v);else if(t=='as')multi(assim,v);else if(t=='bk')multi(bkd,v);else if(t=='mul'){mul=mul==1?5:1;rd()}else if(t=='dc'){const e=EV[S.dc];if(e){S.dc='';e.o[+v][2]();lg((P=='jp'?'御聖斷：':'裁斷：')+e.o[+v][0]);fin()}}else if(t=='fo'){const nf=v=='0'?'':v;if(S.fo!==nf&&can({})){S.ap--;S.fo=nf;lg('主攻方面を'+(nf?TNL().find(x=>x[0]==nf)[1]:'なし')+'に定む');fin()}}else if(t=='li')lib(v);else if(t=='dev')multi(x=>dev(+x),v);
+ if(t=='tab'){tab=v;rd();tabTop()}else if(t=='vis')visit(v,0);else if(t=='inv')visit(v,1);else if(t=='plea')cnPlea();else if(t=='msr'){mSort=+v;rd()}else if(t=='do')multi(act,v);else if(t=='atk')atk(v);else if(t=='ba')bulk(v);else if(t=='dps'){dpS=v;rd()}else if(t=='tpr')tProp(v,w);else if(t=='tbk')tBrk(v,w);else if(t=='dp')multi(dip,v);else if(t=='shf'){shF=v;invK.clear();rd()}else if(t=='adf'){adF=v;adO=0;rd()}else if(t=='ads'){adSel.has(+v)?adSel.delete(+v):adSel.add(+v);rd()}else if(t=='ado'){adO=adO==+v?0:+v;rd()}else if(t=='adm')adMerge();else if(t=='adc'){adSel.clear();rd()}else if(t=='asp')adSplit(+v,w);else if(t=='adt')adDet(+v,+w);else if(t=='adr'){const d=adD(+v),x=document.getElementById('adn'+v);if(d&&x&&x.value.trim()){d.n=x.value.trim().slice(0,16);sv();rd();toast('區名を改めた')}}else if(t=='adx')adReset(v);else if(t=='ni')nik(v);else if(t=='as')multi(assim,v);else if(t=='bk')multi(bkd,v);else if(t=='mul'){mul=mul==1?5:1;rd()}else if(t=='dc'){const e=EV[S.dc];if(e){S.dc='';e.o[+v][2]();lg((P=='jp'?'御聖斷：':'裁斷：')+e.o[+v][0]);fin()}}else if(t=='fo'){const nf=v=='0'?'':v;if(S.fo!==nf&&can({})){S.ap--;S.fo=nf;lg('主攻方面を'+(nf?TNL().find(x=>x[0]==nf)[1]:'なし')+'に定む');fin()}}else if(t=='li')lib(v);else if(t=='dev')multi(x=>dev(+x),v);
  else if(t=='bt'){bT=v;rd()}else if(t=='bi')bondDo(bA);else if(t=='br')bondDo(-bA);else if(t=='bsel'){bA=+v;rd()}else if(t=='mp')mpClick(v);else if(t=='sz')setSz(v);else if(t=='back')snapBack();else if(t=='cedo')cedeDo();else if(t=='sett')settle(v);else if(t=='unp')unPick(v);else if(t=='bnd')bandung(v);else if(t=='pe')postEcon(v);else if(t=='lt')letter(v,w,(document.getElementById('ej'+v)||{}).value);else if(t=='rf')multi(rf,v);else if(t=='rs'){const k=S.rq.indexOf(v);if(k<0)S.rq.push(v);else S.rq.splice(k,1);sv();rd()}else if(t=='ntx'){if(v=='all')S.ntf=[];else (S.ntf||[]).splice(+v,1);sv();rd()}else if(t=='bu')bomb(v);else if(t=='bmt'){bm.t=v;rd()}else if(t=='bmo')bombGo(bm.t,v);else if(t=='bmx'){bm={x:null,t:null};rd()}else if(t=='sp')sup(v);else if(t=='menu'){mode='menu';fromGame=true;cf='';rd();scrollTo(0,0)}else if(t=='mc'){mode='game';cf='';rd()}
  else if(t=='msc'){scSel=+v;cf='';rd()}else if(t=='aik'){AIKv=+v;try{localStorage.setItem('kokoku-aik2',v)}catch(e){}rd()}else if(t=='mn'){const k=v||'jp';if(cf!='mn'+k){cf='mn'+k;rd();return}cf='';S=ns(k,scSel);P=k;relFix();adSel.clear();adO=0;tab='nai';rep=[];seen=S.log[0];mode='game';had=true;sv();rd();toast(S.log[0].replace(/^[^\u3000]*\u3000/,''))}
  else if(t=='ms'){if(slot(v)&&cf!='ms'+v){cf='ms'+v;rd();return}cf='';S.ts=Date.now();const j=JSON.stringify(S);let ok=0;try{localStorage.setItem(K+'s'+v,j);ok=1}catch(e){}if(CDB){CSL['s'+v]=j;cdPut('s'+v,j);ok=1}toast(ok?'記録 '+kn(+v)+' に保存した':'保存できなかった。ブラウザの保存領域を確かめてください');rd()}
@@ -1291,7 +1362,7 @@ function nzPanel(){nzI();const z=S.nz,b=Object.entries(NZA).map(([k,a])=>`<butto
  return `<div class="rep"><b>政權奪取への道</b><div>黨首として政權を目指す。政權を握るまで國政には携はれない（遅くとも一九三三年正月に政權を握る）。過半數の議席、または議席三割と保守派の信任60で首相に任命される。</div><div>支持率 ${z.v.toFixed(1)}%・國會議席 ${z.s.toFixed(1)}%・保守派の信任 ${Math.round(z.k)}・黨資金 ${Math.round(z.m)}・今季の黨活動 ${z.a}／3</div><div class="g">${b}</div></div>`}
 {const _rd=rd;rd=function(){try{if(nzPre()&&S.dc=='prop'){S.dc='';S.prop=null;lg('ヴァイマル政府、外國からの條約の申入れを見送る')}}catch(e){}_rd.apply(this,arguments);try{if(nzPre()){const p=$('#pn');if(p)p.insertAdjacentHTML('afterbegin',nzPanel())}}catch(e){}};
  const _nx=next;next=function(){const d0=S?S.y*4+(S.q||0):0,pre=nzPre();const r=_nx.apply(this,arguments);try{if(pre&&S&&!S.nzb&&S.y*4+(S.q||0)>d0){nzTurn(d0);if(!S.nzb&&S.y>=1933)nzWin('ヒンデンブルク大統領、ヒトラーを首相に任命す。第三帝國の始まり');sv();rd()}}catch(e){}return r};
- const OK=new Set(['tab','next','menu','nz','nopen','dc','ntx','msr','stt','cr','bmx']);
+ const OK=new Set(['tab','next','menu','nz','nopen','dc','ntx','msr','stt','cr','bmx','vis','inv']);
  document.addEventListener('click',e=>{if(!nzPre())return;const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const t=b.dataset.a.split(':')[0];if(t=='nz'){e.stopPropagation();e.preventDefault();nzDo(b.dataset.a.split(':')[1]);return}if(!OK.has(t)){e.stopPropagation();e.preventDefault();toast('政權を握るまで國政には携はれない')}},true);
  document.addEventListener('change',e=>{if(nzPre()){e.stopPropagation();toast('政權を握るまで國政には携はれない')}},true)}
 if(had){const b=S.fx24;fx24();if(!b&&S.fx24)sv()}
@@ -1303,7 +1374,7 @@ if(a&&a.j&&(a.t||0)>((S&&S.ts)||0)){if(cdAdopt(a.j)){if(mode=='menu'&&!fromGame)
 for(let i=1;i<=4;i++){const c=sn[i];let x=null;try{x=JSON.parse(localStorage.getItem(K+'s'+i))}catch(e){}if(c&&c.j&&(c.t||0)>=((x&&x.ts)||0))CSL['s'+i]=c.j;else if(x){x.ts=x.ts||1;const j=JSON.stringify(x);CSL['s'+i]=j;cdPut('s'+i,j)}}
 rd()}catch(e){}})();
 </script>
-<style>.dz{font-size:.6em;margin:0 .3em 0 .3em;opacity:.78;font-weight:normal;letter-spacing:0;white-space:nowrap}.kz{margin:0 .25em 0 .1em;opacity:.65}</style>
+<style>.dz{font-size:.6em;margin:0 .3em 0 .3em;opacity:.78;font-weight:normal;letter-spacing:0;white-space:nowrap}.kz{margin:0 .25em 0 .1em;opacity:.65}.lvb{font-style:normal;font-size:.72em;margin-left:.45em;opacity:.75;font-weight:normal}</style>
 <script>function tabTop(){const p=$('#pn'),tb=$('#tb');if(!p||!tb)return;const y=p.getBoundingClientRect().top+scrollY-tb.offsetHeight-4;if(scrollY>y)scrollTo(0,Math.max(0,y))}
 (()=>{let x0=null,y0=0,ok=1;const hs=e=>{for(let n=e;n&&n!==document.body;n=n.parentNode){if(n.nodeType!==1)continue;if(/^(INPUT|SELECT|TEXTAREA|svg)$/i.test(n.nodeName)||n instanceof SVGElement)return 1;if(n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowX))return 1}return 0};
 document.addEventListener('touchstart',e=>{const p=$('#pn');if(e.touches.length!==1||!p||!p.contains(e.target)||typeof mode!='undefined'&&mode=='menu'){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;ok=!hs(e.target)},{passive:true});
