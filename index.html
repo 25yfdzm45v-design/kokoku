@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.85</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.86</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -546,7 +546,7 @@ function calc(){homeNi();const c={food:0,coal:0,iron:0,oil:0,ura:0,gold:0,gas:0}
  effI();const eE=effE(),Fu=(S.ind*.1+Math.max(0,S.elec-(S.hyd||0))*.004)/eE,mx=S.mix,gU=Math.min(c.gas||0,Fu*mx.g),nU=S.tech&&S.tech.nuc&&(S.ura||0)>0?Fu*mx.n:0;c.effE=eE;c.fE=effF();c.uraU=nU*.05;c.oilU=Fu*mx.o+(Fu*mx.g-gU)+S.army*(n?.02:.008)+S.navy*(nw?.06:.02)+S.air*(n?.03:.012);
  c.coalU=Fu*mx.c+(Fu*mx.n-nU);c.elecD=(S.ind*6.5+S.arms*8)*(S.effE0||eE)/eE;c.elS=(S.elec+c.gas*15)*({su:.72,cn:.45}[P]||1);c.eF=Math.min({su:.7,cn:.5}[P]||1,c.elS/c.elecD);c.munP=(S.arms*S.ind/100*(1+.03*L('ind'))+S.ind*.03)*c.eF;c.munU=(n?S.army*.03+S.navy*.02:0)+(P=='su'?S.army*.03+S.air*.03:P=='cn'?S.army*.015+S.air*.02:0);c.medP=(S.phar+S.ika*.02)*(1+.03*L('ind'));c.medU=n?(S.army+S.navy)*.01:0;c.ironU=S.ind*.05;c.pe=pe;c.pop=pop;
  c.gnp=S.ind*(pe/87)*(.7+.3*S.stab/100)*(S.resF||1)*(.6+.4*c.eF)*(1+.02*L('ind')+.03*L('elc'));c.mr=Math.pow(M(),1.5)*(1+S.ika/1000)*(.85+S.kyo/400);c.gdp=c.gnp*c.mr;
- c.inc=c.gdp*.45*(.7+S.sav/300)*(1+L('com')*.03)*(1+.01*(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')))*Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(pe/87,.2)+c.gold;c.upk=S.army*.05+S.navy*.07+S.air*.05+n*2+c.imp;S._oilImp=c.oil<c.oilU;c.inc*=(1+pvInc())*syn()*c.fE*ecoInc()*crM();
+ c.inc=c.gdp*.45*(.7+S.sav/300)*(1+L('com')*.03)*(1+.01*(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')))*Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(pe/87,.2)+c.gold;c.upk=S.army*.05+S.navy*.07+S.air*.05+n*2+c.imp;S._oilImp=c.oil<c.oilU;c.inc*=(1+pvInc()+.05*agLk())*syn()*c.fE*ecoInc()*crM();
  c.sci=(c.gdp*.04*S.nou/60+S.lab*3+Object.keys(S.tr||{}).filter(k=>S.tr[k].all).length+S.ika*.02+(S.al.ax&&!S.ev.dec?2:0))*(1+S.imi/200)*gmul()*syn();return c}
 const can=c=>S.ap>0&&!S.over&&Object.keys(c).every(k=>S[k]>=c[k]);
 function spend(c){if(!can(c))return 0;for(const k in c)S[k]-=c[k];return 1}
@@ -1049,12 +1049,19 @@ function crPanel(){const R=crR().slice().sort((a,b)=>(b.cr??1)-(a.cr??1)).slice(
    史實の伸びを參考：東北三省の穀物 1930年代 約1800萬噸→2020年 約1億3700萬噸（約7.6倍）、臺灣の米 1920年代→1970年代 約3.5倍、比律賓の米 1940→2020 約9倍、泰・越南 約6倍。未開發の國でも果たした伸びなので、開發を重ねれば屆く */
 const AGP={man:[7,0],enk:[4,0],kar:[1,1],kka:[1,1],umo:[4,0],cho:[1.5,0],tai:[3.5,0],nan:[2,0],nsw:[2,0],phi:[6,0],fin:[5,0],thi:[5,0],jaw:[5,0],sum:[4,0],bir:[3,0],mal:[3,0],hai:[3,0],knn:[3,0],ran:[2,0]};
 const WRM=new Set(['tai','nan','nsw','phi','fin','thi','jaw','sum','bir','mal','sgp','hai','knn','ran','hkg']);
-function agM(r,d){const a=AGP[r.id],g=r.agd||0;return a?d*(1+(a[0]-1)*g)+a[1]*g:d}
+/* 機械化：日本の技術（肥料の研究・工業・科學）で北方の大平野の收量は、史實の伸びの更に三倍まで上がる */
+const MCH=new Set(['man','enk','umo']);
+function agM(r,d){const a=AGP[r.id],g=r.agd||0;return a?(d*(1+(a[0]-1)*g)+a[1]*g)*(MCH.has(r.id)?1+2*(S.mech||0)*g:1):d}
 function agV(){const t=S.tech||{};return(.0005+.0015*Math.sqrt(L('kok')+L('fer')))*(1+.25*((t.fe1?1:0)+(t.fe2?1:0)+(t.fe3?1:0)))}
 /* 滿洲・沿海州は支那の農民（山東・河北から渡った移住者）が耕すので開發が一・五倍速い */
 const AGF={man:1.5,enk:1.5};
-function agStep(){const v=agV();S.R.forEach(r=>{if(r.o==P&&AGP[r.id]&&(r.agd||0)<1)r.agd=Math.min(1,(r.agd||0)+v*(AGF[r.id]||1)*Math.max(.2,(r.c||0)/100))})}
-function agPanel(){const A2=S.R.filter(r=>r.o==P&&AGP[r.id]);if(!A2.length)return'';return`<h2>農業開發</h2><p class="p">溫暖な地（臺灣・南洋・南方）は三期作ができ、增産策が1.6倍效く。北方の平野（滿洲・沿海州・樺太・内蒙古）と各地の田畑は、開發が進むほど收量が伸びる。滿洲と沿海州は支那の農民が耕すので開發が一・五倍速い（最大の倍率は史實の伸びを參考）。開發は國土開發・資源開發の積み重ね・肥料の研究・支配の度合で進む（今は支配100で毎季 +${(agV()*100).toFixed(2)}%）。土地を失っても開發は殘る。</p><div class="fl">${A2.map(r=>{const a=AGP[r.id],g=r.agd||0;return`<span class="chip">${RD[ri(r.id)][1]} ${Math.round(g*100)}%・×${(1+(a[0]-1)*g).toFixed(1)}${a[1]?'＋'+(a[1]*g).toFixed(1):''}／最大×${a[0]}${a[1]?'＋'+a[1]:''}${WRM.has(r.id)?'・三期作':''}</span>`}).join('')}</div>`}
+function agStep(){const v=agV(),t=S.tech||{};S.mech=Math.min(1,(S.mech||0)+.0006*((t.fe1?1:0)+(t.fe2?1:0)+(t.fe3?1:0))+.0004*Math.sqrt(L('ind')+L('lab')));S.R.forEach(r=>{if(r.o==P&&AGP[r.id]&&(r.agd||0)<1)r.agd=Math.min(1,(r.agd||0)+v*(AGF[r.id]||1)*Math.max(.2,(r.c||0)/100))});
+ /* 連鎖：增産の分だけ農機（機械）・鐵鋼・化學（肥料）の需要が生まれ、工業が伸び、景氣を押し上げ、肥料が收量を少し高める */
+ const o=agOut(),d=Math.max(0,o-(S.agO??o));S.agO=o;if(d>0){S.ind*=1+.0012*d;S.cyc=cl((S.cyc||0)+Math.min(.03,.01*d),-1,1);S.fert+=.0002*d}}
+/* 開發による農業の增産（開發前を超えた分） */
+function agOut(){let x=0;S.R.forEach((r,i)=>{if(r.o!=P||!AGP[r.id])return;x+=agM(r,RD[i][9])-RD[i][9]});return x}
+function agLk(){return Math.min(1.5,agOut()/100)}
+function agPanel(){const A2=S.R.filter(r=>r.o==P&&AGP[r.id]);if(!A2.length)return'';return`<h2>農業開發</h2><p class="p">溫暖な地（臺灣・南洋・南方）は三期作ができ、增産策が1.6倍效く。北方の平野（滿洲・沿海州・樺太・内蒙古）と各地の田畑は、開發が進むほど收量が伸びる。滿洲と沿海州は支那の農民が耕すので開發が一・五倍速い（最大の倍率は史實の伸びを參考）。開發は國土開發・資源開發の積み重ね・肥料の研究・支配の度合で進む（今は支配100で毎季 +${(agV()*100).toFixed(2)}%）。土地を失っても開發は殘る。機械化 ${Math.round((S.mech||0)*100)}%：農機と日本の技術で、滿洲・沿海州・内蒙古の大平野は史實の伸びの更に最大三倍まで收量が上がる（肥料の研究・工業振興・科學振興で進む）。增産は農機（機械）・鐵鋼・化學（肥料）の需要を生み、工業・景氣・税收・人口の伸びに連なる：今の增産 ${agOut().toFixed(1)}（機械 ${(agOut()*.3).toFixed(1)}・鐵鋼 ${(agOut()*.25).toFixed(1)}・化學 ${(agOut()*.35).toFixed(1)} の需要）→ 税收 +${(agLk()*5).toFixed(1)}%・人口の伸び +${Math.min(.25,.15*agLk()).toFixed(2)}%/年。增え始めた季ごとに工業と景氣が伸び、肥料で收量も少し上がる。</p><div class="fl">${A2.map(r=>{const a=AGP[r.id],g=r.agd||0;const mf=MCH.has(r.id)?1+2*(S.mech||0)*g:1;return`<span class="chip">${RD[ri(r.id)][1]} ${Math.round(g*100)}%・×${((1+(a[0]-1)*g)*mf).toFixed(1)}${a[1]?'＋'+(a[1]*g).toFixed(1):''}／最大×${MCH.has(r.id)?a[0]*3:a[0]}${a[1]?'＋'+a[1]:''}${WRM.has(r.id)?'・三期作':''}</span>`}).join('')}</div>`}
 /* 輸出：餘った食糧・資源を相手國に賣る。多いほど親密度が上がり、相手の我が國への依存が高まるほど、その國から攻められにくい */
 const TRG=[['food','食糧',1],['coal','石炭',.6],['iron','鐵',.8],['oil','石油',1.6]];
 function dpF(x,y){return y==P?1-.8*Math.min(1,(S.dep||{})[x]||0):1}
@@ -1253,8 +1260,8 @@ const PGB={jp:3.3,cn:2.79,us:1.82,su:1.75,fr:1.405,de:1.2,gb:.85};
 const PGA=[[1950,.5,.9],[1970,.3,.7],[1990,.1,.5],[2010,-.2,.2],[2021,-.3,.1]];
 function pgEra(y){const A=PGA;if(y<=A[0][0])return[A[0][1],A[0][2]];for(let i=1;i<A.length;i++){const a=A[i-1],b=A[i];if(y<=b[0]){const t=(y-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}}const z=A[A.length-1];return[z[1],z[2]]}
 function pgPI(){const t=S.tech||{},pc=(L('com')*.05+.03*(L('kok')+L('yak')+L('hea')+L('ika'))+.02*L('fer')+(t.med?.3:0))/2.5;return cl(.5+.5*Math.min(1,pc)+cl((S.ken-85)*.003+(S.ika-100)*.0006,-.3,.1),0,1.1)}
-function pgTgt(){const b=PGB[P],[lo,hi]=pgEra(S.y+(S.q||0)/4);return Math.min(1.25*b,b*(lo+(hi-lo)*pgPI())+Math.min(3,L('umi')*.3))}
-function pgr(fam,u){const b=PGB[P];if(b){const t=pgTgt();let g=S.pgR==null?t:S.pgR;if(u){g+=(t-g)*.5;S.pgR=g}return g-(fam?2.5:0)}const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
+function pgTgt(){const b=PGB[P],[lo,hi]=pgEra(S.y+(S.q||0)/4);return Math.min(1.25*b,b*(lo+(hi-lo)*pgPI())+Math.min(3,L('umi')*.3)+Math.min(.25,.15*agLk()))}
+function pgr(fam,u){const b=PGB[P];if(b){const t=pgTgt();let g=S.pgR==null?t:S.pgR;if(u){g+=(t-g)*.5;S.pgR=g}return g-(fam?2.5:0)}const t=S.tech;return Math.min(3.85,gmul()*(1.2+Math.min(3,L('umi')*.3)+Math.min(.25,.15*agLk())+L('com')*.05+(S.ken-55)*.03+(S.ika-50)*.006+(t.med?.3:0)-(fam?2.5:0)+.03*L('kok')+.02*L('fer')+.03*L('yak')+.03*L('hea')+.03*L('ika')))}
 function homeNi(){S.R.forEach(r=>{if(!r.ni&&r.o==P&&r.or==P&&HSPL.includes(r.id))r.ni=1})}
 /* 舊い保存：新しい地は親の地の所有者・人口比・邦人を引き繼ぐ */
 function splitMig(O){const B=Object.fromEntries(S.R.map(r=>[r.id,r])),RI=Object.fromEntries(RD.map((d,i)=>[d[0],i])),base={};Object.values(SPLIT).forEach(pa=>{if(O[pa])base[pa]=O[pa].p});const k13=!!O.hkd;let ch=0;Object.entries(SPLIT).forEach(([id,pa])=>{if(O[id]||!O[pa])return;const r=B[id],q=B[pa],d=RD[RI[id]];ch=1;const np=Math.min(k13&&!SPR.has(id)?d[3]:d[3]*base[pa]/(SPLIT0[pa]||1),q.p*.9),p0=q.p;r.p=np;q.p=p0-np;r.o=d[2]==RD[RI[pa]][2]?q.o:d[2];r.c=r.o==q.o?q.c:0;if(q.jp){r.jp=q.jp*np/p0;q.jp-=r.jp}else r.jp=0});if(ch&&S.pl=='jp'&&!O.hkd)S.ad=null}
