@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.82</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.83</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -535,7 +535,7 @@ function calc(){homeNi();const c={food:0,coal:0,iron:0,oil:0,ura:0,gold:0,gas:0}
  S.R.forEach((r,i)=>{const d=RD[i];let k;
   if(r.o==P){k=r.c/100;pop+=r.p;pe+=r.id==HM()||r.ni?r.p:r.p*k*(isC(i)||r.an?.4:.2);k=.6+.4*k}
   else if(isI(r.o))k=.5;else if(r.o=='th'&&(S.al.th||S.rel.th>=60))k=.3+Math.max(0,S.rel.th)/250;else if(r.id=='fin'&&r.o=='fr'&&S.rel.fr>=40)k=.3;else return;
-  let fd=d[9];if(P=='cn'&&r.o==P&&CNG.includes(r.or))fd*=4;if(r.id==HM()||(r.ni&&HSPL.includes(r.id)))fd*=S.fert*(1+(t.fe1?.2:0)+(t.fe2?.25:0)+(t.fe3?.3:0));else if(r.o==P)fd*=1+(S.fert-1)*.5;
+  let fd=agM(r,d[9]);const wm=WRM.has(r.id)?1.6:1;if(P=='cn'&&r.o==P&&CNG.includes(r.or))fd*=4;if(r.id==HM()||(r.ni&&HSPL.includes(r.id)))fd*=(1+(S.fert-1)*wm)*(1+(t.fe1?.2:0)+(t.fe2?.25:0)+(t.fe3?.3:0));else if(r.o==P)fd*=1+(S.fert-1)*.5*wm;
   c.food+=fd*k;c.coal+=d[10]*k;c.iron+=d[11]*k;c.oil+=d[12]*k;c.gold+=d[13]*k});
  S.D.forEach((x,i)=>{const d=DD[i],r=rs(d[2]);if(d[4]&&!t[d[4]])return;const k=r.o==P?.6+.4*r.c/100:isI(r.o)?.5:P=='jp'&&r.id=='man'&&rs('kwa').o=='jp'&&/ans|fus|hon/.test(d[0])?.5:0;for(const q in d[3])c[q]+=d[3][q]*x.v*k*(d[4]=='sea'?1+.05*L('fis'):1)});
  {const mn=S.mine||0;c.gas+=mn*.5;c.oil+=mn*.5;c.food+=mn;c.coal+=mn*1.5;c.iron+=mn}c.food+=c.gas*.3;c.food+=8*S.fish+(t.fi1?6:0)+(t.fi2?8:0);
@@ -701,7 +701,7 @@ function aiPlay(){const war=Object.values(S.war).some(Boolean),ms=war?.65:(AIMIL
   const ks=L.filter(ok);if(!ks.length){if(mil&&g>20)continue;break}
   const k=mil?ks[Math.floor(Math.random()*Math.min(2,ks.length))]:ks[Math.floor(Math.random()*Math.min(3,ks.length))];
   if(!spend(A[k].c))break;try{A[k].f()}catch(e){}S.ap--}}
-function aiEco(c){const t=S.tech||{};S.oil+=c.oil-c.oilU;S.mun=Math.max(0,S.mun+c.munP-c.munU);S.medi=Math.max(0,(S.medi||0)+(c.medP||0)-(c.medU||0));S.coal+=c.coal-c.coalU;S.iron+=c.iron-c.ironU;S.ura=Math.max(0,(S.ura||0)+(c.ura||0)-(c.uraU||0));
+function aiEco(c){agStep();const t=S.tech||{};S.oil+=c.oil-c.oilU;S.mun=Math.max(0,S.mun+c.munP-c.munU);S.medi=Math.max(0,(S.medi||0)+(c.medP||0)-(c.medU||0));S.coal+=c.coal-c.coalU;S.iron+=c.iron-c.ironU;S.ura=Math.max(0,(S.ura||0)+(c.ura||0)-(c.uraU||0));
  if(t.syn&&S.coal>=4){S.coal-=4;S.oil+=2}S.resF=S.coal<0||S.iron<0?.85:1;S.coal=Math.max(0,S.coal);S.iron=Math.max(0,S.iron);S.os=S.oil<0?1:0;S.oil=Math.max(0,S.oil);
  S.fund+=c.inc-c.upk-bondNet();if(S.fund<0)up('stab',-3);S.food+=c.food-c.need;foodImp(c);let fam=0;if(S.food<0){S.food=0;fam=1;up('ken',-2*(1-S.ika/200));up('stab',-3)}
  const gr=pgr(fam,1);S.R.forEach((r,i)=>{if(r.o!=P)return;if(r.id==HM()||r.ni){r.p*=1+gr/400;if(r.ni)r.c=100;return}r.p*=1+Math.min(3.85,1+Math.min(3,L('umi')*.3)*.4-(fam?1:0))/400;r.c=Math.min(100,r.c+(isC(i)||r.an?.4+Math.min(.3,.03*L('ngi')):.3)+S.ika/500)});
@@ -937,7 +937,7 @@ tet:{n:'國有鐵道',jp:'鐵道省（國鐵）',pl:[['一社のまま民營化'
 sen:{n:'專賣（塩・煙草）',jp:'專賣局',pl:[['煙草のみ民營化（塩は專賣）',1,.7,.005,.03,0],['塩・煙草を一社で民營化',1,.9,.006,.05,0],['塩の自由化＋煙草一社',2,.9,.01,.05,-1]]},
 ttc:{n:'電信電話',jp:'遞信省（電信電話）',pl:[['一社のまま民營化',1,.6,.01,0,-1,5],['長距離と東西地域の三社',3,.55,.015,0,-1,8],['地域十分割＋長距離一社',11,.5,.02,0,-2,10]]}};
 function pvInc(){let x=sgInc()+infInc();for(const z of PZ){const h=pzSh(z[0]);if(h)x+=h*(z[4]-z[5])}for(const id in S.pvc||{}){const q=COLE.find(z=>z[0]==id);if(q)x+=q[4]}return x}
-function pvSeason(){crStep();infStep();const h=pzSh('den');if(!h)return;if(h>=.999)S.eAuto=0;const c=calc(),sh=c.elecD*1.05-(S.elec+c.gas*15);if(sh>0)S.elec+=sh*h}
+function pvSeason(){crStep();agStep();infStep();const h=pzSh('den');if(!h)return;if(h>=.999)S.eAuto=0;const c=calc(),sh=c.elecD*1.05-(S.elec+c.gas*15);if(sh>0)S.elec+=sh*h}
 /* 内地に編入した朝鮮・臺灣・樺太・滿洲があれば、地域分割の社數と賣値が增える */
 const NIC=[['cho','朝鮮'],['tai','臺灣'],['kar','樺太'],['man','滿洲']];
 function nicL(){return NIC.filter(([id])=>{const r=rs(id);return r&&r.o==P&&r.ni})}
@@ -1044,6 +1044,14 @@ function crM(){return cl(1-.05*(crA()-1),.85,1.03)}
 function crCost(c){const e=Math.max(0,crA()-1);return[Math.round(c.inc*.015*e),Math.round(c.inc*.01*e)]}
 function crStep(){const d=.01+Math.min(.02,.002*L('dok')+.002*L('ngi'));crR().forEach(r=>{if(r.gi)r.gi=Math.max(0,r.gi*(1-d));const t=crT(r);r.cr=r.cr==null?t:r.cr+(t-r.cr)*.05});const k=crCost(calc());S.fund-=k[0]+k[1]}
 function crPanel(){const R=crR().slice().sort((a,b)=>(b.cr??1)-(a.cr??1)).slice(0,10),c=calc(),k=crCost(c),nm=r=>P=='jp'&&JAR[r.id]||RD[ri(r.id)][1];return`<h2>治安</h2><p class="p">犯罪率（1が平常）全國 ${crA().toFixed(2)}。外地からの流入が多い地で高まり、年を追って同化で平準化する（同化促進・内外一體で早まり、治安強化で下がる）。都市・失業・格差でも上がる。高いと税收が落ち（×${crM().toFixed(3)}）、治安經費が掛かる（毎季 國 ${yen(k[0])}・地方 ${yen(k[1])}）。</p><div class="fl">${R.map(r=>`<span class="chip${(r.cr??1)>1.2?' k':''}">${nm(r)} ${(r.cr??1).toFixed(2)}${r.gi>.005?'・外地出身'+(r.gi/r.p*100).toFixed(1)+'%':''}</span>`).join('')}</div>`}
+/* 農業開發：溫暖な地（三期作）は增産策が1.6倍效き、北方の平野は開發次第で飛躍的に伸びる。[最大倍率,開發で加はる量]。
+   史實の伸びを參考：東北三省の穀物 1930年代 約1800萬噸→2020年 約1億3700萬噸（約7.6倍）、臺灣の米 1920年代→1970年代 約3.5倍、比律賓の米 1940→2020 約9倍、泰・越南 約6倍。未開發の國でも果たした伸びなので、開發を重ねれば屆く */
+const AGP={man:[7,0],enk:[3,0],kar:[1,1],kka:[1,1],umo:[4,0],cho:[1.5,0],tai:[3.5,0],nan:[2,0],nsw:[2,0],phi:[6,0],fin:[5,0],thi:[5,0],jaw:[5,0],sum:[4,0],bir:[3,0],mal:[3,0],hai:[3,0],knn:[3,0],ran:[2,0]};
+const WRM=new Set(['tai','nan','nsw','phi','fin','thi','jaw','sum','bir','mal','sgp','hai','knn','ran','hkg']);
+function agM(r,d){const a=AGP[r.id],g=r.agd||0;return a?d*(1+(a[0]-1)*g)+a[1]*g:d}
+function agV(){const t=S.tech||{};return(.0005+.0015*Math.sqrt(L('kok')+L('fer')))*(1+.25*((t.fe1?1:0)+(t.fe2?1:0)+(t.fe3?1:0)))}
+function agStep(){const v=agV();S.R.forEach(r=>{if(r.o==P&&AGP[r.id]&&(r.agd||0)<1)r.agd=Math.min(1,(r.agd||0)+v*Math.max(.2,(r.c||0)/100))})}
+function agPanel(){const A2=S.R.filter(r=>r.o==P&&AGP[r.id]);if(!A2.length)return'';return`<h2>農業開發</h2><p class="p">溫暖な地（臺灣・南洋・南方）は三期作ができ、增産策が1.6倍效く。北方の平野（滿洲・沿海州・樺太・内蒙古）と各地の田畑は、開發が進むほど收量が伸びる（最大の倍率は史實の伸びを參考）。開發は國土開發・資源開發の積み重ね・肥料の研究・支配の度合で進む（今は支配100で毎季 +${(agV()*100).toFixed(2)}%）。土地を失っても開發は殘る。</p><div class="fl">${A2.map(r=>{const a=AGP[r.id],g=r.agd||0;return`<span class="chip">${RD[ri(r.id)][1]} ${Math.round(g*100)}%・×${(1+(a[0]-1)*g).toFixed(1)}${a[1]?'＋'+(a[1]*g).toFixed(1):''}／最大×${a[0]}${a[1]?'＋'+a[1]:''}${WRM.has(r.id)?'・三期作':''}</span>`}).join('')}</div>`}
 function pzS(){if(S.pz&&S.pz.den&&S.pz.den['關西']){S.pz.den['近畿']=1;delete S.pz.den['關西']}if(!S.pz){S.pz={};const m={pow:'den',rail:'tet',tel:'ttc',tob:'sen',post:'yus'};for(const k in S.pv||{})S.pz[k]={'*':1};for(const k in S.soe||{})if(m[k])S.pz[m[k]]={'*':1}}return S.pz}
 function pzRegs(){const co=PS().core||[];return S.R.filter(r=>r.o==P&&(r.id==HM()||homeR(r.id)||r.ni||(P=='us'&&co.includes(r.id))))}
 function pzBlk(k,id){const a=pzArea(id),m=(S.pzP||{})[k];if(m&&m[a])return m[a];return pzPre((S.pzPre||{})[k]||pzDef(k),a)}
@@ -1494,7 +1502,7 @@ const qb=(n,v,m)=>`<div class="q"><span>${n}</span><div class="bar"><i style="wi
 const PN={
 kei:()=>keiPanel(),
 adm:()=>adPanel()+crPanel(),
-nai:c=>`${bondPanel()}<p class="p one">内政の效き目は年を經ても減らない（工場の償却は事業の利益で賄ふ）。重ねるほど積み上がり、伸びは次第に緩やかになる。全ての投資は相乗して稅收・研究を押し上げ（×${syn().toFixed(2)}）、雇用で民心が毎季 +${Math.min(.8,.08*Math.sqrt(ivx())).toFixed(2)}。${lqView()}</p><p class="p one">生産性 +${Math.round((.02*L('ind')+.03*L('elc'))*100)}%・税收 +${(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')+L('com')*3).toFixed(1)}%・工業と人口の相乘 ×${(Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(c.pe/87,.2)).toFixed(2)}・民力と全分野の伸び ×${gmul0().toFixed(2)}（協調 ×${kyoF().toFixed(2)}）＝×${gmul().toFixed(2)}・内地人口の伸び 年${pgr(0).toFixed(2)}%${PGB[P]?'（施策を反映した目標 年'+pgTgt().toFixed(2)+'%・上限 '+(PGB[P]*1.25).toFixed(2)+'%）':''}${P=='jp'?'・外地の大和民族 年'+ojRate().toFixed(2)+'%（出生 平均5.5人・通婚の子を含む）・自主移民 年'+emR().toFixed(3)+'%（約'+Math.round(emHome().reduce((a,r)=>a+r.p,0)*emR())+'萬人）':''}</p>${pzSh('den')>=.999?`<p class="p">電力 ${Math.round(c.eF*100)}%（供給 ${f(S.elec+c.gas*15)}／需要 ${f(c.elecD)}萬瓩）。電力は民營${Object.keys(pzB('den')).length}社が需要に合はせて自ら電源を整備する（國の負擔なし・税收 +2.5%）。</p>`:elcOld(c)}<h2>内政</h2><div class="g">${['kok','fis','fer','elc','sho','ind','com','edu','lab','ika','yak','hea','umi','iju','ngi','dok','chi','sav','inf','sei'].map(ab).join('')}</div>${sgPanel()}`,
+nai:c=>`${bondPanel()}<p class="p one">内政の效き目は年を經ても減らない（工場の償却は事業の利益で賄ふ）。重ねるほど積み上がり、伸びは次第に緩やかになる。全ての投資は相乗して稅收・研究を押し上げ（×${syn().toFixed(2)}）、雇用で民心が毎季 +${Math.min(.8,.08*Math.sqrt(ivx())).toFixed(2)}。${lqView()}</p><p class="p one">生産性 +${Math.round((.02*L('ind')+.03*L('elc'))*100)}%・税收 +${(L('kok')+L('fis')+L('fer')+L('ind')+L('yak')+L('elc')+L('com')*3).toFixed(1)}%・工業と人口の相乘 ×${(Math.pow(Math.max(1,S.ind)/102,.4)*Math.pow(c.pe/87,.2)).toFixed(2)}・民力と全分野の伸び ×${gmul0().toFixed(2)}（協調 ×${kyoF().toFixed(2)}）＝×${gmul().toFixed(2)}・内地人口の伸び 年${pgr(0).toFixed(2)}%${PGB[P]?'（施策を反映した目標 年'+pgTgt().toFixed(2)+'%・上限 '+(PGB[P]*1.25).toFixed(2)+'%）':''}${P=='jp'?'・外地の大和民族 年'+ojRate().toFixed(2)+'%（出生 平均5.5人・通婚の子を含む）・自主移民 年'+emR().toFixed(3)+'%（約'+Math.round(emHome().reduce((a,r)=>a+r.p,0)*emR())+'萬人）':''}</p>${pzSh('den')>=.999?`<p class="p">電力 ${Math.round(c.eF*100)}%（供給 ${f(S.elec+c.gas*15)}／需要 ${f(c.elecD)}萬瓩）。電力は民營${Object.keys(pzB('den')).length}社が需要に合はせて自ら電源を整備する（國の負擔なし・税收 +2.5%）。</p>`:elcOld(c)}<h2>内政</h2><div class="g">${['kok','fis','fer','elc','sho','ind','com','edu','lab','ika','yak','hea','umi','iju','ngi','dok','chi','sav','inf','sei'].map(ab).join('')}</div>${agPanel()}${sgPanel()}`,
 gun:c=>{const E=S.E,ws=P=='jp'?[['cn','支那',E.cn],['su','魯西亞',E.su],['us','米國',E.us],['gb','英國',E.gb]]:PS().sl.map(([x,n])=>[x,n,E[x]]);
  return`<div class="st">${cell('裝備',eqF().toFixed(2))}${cell('陸軍',f(S.army))}${cell('海軍',f(S.navy))}${cell('航空',f(S.air))}${cell('陸戰力',f(lnP()))}${cell('海戰力',f(nvP()))}${cell('原爆',S.bomb)}</div>
 <h2>軍備</h2><div class="g">${['mu','arm','nav','air','bom','ll'].map(ab).join('')}</div>
