@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.100</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.101</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -1098,8 +1098,8 @@ function regChg(o){const v=S.ev,x=XS(o);if(!x)return;if(x.ind)x.ind*=.6;if(x.arm
 function stgOn(o){const g=((S.ev||{}).stg||{})[o];return!!g&&S.y*4+S.q<g[0]}
 function wevStep(){const v=S.ev,d=S.y*4+S.q,X=o=>XS(o)||{},once=(k,q,c,f)=>{if(!v['w_'+k]&&d>=q&&d<q+16&&c()){v['w_'+k]=1;f()}};if(v.prc&&!v.prcF)IDE.cn='c';if(v.cnFrag)frgNm();for(const id in v.prot||{})NN[PRN[id][0]]=ON[PRN[id][0]]=PRN[id][1];
  /* 人民解放軍の邊境制圧と、少數民族保護を掲げた列強の介入 */
- if(v.pcq&&v.pcq.length&&!S.dc&&d>=v.pcq[0][1]){const id=v.pcq.shift()[0],r=rs(id),pr=PRN[id];if(r&&pr[2].includes(r.o)&&alv('cn')){const ai=[['su',['sin','umo','man']],['us',['tib']],['gb',['tib']]].find(([o,L])=>o!=P&&L.includes(id)&&alv(o)&&!hasAl('cn',o)&&Math.random()<.2);
-  if(ai)prot(id,ai[0]);else if(['jp','us','su','gb'].includes(P)&&alv(P)){EV.x_pci={t:'人民解放軍、'+pr[1]+'に進駐せんとす。少數民族の保護を掲げて軍を出し介入するか。',o:[['軍を出して保護する',pr[1]+'は獨立を保つ・帑20・軍事力 −3%・支那との關係 −30・三割五分の見込みで支那と開戰',()=>{S.fund-=20*cK();S.army*=.97;prot(id,P);if(Math.random()<.35&&!atW('cn'))aiDecl('cn',P)}],['介入しない','人民解放軍が制圧する',()=>{pcTake(id)}]]};S.dc='x_pci'}else pcTake(id)}}
+ if(v.pcq&&v.pcq.length&&!S.dc&&d>=v.pcq[0][1]){const id=v.pcq.shift()[0],r=rs(id),pr=PRN[id];if(r&&pr[2].includes(r.o)&&alv('cn')){const ai=[['su',['sin','umo','man']],['us',['tib']],['gb',['tib']],['de',['tib','sin']]].find(([o,L])=>o!=P&&L.includes(id)&&alv(o)&&!hasAl('cn',o)&&Math.random()<.2);
+  if(ai)prot(id,ai[0]);else if(['jp','us','su','gb','de'].includes(P)&&alv(P)){EV.x_pci={t:'人民解放軍、'+pr[1]+'に進駐せんとす。少數民族の保護を掲げて軍を出し介入するか。',o:[['軍を出して保護する',pr[1]+'は獨立を保つ・帑20・軍事力 −3%・支那との關係 −30・三割五分の見込みで支那と開戰',()=>{S.fund-=20*cK();S.army*=.97;prot(id,P);if(Math.random()<.35&&!atW('cn'))aiDecl('cn',P)}],['介入しない','人民解放軍が制圧する',()=>{pcTake(id)}]]};S.dc='x_pci'}else pcTake(id)}}
  for(const o in v.stg||{}){const g=v.stg[o],x=XS(o);if(x&&x.ind&&d<g[0]&&o!=P)x.ind=Math.min(x.ind,g[1])}
  once('sp37',1937*4+2,()=>alv('su')&&P!='su',()=>{const x=X('su');if(x.army)x.army*=.8;lg('蘇聯で大肅清。赤軍の將校多數が處刑され、軍の力が落ちる')});
  if(!v.prc&&!v.prcN&&d>=1949*4+3&&P!='cn'){if(alv('ccp')&&alv('cn')&&(v.dft||(!isWW('cn','jp')&&!S.R.some(r=>r.o=='jp'&&TH[r.id]=='支')))){v.prc=1;IDE.cn='c';S.R.forEach(r=>{if(['ccp','zxl','yxs','lzj','swn'].includes(r.o)&&!PRN[r.id])r.o='cn'});v.pcq=Object.keys(PRN).filter(id=>{const r=rs(id);return r&&PRN[id][2].includes(r.o)}).map(id=>[id,d+PRN[id][3]]);if(!isWW('cn',P)&&!isWW('su',P))setAl('cn','su');lg('國共内戰、共産黨が勝つ。中華人民共和國成立、人民解放軍が各地の軍閥を武力で制圧。蘇聯と同盟。國民政府は臺灣へ逃る');regChg('cn')}else if(d>=1955*4){v.prcN=1;lg('共産黨は振るはず、國民政府が支那を保つ（蘇聯とは對立）')}}
