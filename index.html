@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.119</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.120</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -1186,7 +1186,7 @@ const CDV=[['skt','man','新京'],['hot','man','奉天'],['hrb','man','哈爾濱
 ['tks2','shk','德島'],['kch','shk','高知'],['mty','shk','松山'],['tkm','shk','高松'],['oky','cgs','岡山'],['krs2','cgs','倉敷'],['fky','cgs','福山'],['hrs','cgs','廣島'],['tky','cgs','德山'],['iwk','cgs','岩國'],['ygo','cgs','米子'],
 ['fki','hkr','福井'],['knz','hkr','金澤'],['tym','hkr','富山'],['hkt','kyu','博多'],['kkr','kyu','小倉'],['ngs','kyu','長崎'],['kmm','kyu','熊本'],['oit','kyu','大分'],['nkt','kyu','中津'],
 ['ngy','chb','名古屋'],['gif','chb','岐阜'],['hmm','chb','濱松'],['tok','tyo','東京'],['ngt','nri','新潟'],['sdi','sth','仙台'],['akt','thk','秋田'],['spr','hkd','札幌'],
-['kwk','tyo','川崎',1],['ykh','tyo','横濱',1],['yks','tyo','横須賀',1],['chi2','bsu','千葉',1],['kmt','bsu','君津',1],['htc','nai','日立',1],['tyt2','chb','擧母（豐田）',1],['ykc','chb','四日市',1],['tyh2','chb','豐橋',1],['smz','chb','清水',1],['fuj','chb','富士',1],['amg','kin','尼崎',1],['skai','kin','堺',1],['kure','cgs','呉',1],['ube','cgs','宇部',1],['nih','shk','新居濱',1],['ywt','kyu','八幡',1],['omt','kyu','大牟田',1],['nbk','kyu','延岡',1],['ssb','kyu','佐世保',1],['mrn','hkd','室蘭',1],['tmk','hkd','苫小牧',1],['kmi','thk','釜石',1],
+['kwk','tyo','川崎',1],['ykh','tyo','横濱',1],['yks','tyo','横須賀',1],['chi2','bsu','千葉',1],['kmt','bsu','君津',1],['htc','nai','日立',1],['tyt2','chb','擧母（豐田）',1],['ykc','chb','四日市',1],['tyh2','chb','豐橋',1],['smz','chb','清水',1],['fuj','chb','富士',1],['amg','kin','尼崎',1],['skai','kin','堺',1],['kure','cgs','呉',1],['ube','cgs','宇部',1],['nih','shk','新居濱',1],['ywt','kyu','八幡',1],['omt','kyu','大牟田',1],['nbk','kyu','延岡',1],['ssb','kyu','佐世保',1],['mrn','hkd','室蘭',1],['tmk','hkd','苫小牧',1],['kmi','thk','釜石',1],['ksr','hkd','釧路',1],['ksm','nai','鹿島',1],
 ['hnm','cho','興南',1],['kjh','cho','兼二浦',1],['wsn2','cho','元山',1],['rjn','cho','羅津',1],['ans','man','鞍山',1],['fsn','man','撫順',1],['bkk','man','本溪湖',1],['ato','man','安東',1],['kir2','man','吉林',1],['kel','tai','基隆',1]];
 /* 指定都市：プレイヤーが選んで指定し、都市ごとに資本を投じる。效き目は投下資本の大きさで決まり、指定が多いと一都市の伸びは小さく、少ないと大きい */
 function ctyN(){return Math.max(1,Object.keys(S.ctyD||{}).filter(k=>S.ctyD[k]).length)}
