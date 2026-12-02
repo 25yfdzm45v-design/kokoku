@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.96</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.97</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -1087,7 +1087,7 @@ function suRk(){const g=o=>o==P?calc().gnp:gnpO(o)||0,v=g('su');return 1+['us','
 /* 世界第二位を保てない：日本の經濟規模を下回るか、一度二位に就いた後に三位以下へ落ちる */
 function suLost(){const v=S.ev,j=P=='jp'?calc().gnp:gnpO('jp'),r=suRk();if(r<=2)v.su2=1;return(alv('jp')&&j>gnpO('su'))||(v.su2&&r>2)}
 /* 支那の分裂：政情不安が大きいまま政權が崩れると、邊境と地方の軍が獨立・軍閥化する（ユーゴ・蘇聯型） */
-const FRG={xbj:[['sin'],'東トルキスタン'],tib:[['tib'],'西藏・青海'],yxs:[['umo','xan','yan'],'西北軍區'],swn:[['cdu','kmg','jyu'],'西南軍區'],lzj:[['knn','hai'],'華南軍區'],zxl:[['man'],'東北軍區']};
+const FRG={xbj:[['sin'],'東トルキスタン'],tib:[['tib'],'チベット'],yxs:[['umo','xan','yan'],'西北軍區'],swn:[['cdu','kmg','jyu'],'西南軍區'],lzj:[['knn','hai'],'華南軍區'],zxl:[['man'],'東北軍區']};
 function frgNm(){for(const k in (S.ev||{}).cnFrag||{}){NN[k]=FRG[k][1];ON[k]=FRG[k][1]}}
 function cnFrag(pb){if(pb<.35)return;const pr=Math.min(.9,pb*1.2),got=[];for(const k in FRG){if(Math.random()>=pr)continue;const ids=FRG[k][0].filter(id=>{const r=rs(id);return r&&r.o=='cn'});if(!ids.length)continue;ids.forEach(id=>{const r=rs(id);r.o=k;r.c=60});S.ev.cnFrag=S.ev.cnFrag||{};S.ev.cnFrag[k]=1;got.push(FRG[k][1])}if(got.length){frgNm();lg('支那、分裂す。'+got.join('・')+'が獨立し、或いは地方の軍が自立する（ユーゴ・蘇聯の轍）')}}
 function regChg(o){const v=S.ev,x=XS(o);if(!x)return;if(x.ind)x.ind*=.6;if(x.army)x.army*=.7;if(S.NI&&S.NI[o])S.NI[o]*=.6;v.stg=v.stg||{};v.stg[o]=[S.y*4+S.q+40,x.ind||0];lg(nmN(o)+'、體制の轉換で國力が大きく落ち、十年ほど伸びが止まる')}
