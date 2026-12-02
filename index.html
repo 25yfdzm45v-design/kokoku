@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.129</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.130</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -1160,22 +1160,23 @@ function nocSet(){if(P!='jp'||S.noc)return;const L=S.nocS||[];if(!L.length){toas
 function rsPanel(){if(P!='jp')return'';const cm=S.cmach||0,ox=S.oex||0,ZL=ZB.filter(z=>zbS(z)>0),sel=S.nocS||[];return`<h2>地下資源と石油開發</h2><p class="p">建設機械（小松・日立・久保田・神戸製鋼・住友金屬）の伸びで、石炭・鐵の採掘が最大5割、石油が3割伸びる（工業振興・資本家の育成・住友と神戸川崎の育成で進む。今 ${Math.round(cm*100)}%）。石油會社（出光・日本鑛業・日本石油・帝國石油）が探鑛を進めると（行動は使はず 帑15）石油が最大8割伸び（今 探鑛 ${Math.round(ox*100)}%）、滿洲を領して探鑛が五割を超えれば大慶油田を掘り當てることもある${S.dq?'（大慶油田 産出 '+qty('oil',S.dq)+'/季）':''}。國營石油會社を發足させれば（一度だけ・財閥一〜三つの出資を受け入れ、出資が多いほど國の負擔が輕い）、毎季探鑛が進む。</p><div class="fl">${OILC.map(o=>`<button class="sm" data-a="oil:${o[0]}">${o[1]}（${o[2]}）探鑛</button>`).join('')}</div>${S.noc?`<p class="p one">國營石油會社：出資 ${S.noc.map(k=>ZB.find(z=>z[0]==k)[1]).join('・')}</p>`:`<div class="fl"><span class="p">國營石油會社に出資する財閥（三つまで）</span>${ZL.map(z=>`<button class="sm${sel.includes(z[0])?' on':''}" data-a="nocz:${z[0]}">${z[1]}</button>`).join('')}<button class="sm" data-a="noc"${sel.length?'':' disabled'}>發足させる 帑${Math.max(10,40-10*sel.length)}</button></div>`}`}
 /* 財閥・大企業の債務と破綻：不況・バランスシート不況・政府調達の重荷で債務が膨らみ、債務超過になると破綻する。政府が引き繼ぐ財閥を選ぶか、國有化か、清算かを決める（金融恐慌の東京渡邊銀行・十五銀行の如し）。戰時は軍部が合併を迫り、統合させられる */
 /* 經濟人：[鍵,名,所屬,縁の企業,生年,沒年,分野,親善の國,事績]。顧問は三人まで（行動は使はない）。沒後は遺訓として殘る */
-const BZF={trd:'商社・貿易',fin:'金融',zai:'財閥經營',tex:'紡績',hvy:'造船・重工',min:'鑛業',urb:'都市・鐵道・瓦斯',prs:'新聞',mfg:'電機',dip:'貿易・外交',pol:'財界'};
+const BZF={zai:'財閥經營',fin:'金融',trd:'商社・貿易',dip:'貿易・外交',pol:'財界',tex:'紡績',chm:'化學・繊維',hvy:'造船・重工・鐵鋼',min:'鑛業・建設機械',oil:'石油',mfg:'電機・精密',car:'自動車',urb:'都市・鐵道・瓦斯',pow:'電力',fd:'食品',prs:'新聞・放送'};
 const BZM=[['iwk','岩井勝次郎','岩井商店','iwi',1863,1935,'trd','gb','大阪の貿易商。岩井商店を興し、徳山曹達・關西ペイントなど製造業も起こす'],
+['itc1','伊藤忠兵衛（初代）','伊藤忠（のち伊藤忠商事・丸紅）','itc',1842,1903,'trd','','近江の麻布の持下りから伊藤忠を興す。「商賣は菩薩の業」'],
 ['itc2','伊藤忠兵衛（二代）','伊藤忠商事・丸紅','itc',1886,1973,'trd','gb','英國に學び、伊藤忠を近代的な商社に育てる'],
-['iwy','岩井雄二郎','岩井産業（のち日商岩井）','iwi',1902,1991,'dip','gb,fr,us,de','八箇國語に通じ、英國女王やフランス大統領の來日に通譯なしで應對する'],
-['szm','鈴木馬左也','住友總理事','smt',1861,1922,'zai','','住友の第三代總理事。人材を登用し事業を廣げる'],
+['iwy','岩井雄二郎','岩井産業（のち日商岩井）','iwi',1902,1979,'dip','gb,fr,us,de','八箇國語に通じ、英國女王やフランス大統領の來日に通譯なしで應對した'],
+['szm','鈴木馬左也','住友總理事','smt',1861,1940,'zai','','住友の第三代總理事。人材を登用し事業を廣げる'],
 ['szy','鈴木よね','鈴木商店の主','szk',1852,1938,'trd','','夫の死後に鈴木商店を率ゐ、番頭に經營を任せて大商社に育てる'],
 ['knz','金子直吉','鈴木商店大番頭','szk',1866,1944,'trd','gb','三井・三菱と天下を三分すると宣言し、製鋼・製糖・造船へ手を廣げる'],
 ['tkb','高畑誠一','鈴木商店倫敦支店・日商','szk',1887,1978,'trd','gb','倫敦で鈴木商店の大取引を指揮し、鈴木の破綻後に日商を興す'],
-['tzk','田附政次郎','田附商店','',1863,1933,'trd','','大阪の綿糸布商。北野病院を興す'],
-['tys','豐島久七','豐島商店','',1866,1940,'trd','','名古屋の繊維問屋の當主'],
-['kmm','駒村資正','江商','',1894,1969,'trd','','大阪の綿花商社 江商を率ゐる'],
+['tzk','田附政次郎','田附商店','',1873,1944,'trd','','大阪の綿糸布商。北野病院を興す'],
+['tys','豐島久七','豐島商店','',1882,1965,'trd','','名古屋の繊維問屋の當主'],
+['kmm','駒村資正','江商','',1894,1979,'trd','','大阪の綿花商社 江商を率ゐる'],
 ['ata','安宅彌吉','安宅商會','',1873,1949,'trd','','安宅商會を興す。鈴木大拙の學問を支へ、甲南女子學園を創る'],
 ['iba','伊庭貞剛','住友總理事','smt',1847,1926,'zai','','住友第二代總理事。別子の煙害を四阪島への移轉で解き、植林で山を緑に戻す。「事業の進歩發達に最も害するものは、青年の過失ではなくて、老人の跋扈である」'],
 ['ogr','小倉正恒','住友總理事','smt',1875,1961,'zai','','住友の總理事を經て大藏大臣となる'],
 ['ykw','湯川寛吉','住友總理事','smt',1868,1931,'zai','','住友の總理事として事業を固める'],
-['hrs','廣瀬宰平','住友初代總理事','smt',1828,1914,'zai','','別子銅山を近代化する。住友の營業の要旨「浮利に趨り輕進すべからず」'],
+['hrs','廣瀬宰平','住友初代總理事','smt',1828,1908,'zai','','別子銅山を近代化する。住友の營業の要旨「浮利に趨り輕進すべからず」'],
 ['msd','益田孝','三井物産','mti',1848,1938,'trd','gb,us','三井物産を創り、日本一の商社に育てる。茶人 鈍翁'],
 ['dan','團琢磨','三井合名理事長','mti',1858,1932,'zai','us','マサチューセッツ工科大學に學び、三池炭鑛を經營して三井を率ゐる'],
 ['nkm','中上川彦次郎','三井銀行','mti',1854,1901,'fin','gb','三井銀行を立て直し、芝浦製作所・王子製紙・鐘紡など三井の工業化を進める'],
@@ -1184,24 +1185,78 @@ const BZM=[['iwk','岩井勝次郎','岩井商店','iwi',1863,1935,'trd','gb','�
 ['gdi','五代友厚','大阪商法會議所','',1836,1885,'pol','gb','大阪商法會議所を創り、大阪の經濟を立て直す'],
 ['mtm','松本重太郎','百三十銀行','',1844,1913,'fin','','百三十銀行を率ゐ、鐵道・紡績を興す。西の松本、東の澁澤'],
 ['fjt','藤田傳三郎','藤田組','',1841,1912,'min','','藤田組を興し、小坂鑛山を經營する'],
-['ktk','片岡直輝','大阪瓦斯','',1856,1927,'urb','','大阪瓦斯を率ゐる關西財界の重鎭'],
+['ktk','片岡直輝','大阪瓦斯','',1859,1927,'urb','','大阪瓦斯を率ゐる關西財界の重鎭'],
 ['kbs','小林一三','阪急・東京電燈','tdt',1873,1957,'urb','','阪急を興し、沿線に宅地・百貨店・寶塚を造る。「乘客は電車が創造する」。のち東京電燈を立て直す'],
 ['mto','武藤山治','鐘紡','knb',1867,1934,'tex','','鐘紡を率ゐ、溫情主義の經營で職工を大切にする'],
 ['ymz','山邊丈夫','大阪紡績・東洋紡','tyb',1851,1920,'tex','gb','英國で紡績を學び、大阪紡績を興す。東洋紡の初代社長'],
 ['kkc','菊池恭三','大日本紡績','dnb',1859,1942,'tex','','尼崎紡績・攝津紡績を合同して大日本紡績とし、率ゐる'],
 ['nmt','野村德七（二代）','野村','nmr',1878,1945,'fin','','大阪野村銀行・野村證券を興す'],
 ['ymg','山口吉郎兵衛（四代）','山口銀行','ymb',1883,1951,'fin','','十六歳で山口銀行の頭取となる'],
-['kzm','鴻池善右衛門','鴻池家・鴻池銀行','knk',1865,1931,'fin','','大阪の老舗 鴻池家の當主。日本生命の初代社長'],
-['smj','住友友純','住友家（十五代吉左衛門）','smt',1865,1926,'zai','','住友十五代。大阪府立圖書館を寄贈する'],
+['kzm','鴻池善右衛門','鴻池家・鴻池銀行','knk',1865,1937,'fin','','大阪の老舗 鴻池家の當主。日本生命の初代社長'],
+['smj','住友友純','住友家（十五代吉左衛門）','smt',1864,1926,'zai','','住友十五代。大阪府立圖書館を寄贈する'],
 ['khr','久原房之助','久原鑛業','nsn',1869,1965,'min','','日立鑛山を開いて久原鑛業を興し、のち鮎川に譲って日本産業となる'],
 ['ayk','鮎川義介','日産','nsn',1880,1967,'min','us','米國の鑄物工場で働いて學ぶ。日産を公開持株會社として興し、滿洲重工業を率ゐる'],
 ['ohr','大原孫三郎','倉敷紡績','',1880,1943,'tex','','倉敷紡績を率ゐ、大原美術館と研究所を創る。「わしの眼は十年先が見える」'],
-['mtk','松方幸次郎','川崎造船所','kws',1866,1950,'hvy','gb,fr','川崎造船所の社長。歐州で美術を集め、松方コレクションを築く'],
+['mtk','松方幸次郎','川崎造船所','kws',1865,1950,'hvy','gb,fr','川崎造船所の社長。歐州で美術を集め、松方コレクションを築く'],
 ['kwm','川崎正藏','川崎造船所','kws',1837,1912,'hvy','','川崎造船所を興す'],
 ['mry','村山龍平','朝日新聞','',1850,1933,'prs','','朝日新聞の社主'],
 ['uno','上野理一','朝日新聞','',1848,1919,'prs','','村山と共に朝日新聞を經營する'],
 ['kns','兼松房治郎','兼松','',1845,1913,'trd','gb','日豪貿易の先驅。濠洲の羊毛を輸入する'],
-['mts','松下幸之助','松下電器','',1894,1989,'mfg','cn,us','松下電器を興す。良い品を水道の水のやうに安く大量に（水道哲學）。鄧小平と會ひ、支那の近代化に協力する']];
+['mts','松下幸之助','松下電器','',1894,1989,'mfg','cn,us','松下電器を興す。良い品を水道の水のやうに安く大量に（水道哲學）。鄧小平と會ひ、支那の近代化に協力する'],
+['ibk','井深大','ソニー','',1908,1997,'mfg','us','盛田昭夫と東京通信工業（ソニー）を創り、トランジスタラジオを世に出す'],
+['hnd','本田宗一郎','本田技研工業','',1906,1991,'car','gb,us','本田技研工業を創り、オートバイと自動車で世界に出る。マン島TTレースを制する'],
+['tys2','豐田佐吉','豐田自動織機','tyd',1867,1930,'tex','','自動織機を發明し、豐田の事業を興す'],
+['ish','石田退三','豐田自動織機・トヨタ自動車','tyd',1888,1973,'car','','トヨタ自動車の社長として戰後の經營危機を立て直す'],
+['dko','土光敏夫','石川島播磨・東芝・經團連','tsb',1896,1988,'hvy','','石川島重工と東芝を立て直し、經團連會長、臨調で行政改革を進める。質素な暮らしで知られる'],
+['mrt','盛田昭夫','ソニー','',1921,1999,'dip','us','ソニーを世界の企業にし、米國に住んで販路を開く'],
+['hyk','早川徳次','早川電機（シャープ）','',1893,1980,'mfg','','シャープペンシルを發明し、早川電機（シャープ）を興す'],
+['iue','井植歳男','三洋電機','',1902,1969,'mfg','','松下幸之助の義弟。三洋電機を興す'],
+['inm','稻盛和夫','京セラ','',1932,2022,'mfg','','京セラと第二電電を興し、のち日本航空を再建する'],
+['tts','立石一眞','立石電機（オムロン）','',1900,1991,'mfg','','立石電機（オムロン）を興し、制御機器と自動改札を開く'],
+['mta','御手洗毅','キヤノン','',1901,1984,'mfg','us','産婦人科醫からキヤノンの初代社長となり、カメラを世界に賣る'],
+['ngm','永守重信','日本電産','',1944,2100,'mfg','','日本電産を興し、精密モーターで世界一となる。買收した會社を次々に立て直す'],
+['tyk','豐田喜一郎','トヨタ自動車','tyd',1894,1952,'car','','佐吉の長男。トヨタ自動車を創る'],
+['tye','豐田英二','トヨタ自動車','tyd',1913,2013,'car','us','トヨタ自動車の社長・會長として量産體制を築き、米國で合辨生産を始める'],
+['ono','大野耐一','トヨタ自動車','tyd',1912,1990,'car','','トヨタ生産方式（かんばん方式）を築き、無駄を省く'],
+['fjs','藤澤武夫','本田技研工業','',1910,1988,'car','','本田宗一郎と組み、經營と販賣を擔ふ'],
+['szd','鈴木道雄','鈴木式織機（スズキ）','',1887,1970,'car','','鈴木式織機を興し、のちオートバイと自動車へ進む'],
+['mtj','松田重次郎','東洋工業（マツダ）','',1875,1952,'car','','東洋工業を率ゐ、廣島で三輪トラックを造る'],
+['kwi','河合良成','小松製作所','',1886,1970,'min','','小松製作所の社長としてブルドーザーを國産化する'],
+['odr','小平浪平','日立製作所','hit',1874,1951,'mfg','','日立鑛山の修理工場から日立製作所を興し、國産の電氣機械を造る'],
+['nsy','西山彌太郎','川崎製鐵','kws',1893,1966,'hvy','','川崎製鐵を獨立させ、千葉に銑鋼一貫の製鐵所を築く'],
+['ngn','永野重雄','富士製鐵・新日本製鐵','nst',1900,1984,'hvy','','富士製鐵の社長。八幡と合併して新日本製鐵を生み、日本商工會議所の會頭となる'],
+['iny','稻山嘉寛','八幡製鐵・新日本製鐵','nst',1904,1987,'hvy','','八幡製鐵の社長として新日本製鐵を生み、經團連會長となる'],
+['ids2','出光佐三','出光興産','',1885,1981,'oil','prs','出光興産を興し、日章丸で伊朗の石油を運ぶ'],
+['ngc','野口遵','日本窒素肥料','ncs',1873,1944,'chm','','日本窒素肥料を興し、朝鮮北部に水豐ダムと興南の化學工場群を築く'],
+['oys','大屋晋三','帝人','',1894,1980,'chm','','帝人の社長としてテトロン（ポリエステル）を入れ、合繊の時代を開く'],
+['krt','倉田主税','日立製作所','hit',1889,1975,'mfg','','日立製作所の社長として戰後の再建を進める'],
+['kmi','駒井健一郎','日立製作所','hit',1900,1980,'mfg','','日立製作所の社長として電算機と原子力を進める'],
+['skm','關本忠弘','日本電氣','',1926,2007,'mfg','','日本電氣の社長として半導體で世界の首位に立つ'],
+['kbk','小林宏治','日本電氣','',1907,1996,'mfg','','日本電氣の社長・會長として、電算機と通信の融合（C&C）を唱へる'],
+['fjo','藤岡市助','東京電氣（のち東芝）','tsb',1857,1918,'mfg','','日本で初めて白熱電球を造り、東京電氣を興す。日本のエジソン'],
+['ysd2','吉田忠雄','吉田工業（YKK）','',1908,1993,'mfg','us','吉田工業（YKK）を興し、ファスナーで世界一となる'],
+['htr','服部金太郎','服部時計店（セイコー）','',1860,1934,'mfg','','服部時計店と精工舍を興し、國産の時計を造る'],
+['ymh','山葉寅楠','日本樂器製造（ヤマハ）','',1851,1916,'mfg','','國産のオルガンとピアノを造り、日本樂器製造を興す'],
+['smz','島津源藏（二代）','島津製作所','',1869,1951,'mfg','','島津製作所を率ゐ、蓄電池とX線裝置を造る'],
+['hrb','堀場雅夫','堀場製作所','',1924,2015,'mfg','','學生のうちに堀場製作所を興し、分析計で世界に出る'],
+['ymz2','山崎種二','山種證券','',1893,1983,'fin','','米と株の相場で財を成し、山種證券を興す。山種美術館を創る'],
+['mrn','森永太一郎','森永製菓','',1865,1937,'fd','us','米國で洋菓子を學び、森永製菓を興す。ミルクキャラメルを賣り出す'],
+['ezk','江崎利一','江崎グリコ','',1882,1980,'fd','','牡蠣のグリコーゲン入りのキャラメル「グリコ」を賣り出し、江崎グリコを興す'],
+['sbe','澁澤榮一','第一銀行・澁澤','sbs',1840,1931,'pol','us','第一國立銀行をはじめ五百の會社を興す。『論語と算盤』。日米の民間外交にも盡くす'],
+['iyz','岩崎彌太郎','三菱','mbs',1835,1885,'zai','','海運から三菱を興す'],
+['yzj','安田善次郎','安田','ysd',1838,1921,'fin','','一代で安田財閥を築く。日比谷公會堂・安田講堂を寄附する'],
+['asj','淺野總一郎','淺野','asn',1848,1930,'hvy','','セメント・海運を興し、京濱の海を埋め立てて工業地帶を造る'],
+['okk','大倉喜八郎','大倉','okr',1837,1928,'trd','','大倉組を興し、土木と貿易で大倉財閥を築く'],
+['nkc','中島知久平','中島飛行機','nkj',1884,1949,'hvy','','海軍を辭して中島飛行機を興し、東洋一の航空機會社に育てる'],
+['hyn','早川徳次','東京地下鐵道','',1881,1942,'urb','gb','倫敦の地下鐵に學び、淺草・上野に東洋初の地下鐵を開く。地下鐵の父'],
+['gts','五島慶太','東京横濱電鐵（東急）','',1882,1959,'urb','','東急を率ゐ、沿線の宅地と學校を開く'],
+['tsm','堤康次郎','西武','',1889,1964,'urb','','西武を興し、輕井澤・箱根と沿線を開く'],
+['tri','鳥井信治郎','壽屋（サントリー）','',1879,1962,'fd','','壽屋を興し、國産のウイスキーを造る'],
+['srk','正力松太郎','讀賣新聞・日本テレビ','',1885,1969,'prs','us','讀賣新聞を大きくし、日本テレビを開く'],
+['mkm','御木本幸吉','御木本眞珠','',1858,1954,'trd','us,fr','眞珠の養殖に成功し、ミキモトの眞珠を世界に賣る'],
+['mng','松永安左エ門','東邦電力・電力再編','',1875,1971,'pow','','電力の鬼。戰後、電力を地域ごとの民間九社に分ける'],
+['ibs','石橋正二郎','ブリヂストン','',1889,1976,'mfg','','地下足袋からブリヂストンを興し、國産のタイヤを造る'],
+['szs','鈴木三郎助（二代）','味の素','',1868,1931,'fd','','池田菊苗の發明を「味の素」として賣り出す']];
 function bzA(){return(S.bzA||[]).filter(k=>BZM.find(x=>x[0]==k))}
 function bzOk(p){return S.y>=p[4]+28&&S.y<=p[5]}
 function bzN(f){return bzA().filter(k=>BZM.find(x=>x[0]==k)[6]==f).length}
@@ -1215,16 +1270,18 @@ function bzAdv(p){const f=p[6],c=calc(),hi=ZB.find(z=>zbS(z)>0&&((S.zbDt||{})[z[
  if(f=='urb')return'鐵道を敷き、沿線に宅地と百貨店を造れば人は自ら集まる。指定都市を育てよ。';
  if(f=='prs')return S.stab<50?'民心が離れてゐる。新聞は世の聲を映す。':'世の聲を聞き、正しく傳へることが國の力となる。';
  if(f=='mfg')return'良い品を水道の水のやうに安く大量に造れば、國は豐かになる。';
- if(f=='dip')return'外國の賓客は通譯を介さず迎へるのが一番。相手國との親善が深まる。';return''}
+ if(f=='dip')return'外國の賓客は通譯を介さず迎へるのが一番。相手國との親善が深まる。';
+ if(f=='car')return'部品を造る會社と力を合はせ、無駄を省けば、良い車が安く造れる。';if(f=='chm')return'肥料を增やせば農業が伸び、農業が伸びれば工業も伸びる。';if(f=='oil')return'石油は國の血。自ら掘り、自ら運ぶ道を持つべし。';if(f=='pow')return'電力は地域ごとの民間に任せ、競はせれば安く豐かになる。';if(f=='fd')return'良い品を安く、子供にも喜ばれるものを造れば、國は明るくなる。';if(f=='pol')return'一つの會社に偏らず、多くの事業を興すことが國を富ませる。';return''}
 function bzStep(c){if(P!='jp')return;const v=S.ev;S.bzA=bzA().filter(k=>{const p=BZM.find(x=>x[0]==k);if(S.y>p[5]){lg(p[1]+'、世を去る。遺訓が殘る');return false}return true});S.zbM=S.zbM||{};
  S.bzA.forEach(k=>{const p=BZM.find(x=>x[0]==k),f=p[6];if(p[3]){const z=ZB.find(x=>x[0]==p[3]);if(z&&zbS(z)>0)S.zbM[p[3]]=Math.min(4,(S.zbM[p[3]]||1)*1.006)}(p[7]||'').split(',').filter(x=>x&&S.rel[x]!=null&&alv(x)&&!atW(x)).forEach(x=>rel(x,1));
-  if(f=='trd')S.fund+=.004*c.inc;else if(f=='urb')S.fund+=.003*c.inc;else if(f=='zai')S.ind*=1.0004;else if(f=='tex')S.ind*=1.0005;else if(f=='mfg')S.ind*=1.0006;else if(f=='hvy'){S.ind*=1.0003;S.navy+=.05}else if(f=='min')S.cmach=Math.min(1,(S.cmach||0)+.001);else if(f=='prs'&&S.q==0)up('stab',1)});
+  if(f=='trd')S.fund+=.004*c.inc;else if(f=='urb')S.fund+=.003*c.inc;else if(f=='fd')S.fund+=.002*c.inc;else if(f=='pol'){S.fund+=.002*c.inc;S.ind*=1.0003}else if(f=='zai'||f=='pow')S.ind*=1.0004;else if(f=='tex'||f=='chm')S.ind*=1.0005;else if(f=='mfg'||f=='car')S.ind*=1.0006;else if(f=='oil')S.oex=Math.min(1,(S.oex||0)+.002);else if(f=='hvy'){S.ind*=1.0003;S.navy+=.05}else if(f=='min')S.cmach=Math.min(1,(S.cmach||0)+.001);else if(f=='prs'&&S.q==0)up('stab',1)});
  const ad=k=>S.bzA.includes(k);
  if(S.y==1975&&S.q==1&&!v.qe75&&alv('gb')&&!atW('gb')){v.qe75=1;rel('gb',ad('iwy')?10:5);lg('英國女王エリザベス二世、來日する'+(ad('iwy')?'。岩井雄二郎が通譯なしで應對し、親善が深まる':''))}
+ if(S.y==1979&&S.q==1&&!v.gs79&&alv('fr')&&!atW('fr')){v.gs79=1;rel('fr',ad('iwy')?10:5);lg('東京で先進國首腦會議。フランス大統領ジスカール・デスタンが來日する'+(ad('iwy')?'。岩井雄二郎が通譯なしで應對し、親善が深まる':''))}
  if(S.y==1982&&S.q==1&&!v.mi82&&alv('fr')&&!atW('fr')){v.mi82=1;rel('fr',ad('iwy')?10:5);lg('フランス大統領ミッテラン、國賓として來日する'+(ad('iwy')?'。岩井雄二郎が通譯なしで應對し、親善が深まる':''))}
  if(S.y==1978&&S.q==3&&!v.mts78&&!S.dc&&v.prc&&alv('cn')&&!atW('cn')){v.mts78=1;const n=ad('mts')?3:2;EV.x_mts={t:'鄧小平、來日して松下電器の工場を見學し、松下幸之助に支那の近代化への協力を求める。',o:[['協力させる（史實）','日本の支援 +'+n+'・支那との關係 +10・支那の工業化が進む',()=>{S.cnAid=(S.cnAid||0)+n;rel('cn',10);lg('松下幸之助、鄧小平に協力を約す')}],['斷らせる','支那との關係 −3',()=>rel('cn',-3)]]};S.dc='x_mts'}}
-function bzRow(p,on){return`<div class="row"><div><span class="nm">${on?'顧問 ':''}${p[1]}</span><div class="meta">${p[2]}・${BZF[p[6]]}${p[7]?'・親善 '+p[7].split(',').map(nmN).join('・'):''}</div><div class="meta">${on?'「'+bzAdv(p)+'」':p[8]}</div></div><div class="bt">${on?`<button class="sm" data-a="bzx:${p[0]}">退任</button>`:`<button class="sm" data-a="bza:${p[0]}"${bzA().length<3?'':' disabled'}>顧問に迎へる</button>`}</div></div>`}
-function bzPanel(){if(P!='jp')return'';const A=bzA(),D=BZM.filter(p=>S.y>p[5]);return`<h2>經濟人</h2><p class="p">實在の經濟人を政府顧問に迎へられる（三人まで・行動は使はない）。顧問は助言をくれ、縁のある企業が伸び、專門の分野が强まり、縁のある國との親善が毎期深まる。世を去れば遺訓が殘る。</p>${A.map(k=>bzRow(BZM.find(x=>x[0]==k),1)).join('')}${BZM.filter(p=>bzOk(p)&&!A.includes(p[0])).map(p=>bzRow(p,0)).join('')}${D.length?`<p class="p"><b>先人の遺訓</b>　${D.map(p=>p[1]+'：'+p[8]).join('。')}。</p>`:''}`}
+function bzRow(p,on){return`<div class="row"><div><span class="nm">${on==1?'顧問 ':on==2?'遺訓 ':''}${p[1]}</span>（${p[4]}–${p[5]<2100?p[5]:''}）<div class="meta">${p[2]}・${BZF[p[6]]}${p[7]?'・親善 '+p[7].split(',').map(nmN).join('・'):''}</div><div class="meta">${p[8]}</div>${on==1?`<div class="p">「${bzAdv(p)}」</div>`:''}</div><div class="bt">${on==1?`<button class="sm" data-a="bzx:${p[0]}">退任</button>`:on==0?`<button class="sm" data-a="bza:${p[0]}"${bzA().length<3?'':' disabled'}>顧問に迎へる</button>`:''}</div></div>`}
+function bzPanel(){if(P!='jp')return'';const A=bzA(),C=BZM.filter(p=>bzOk(p)&&!A.includes(p[0])),D=BZM.filter(p=>S.y>p[5]),V=BZM.find(p=>p[0]==S.bzV&&!A.includes(p[0])&&(bzOk(p)||S.y>p[5])),G={},bt=p=>`<button class="sm${S.bzV==p[0]?' on':''}" data-a="bzv:${p[0]}">${p[1]}</button>`;C.forEach(p=>(G[p[6]]=G[p[6]]||[]).push(p));return`<h2>經濟人</h2><p class="p">實在の經濟人を政府顧問に迎へられる（三人まで・行動は使はない）。顧問は助言をくれ、縁のある企業が伸び、專門の分野が强まり、縁のある國との親善が毎期深まる。名前を押すと事績が出る。世を去れば遺訓が殘る。</p>${A.map(k=>bzRow(BZM.find(x=>x[0]==k),1)).join('')}${V?bzRow(V,S.y>V[5]?2:0):''}${Object.keys(BZF).filter(f=>G[f]).map(f=>`<div class="fl"><span class="p">${BZF[f]}</span>${G[f].map(bt).join('')}</div>`).join('')}${D.length?`<div class="fl"><span class="p">先人の遺訓</span>${D.map(bt).join('')}</div>`:''}`}
 function zbH(z){return((S.zbHQ||{})[z[0]])||z[2]}
 function zbRk(k){return ZB.map(z=>[z[0],zbS(z)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).findIndex(x=>x[0]==k)+1}
 function zbInjN(a,b){const A=ZB.find(z=>z[0]==a),B=ZB.find(z=>z[0]==b);return Math.round(4*((A?zbS(A):0)+(B?zbS(B):0)))}
@@ -1240,7 +1297,7 @@ function zbDebt(){if(P!='jp')return;const v=S.ev,d=S.y*4+S.q;S.zbDt=S.zbDt||{};i
  const al=k=>{const z=ZB.find(x=>x[0]==k);return z&&zbS(z)>0},kj=['','一','二','三','四','五','六','七','八','九'];
  if(!v.dhbQ&&d>=1927*4+1&&!S.dc&&al('dhb')){v.dhbQ=1;EV.x_dhb={t:'大藏省、東京の第百銀行に合同を勸める。どこに統合させるか。',o:['mti','smt','ysd','mbs','knk','ymb','s34','nmr','kbb'].filter(al).map(k=>{const z=ZB.find(x=>x[0]==k);return[z[1]+'に統合','本店 '+zbH(z)+(zbH(z)!='東京'?'・新本店を東京か'+zbH(z)+'から選ぶ':''),()=>zbMg(k,'dhb','合同')]}).concat([['統合させない','',()=>{}]])};S.dc='x_dhb'}
  const sB=()=>['knk','ymb','s34'].filter(al),sGo=(add,h)=>{const B=sB(),Z=k=>ZB.find(x=>x[0]==k);let s0=0,dt=[];B.concat(add).forEach(k=>{const q=zbS(Z(k));s0+=k=='nmr'?q*.5:k==B[0]||B.includes(k)?q:q*.85;dt.push(S.zbDt[k]||0)});v.snw=1;S.zbM=S.zbM||{};S.zbM.snw=1;const sn=zbS(Z('snw'))||1;S.zbM.snw=Math.min(4,Math.max(.5,s0/sn));S.zbDt.snw=dt.reduce((a,b)=>a+b,0)/dt.length;S.ev.zbX=S.ev.zbX||{};B.concat(add).forEach(k=>{if(k=='nmr')S.zbM.nmr=(S.zbM.nmr||1)*.6;else S.ev.zbX[k]=1});S.zbHQ=S.zbHQ||{};S.zbHQ.snw=h;lg('大藏省の勸めで、'+B.concat(add).map(zbNm).join('・')+'の'+kj[B.length+add.length]+'銀行が合同し三和銀行となる（本店 '+h+'）')},sH=add=>{const H=[...new Set(sB().concat(add).map(k=>zbH(ZB.find(x=>x[0]==k))))];if(H.length<2){sGo(add,H[0]);return}EV.x_hq={t:'三和銀行の新しい本店を、合同する銀行の舊本店のどこに置くか。',o:H.map(h=>[h+'に置く',h=='大阪'||h=='神戸'?'人と富が大阪へ集まる間は伸びやすい':h=='東京'?'東京へ集まる世なら伸びやすい':'',()=>sGo(add,h)])};S.dc='x_hq'},sD=add=>{const B=sB(),ex=['nmr','kbb','dik','kwb','dhb'].filter(k=>!add.includes(k)&&al(k));EV.x_snw={t:'大藏省、大阪の'+B.map(zbNm).join('・')+'に合同を勸める。'+(add.length?'加へる銀行：'+add.map(zbNm).join('・')+'。':'')+'ほかの銀行を加へることもでき、本店が違へば新本店を選ぶ。',o:[[add.length?'これで合同する':kj[B.length]+'行で合同（史實）',add.length?'三和はさらに大きくなる':'大阪最大の銀行が生まれる',()=>sH(add)]].concat(ex.map(k=>{const z=ZB.find(x=>x[0]==k);return[z[1]+'を加へる','本店 '+zbH(z)+(k=='nmr'?'・野村財閥は銀行を手放して小さくなる':''),()=>sD(add.concat(k))]}),[['合同させない','そのまま',()=>{}]])};S.dc='x_snw'};
- if(!v.tkiQ&&d>=1941*4+1&&!S.dc&&(S.zb0||S.y)<1941&&['aib','ngb','itb'].filter(al).length>=2){v.tkiQ=1;const B=['aib','ngb','itb'].filter(al);EV.x_tki={t:'大藏省、一縣一行の方針で名古屋の'+B.map(zbNm).join('・')+'に合同を勸める。',o:[['合同させる（史實・東海銀行）','名古屋最大の銀行が生まれる',()=>{const s0=B.reduce((t,k)=>t+zbS(ZB.find(z=>z[0]==k)),0);v.tki=1;S.zbM=S.zbM||{};S.zbM.tki=1;const sn=zbS(ZB.find(z=>z[0]=='tki'))||1;S.zbM.tki=Math.min(4,Math.max(.5,s0/sn));S.ev.zbX=S.ev.zbX||{};B.forEach(k=>S.ev.zbX[k]=1);lg('大藏省の勸めで、'+B.map(zbNm).join('・')+'が合同し東海銀行となる')}],['合同させない','そのまま',()=>{}]]};S.dc='x_tki'}
+ if(!v.tkiQ&&d>=1941*4+1&&!S.dc&&(S.zb0||S.y)<1941&&['aib','ngb','itb'].filter(al).length>=2){v.tkiQ=1;const B=['aib','ngb','itb'].filter(al),nm=B.map(zbNm).join('・'),T=['kbb','snw','smt','knk','mti','mbs','ysd','dik','kwb','nmr'].filter(al),into=t=>{const Z=ZB.find(z=>z[0]==t),go=h=>{B.forEach(k=>zbMerge(t,k,'合同',0,0,t));S.zbHQ=S.zbHQ||{};S.zbHQ[t]=h;lg('大藏省の勸めで、'+nm+'が'+Z[1]+'に統合される（本店 '+h+'）')};if(zbH(Z)=='名古屋'){go('名古屋');return}EV.x_hq={t:nm+'を'+Z[1]+'に統合する。新しい本店をどこに置くか。',o:[zbH(Z),'名古屋'].map(h=>[h+'に置く',h=='名古屋'?'中京の金融の中心となる':'',()=>go(h)])};S.dc='x_hq'};EV.x_tki={t:'大藏省、一縣一行の方針で名古屋の'+nm+'に合同を勸める。ほかの大銀行に統合させることもできる。',o:[['合同して東海銀行に（史實）','名古屋最大の銀行が生まれる',()=>{const s0=B.reduce((t,k)=>t+zbS(ZB.find(z=>z[0]==k)),0);v.tki=1;S.zbM=S.zbM||{};S.zbM.tki=1;const sn=zbS(ZB.find(z=>z[0]=='tki'))||1;S.zbM.tki=Math.min(4,Math.max(.5,s0/sn));S.ev.zbX=S.ev.zbX||{};B.forEach(k=>S.ev.zbX[k]=1);lg('大藏省の勸めで、'+nm+'が合同し東海銀行となる')}]].concat(T.map(t=>{const Z=ZB.find(z=>z[0]==t);return[Z[1]+'に統合','本店 '+zbH(Z)+'・新本店を'+zbH(Z)+'か名古屋から選ぶ',()=>into(t)]}),[['合同させない','そのまま',()=>{}]])};S.dc='x_tki'}
  if(!v.snwQ&&d>=1933*4+3&&!S.dc&&(S.zb0||S.y)<1933&&sB().length>=2){v.snwQ=1;sD([])}
  if(!v.tkg&&d>=1943*4+1&&!S.dc&&al('mti')&&al('dik')){v.tkg=1;EV.x_tkg={t:'國策として三井銀行と第一銀行の合併（帝國銀行）が求められる。',o:[['合併させる（史實）','三井が大きくなり、資金の集中で軍需の融資が進む',()=>{zbMerge('mti','dik','國策（帝國銀行）')}],['退ける','',()=>{}]]};S.dc='x_tkg'}
  if(!v.mbk&&d>=1943*4+2&&!S.dc&&al('mbs')&&al('kwb')){v.mbk=1;EV.x_mbk={t:'國策として三菱銀行が'+zbNm('kwb')+'を合併するよう求められる。',o:[['合併させる（史實）','三菱が大きくなる',()=>{zbMerge('mbs','kwb','國策')}],['退ける','',()=>{}]]};S.dc='x_mbk'}
@@ -1802,7 +1859,7 @@ function rd(){if(AIRUN)return;tSync();$('h1').textContent=PS().h1;RD[ri('man')][
  $('#ap').innerHTML=`行動 <b>${S.ap}</b><small>毎季+${mx}・持越し上限なし</small>`;$('#mu').textContent=mul>1?'一括 ×5（行動5）':'一括 ×1';$('#st').hidden=stH;$('#stt').textContent=stH?'統計を開く':'統計を畳む';
  $('#nx').disabled=!!S.over;if(mode=='menu'){$('#pn').innerHTML=menu();$('#tb').hidden=$('#st').hidden=true;$('#nx').disabled=true}else $('#tb').hidden=false}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[t,v,w]=b.dataset.a.split(':');
- if(t=='tab'){tab=v;rd();tabTop()}else if(t=='vis')visit(v,0);else if(t=='tx')taxCh(v,+w);else if(t=='atx')aTax();else if(t=='pzm')pzDo(v);else if(t=='pzp')pzSetP(S.pzK||'den',v);else if(t=='pzg'){S.pzMg=S.pzMg==+v?0:+v;S.pzM1='';rd()}else if(t=='sgb')sgBuild(v,w);else if(t=='sga')sgAsgn(v,w);else if(t=='sgs')sgSel(v);else if(t=='cna')cnAidDo();else if(t=='zbk')zbDo(v);else if(t=='wis'){S.wiS=S.wiS||[];const i=S.wiS.indexOf(v);if(i>=0)S.wiS.splice(i,1);else if(S.wiS.length<2)S.wiS.push(v);rd()}else if(t=='bza'){S.bzA=bzA();if(S.bzA.length<3&&!S.bzA.includes(v)){S.bzA.push(v);lg(BZM.find(x=>x[0]==v)[1]+'を政府顧問に迎へる')}fin()}else if(t=='bzx'){S.bzA=bzA().filter(k=>k!=v);rd()}else if(t=='wim'||t=='wij'){const a=S.wiS||[];S.wiS=[];if(a.length==2)zbMg(a[0],a[1],atWar()&&S.y>=1937?'戰時統合':'合併の斡旋',t=='wij'?1:0);fin()}else if(t=='oil')oilDev(v);else if(t=='nocz'){S.nocS=S.nocS||[];const i=S.nocS.indexOf(v);if(i>=0)S.nocS.splice(i,1);else if(S.nocS.length<3)S.nocS.push(v);rd()}else if(t=='noc')nocSet();else if(t=='cty')ctyDo(v);else if(t=='ctd')ctyTg(v);else if(t=='ctz'){S.ctySel=S.ctySel==v?'':v;rd()}else if(t=='ctzs')ctzSet(v,w);else if(t=='zbi')zbInv(v,1);else if(t=='zbs')zbInv(v,-1);else if(t=='zbp')zbGrow(v,'p');else if(t=='zbg')zbGrow(v,'g');else if(t=='spb'){S.spyB=S.spyB||{};S.spyB[v]=!S.spyB[v];rd()}else if(t=='cib'){S.cintB=!S.cintB;rd()}else if(t=='ako')akDo(v);else if(t=='cnl')cnLure();else if(t=='exp'){S.ex=S.ex||{};S.ex[v]=+w;rd()}else if(t=='sgz'){S.sgZ=v;rd()}else if(t=='pzz'){S.pzZ=v;rd()}else if(t=='pzk'){S.pzK=v;cf='';S.pzM1='';rd()}else if(t=='inv')visit(v,1);else if(t=='plea')cnPlea();else if(t=='msr'){mSort=+v;rd()}else if(t=='do')multi(act,v);else if(t=='atk')atk(v);else if(t=='ba')bulk(v);else if(t=='dps'){dpS=v;rd()}else if(t=='tpr')tProp(v,w);else if(t=='tbk')tBrk(v,w);else if(t=='dp')multi(dip,v);else if(t=='shf'){shF=v;invK.clear();rd()}else if(t=='adf'){adF=v;adO=0;rd()}else if(t=='ads'){adSel.has(+v)?adSel.delete(+v):adSel.add(+v);rd()}else if(t=='ado'){adO=adO==+v?0:+v;rd()}else if(t=='adm')adMerge();else if(t=='adc'){adSel.clear();rd()}else if(t=='asp')adSplit(+v,w);else if(t=='adt')adDet(+v,+w);else if(t=='adr'){const d=adD(+v),x=document.getElementById('adn'+v);if(d&&x&&x.value.trim()){d.n=x.value.trim().slice(0,16);sv();rd();toast('區名を改めた')}}else if(t=='adx')adReset(v);else if(t=='ni')nik(v);else if(t=='as')multi(assim,v);else if(t=='bk')multi(bkd,v);else if(t=='mul'){mul=mul==1?5:1;rd()}else if(t=='dc'){const e=EV[S.dc];if(e){S.dc='';e.o[+v][2]();lg((P=='jp'?'御聖斷：':'裁斷：')+e.o[+v][0]);fin()}}else if(t=='fo'){const nf=v=='0'?'':v;if(S.fo!==nf&&can({})){S.ap--;S.fo=nf;lg('主攻方面を'+(nf?TNL().find(x=>x[0]==nf)[1]:'なし')+'に定む');fin()}}else if(t=='li')lib(v);else if(t=='dev')multi(x=>dev(+x),v);
+ if(t=='tab'){tab=v;rd();tabTop()}else if(t=='vis')visit(v,0);else if(t=='tx')taxCh(v,+w);else if(t=='atx')aTax();else if(t=='pzm')pzDo(v);else if(t=='pzp')pzSetP(S.pzK||'den',v);else if(t=='pzg'){S.pzMg=S.pzMg==+v?0:+v;S.pzM1='';rd()}else if(t=='sgb')sgBuild(v,w);else if(t=='sga')sgAsgn(v,w);else if(t=='sgs')sgSel(v);else if(t=='cna')cnAidDo();else if(t=='zbk')zbDo(v);else if(t=='wis'){S.wiS=S.wiS||[];const i=S.wiS.indexOf(v);if(i>=0)S.wiS.splice(i,1);else if(S.wiS.length<2)S.wiS.push(v);rd()}else if(t=='bza'){S.bzA=bzA();if(S.bzA.length<3&&!S.bzA.includes(v)){S.bzA.push(v);lg(BZM.find(x=>x[0]==v)[1]+'を政府顧問に迎へる')}fin()}else if(t=='bzv'){S.bzV=S.bzV==v?'':v;rd()}else if(t=='bzx'){S.bzA=bzA().filter(k=>k!=v);rd()}else if(t=='wim'||t=='wij'){const a=S.wiS||[];S.wiS=[];if(a.length==2)zbMg(a[0],a[1],atWar()&&S.y>=1937?'戰時統合':'合併の斡旋',t=='wij'?1:0);fin()}else if(t=='oil')oilDev(v);else if(t=='nocz'){S.nocS=S.nocS||[];const i=S.nocS.indexOf(v);if(i>=0)S.nocS.splice(i,1);else if(S.nocS.length<3)S.nocS.push(v);rd()}else if(t=='noc')nocSet();else if(t=='cty')ctyDo(v);else if(t=='ctd')ctyTg(v);else if(t=='ctz'){S.ctySel=S.ctySel==v?'':v;rd()}else if(t=='ctzs')ctzSet(v,w);else if(t=='zbi')zbInv(v,1);else if(t=='zbs')zbInv(v,-1);else if(t=='zbp')zbGrow(v,'p');else if(t=='zbg')zbGrow(v,'g');else if(t=='spb'){S.spyB=S.spyB||{};S.spyB[v]=!S.spyB[v];rd()}else if(t=='cib'){S.cintB=!S.cintB;rd()}else if(t=='ako')akDo(v);else if(t=='cnl')cnLure();else if(t=='exp'){S.ex=S.ex||{};S.ex[v]=+w;rd()}else if(t=='sgz'){S.sgZ=v;rd()}else if(t=='pzz'){S.pzZ=v;rd()}else if(t=='pzk'){S.pzK=v;cf='';S.pzM1='';rd()}else if(t=='inv')visit(v,1);else if(t=='plea')cnPlea();else if(t=='msr'){mSort=+v;rd()}else if(t=='do')multi(act,v);else if(t=='atk')atk(v);else if(t=='ba')bulk(v);else if(t=='dps'){dpS=v;rd()}else if(t=='tpr')tProp(v,w);else if(t=='tbk')tBrk(v,w);else if(t=='dp')multi(dip,v);else if(t=='shf'){shF=v;invK.clear();rd()}else if(t=='adf'){adF=v;adO=0;rd()}else if(t=='ads'){adSel.has(+v)?adSel.delete(+v):adSel.add(+v);rd()}else if(t=='ado'){adO=adO==+v?0:+v;rd()}else if(t=='adm')adMerge();else if(t=='adc'){adSel.clear();rd()}else if(t=='asp')adSplit(+v,w);else if(t=='adt')adDet(+v,+w);else if(t=='adr'){const d=adD(+v),x=document.getElementById('adn'+v);if(d&&x&&x.value.trim()){d.n=x.value.trim().slice(0,16);sv();rd();toast('區名を改めた')}}else if(t=='adx')adReset(v);else if(t=='ni')nik(v);else if(t=='as')multi(assim,v);else if(t=='bk')multi(bkd,v);else if(t=='mul'){mul=mul==1?5:1;rd()}else if(t=='dc'){const e=EV[S.dc];if(e){S.dc='';e.o[+v][2]();lg((P=='jp'?'御聖斷：':'裁斷：')+e.o[+v][0]);fin()}}else if(t=='fo'){const nf=v=='0'?'':v;if(S.fo!==nf&&can({})){S.ap--;S.fo=nf;lg('主攻方面を'+(nf?TNL().find(x=>x[0]==nf)[1]:'なし')+'に定む');fin()}}else if(t=='li')lib(v);else if(t=='dev')multi(x=>dev(+x),v);
  else if(t=='bt'){bT=v;rd()}else if(t=='bi')bondDo(bA);else if(t=='br')bondDo(-bA);else if(t=='bsel'){bA=+v;rd()}else if(t=='mp')mpClick(v);else if(t=='sz')setSz(v);else if(t=='back')snapBack();else if(t=='cedo')cedeDo();else if(t=='sett')settle(v);else if(t=='unp')unPick(v);else if(t=='bnd')bandung(v);else if(t=='pe')postEcon(v);else if(t=='lt')letter(v,w,(document.getElementById('ej'+v)||{}).value);else if(t=='rf')multi(rf,v);else if(t=='rs'){const k=S.rq.indexOf(v);if(k<0)S.rq.push(v);else S.rq.splice(k,1);sv();rd()}else if(t=='ntx'){if(v=='all')S.ntf=[];else (S.ntf||[]).splice(+v,1);sv();rd()}else if(t=='bu')bomb(v);else if(t=='bmt'){bm.t=v;rd()}else if(t=='bmo')bombGo(bm.t,v);else if(t=='bmx'){bm={x:null,t:null};rd()}else if(t=='sp')sup(v);else if(t=='menu'){mode='menu';fromGame=true;cf='';rd();scrollTo(0,0)}else if(t=='mc'){mode='game';cf='';rd()}
  else if(t=='msc'){scSel=+v;cf='';rd()}else if(t=='aik'){AIKv=+v;try{localStorage.setItem('kokoku-aik2',v)}catch(e){}rd()}else if(t=='mn'){const k=v||'jp';if(cf!='mn'+k){cf='mn'+k;rd();return}cf='';S=ns(k,scSel);P=k;relFix();adSel.clear();adO=0;tab='nai';rep=[];seen=S.log[0];mode='game';had=true;sv();rd();toast(S.log[0].replace(/^[^\u3000]*\u3000/,''))}
  else if(t=='ms'){if(slot(v)&&cf!='ms'+v){cf='ms'+v;rd();return}cf='';S.ts=Date.now();const j=JSON.stringify(S);let ok=0;try{localStorage.setItem(K+'s'+v,j);ok=1}catch(e){}if(CDB){CSL['s'+v]=j;cdPut('s'+v,j);ok=1}toast(ok?'記録 '+kn(+v)+' に保存した':'保存できなかった。ブラウザの保存領域を確かめてください');rd()}
