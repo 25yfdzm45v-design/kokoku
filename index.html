@@ -86,7 +86,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.q2 .q{grid-template-columns:2.4em minmax(0,1fr) 2.4em}.mt{display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(4,minmax(0,1fr));gap:3px 6px;font-size:13px;align-items:center;min-width:0}.mt .h{color:var(--mu);font-size:12px;text-align:right}.mt .h:first-child{text-align:left}.mt .me{color:var(--au);font-weight:700}.mt .v{position:relative;text-align:right;padding:1px 4px;font-variant-numeric:tabular-nums}.mt .v i{position:absolute;left:0;top:2px;bottom:2px;background:var(--au);opacity:.18}.mt .v.k i{opacity:.38}@media(max-width:520px){.sl{grid-template-columns:repeat(3,minmax(0,1fr))}.srow{display:contents}}@media(max-width:340px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="w">
-<header><h1>帝國經綸</h1><small class="ver">Ver.95</small><div class="dt" id="dt"></div></header>
+<header><h1>帝國經綸</h1><small class="ver">Ver.96</small><div class="dt" id="dt"></div></header>
 <div class="wars" id="wars"></div><div class="fl"><button class="sm" id="stt" data-a="stt">統計を畳む</button><button class="sm" data-a="menu">記録・始め方</button></div>
 <div class="st" id="st"></div>
 <nav class="tb" id="tb"></nav>
@@ -115,7 +115,7 @@ const RD=[
 ['knn','廣州（廣東・廣西・福建）','lzj',55.5,0,40,1,'tai|jxi|csh|kmg|hkg|mac|hai|fin','l',7,0,0,0,1],
 ['hkg','香港','gb',1,0,25,1,'knn|tai|mac','a',0,0,0,0,3],
 ['jyu','重慶（川東・貴州）','swn',24,0,75,0,'whn|csh|cdu|kmg|xan','ld',2,1,0,0,0],
-['tib','チベット國','tib',1.5,0,35,0,'cdu|kmg|sin|xan','l',1,0,0,0,0],
+['tib','チベット（西藏・青海・西康・雲南北部）','tib',3,0,35,0,'cdu|kmg|sin|xan','l',1,0,0,0,0],
 ['sin','新疆','xbj',4,0,30,0,'smo|umo|wsb|cas|tib|nsb|kaz|uzb|kgz|taj|xan','ae',1,0,0,1,0],
 ['smo','外蒙古','su',0.76,0,55,0,'man|umo|sin|tsb|nsb|esb|bur','ale',2,0,0,0,0],
 ['kka','北樺太','su',0.1,0,30,1,'kar|alk|csm|nal','ae',0,1,0,0,0],
@@ -237,7 +237,7 @@ const RD=[
 ['csh','長沙（湖南）','cn',28,0,40,0,'whn|jxi|knn|jyu|kmg','l',3,0,0,0,0],
 ['mac','澳門','pt',0.4,0,10,1,'knn|hkg','a',0,0,0,0,0],
 ['hai','海南島','lzj',2.5,0,15,1,'knn|fin','ae',1,0,1,0,0],
-['cdu','成都（川西・西康）','swn',33,0,50,0,'jyu|kmg|tib|yan|xan','ld',3,0,0,0,0],
+['cdu','成都（川西）','swn',31.5,0,50,0,'jyu|kmg|tib|yan|xan','ld',3,0,0,0,0],
 ['kmg','昆明（雲南）','swn',12,0,40,0,'jyu|cdu|csh|knn|fin|bir|tib','ld',1,0,0,0,1],
 ['yan','延安（陝北）','ccp',1.5,0,30,0,'hok|umo|whn|cdu|xan','d',0.5,0,0,0,0],['xan','西安（陝西・甘肅）','cn',17,0,55,0,'yan|whn|cdu|jyu|hok|umo|sin|tib','ld',2,1,0,0.3,0],
 ['hkd','北海道','jp',3.2,100,0,0,'thk|kar|nai|csm','',4,2,0,0,0],
@@ -1087,7 +1087,7 @@ function suRk(){const g=o=>o==P?calc().gnp:gnpO(o)||0,v=g('su');return 1+['us','
 /* 世界第二位を保てない：日本の經濟規模を下回るか、一度二位に就いた後に三位以下へ落ちる */
 function suLost(){const v=S.ev,j=P=='jp'?calc().gnp:gnpO('jp'),r=suRk();if(r<=2)v.su2=1;return(alv('jp')&&j>gnpO('su'))||(v.su2&&r>2)}
 /* 支那の分裂：政情不安が大きいまま政權が崩れると、邊境と地方の軍が獨立・軍閥化する（ユーゴ・蘇聯型） */
-const FRG={xbj:[['sin'],'東トルキスタン'],tib:[['tib'],'西藏'],yxs:[['umo','xan','yan'],'西北軍區'],swn:[['cdu','kmg','jyu'],'西南軍區'],lzj:[['knn','hai'],'華南軍區'],zxl:[['man'],'東北軍區']};
+const FRG={xbj:[['sin'],'東トルキスタン'],tib:[['tib'],'西藏・青海'],yxs:[['umo','xan','yan'],'西北軍區'],swn:[['cdu','kmg','jyu'],'西南軍區'],lzj:[['knn','hai'],'華南軍區'],zxl:[['man'],'東北軍區']};
 function frgNm(){for(const k in (S.ev||{}).cnFrag||{}){NN[k]=FRG[k][1];ON[k]=FRG[k][1]}}
 function cnFrag(pb){if(pb<.35)return;const pr=Math.min(.9,pb*1.2),got=[];for(const k in FRG){if(Math.random()>=pr)continue;const ids=FRG[k][0].filter(id=>{const r=rs(id);return r&&r.o=='cn'});if(!ids.length)continue;ids.forEach(id=>{const r=rs(id);r.o=k;r.c=60});S.ev.cnFrag=S.ev.cnFrag||{};S.ev.cnFrag[k]=1;got.push(FRG[k][1])}if(got.length){frgNm();lg('支那、分裂す。'+got.join('・')+'が獨立し、或いは地方の軍が自立する（ユーゴ・蘇聯の轍）')}}
 function regChg(o){const v=S.ev,x=XS(o);if(!x)return;if(x.ind)x.ind*=.6;if(x.army)x.army*=.7;if(S.NI&&S.NI[o])S.NI[o]*=.6;v.stg=v.stg||{};v.stg[o]=[S.y*4+S.q+40,x.ind||0];lg(nmN(o)+'、體制の轉換で國力が大きく落ち、十年ほど伸びが止まる')}
