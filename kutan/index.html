@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="口丹庄屋豪商伝"><meta name="theme-color" content="#b03a27"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
-<title>口丹庄屋豪商傳</title>
+<title>口丹庄屋豪商傳 Ver.81</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4408,11 +4408,11 @@ const P = (id) => E.person(S, id);
 const age = (p) => E.ageOf(S, p);
 
 /* ---------- 保存 ---------- */
-/* 帳面は四冊まで。遊んでいる帳面には季ごとに自動で書き留める */
+/* 帳面は六冊まで。遊んでいる帳面には季ごとに自動で書き留める */
 const OLD_KEY = 'tanba-shoya-ichidaiki-v1';
-const SLOT_N = 4;
+const SLOT_N = 6;
 const META_KEY = 'tanba-shoya-slots';
-const SLOT_NAMES = ['', '一', '二', '三', '四'];
+const SLOT_NAMES = ['', '一', '二', '三', '四', '五', '六'];
 const slotKey = (i) => 'tanba-shoya-slot-' + i;
 let SLOT = 1;
 let saveWarned = false;
@@ -4429,9 +4429,35 @@ function writeSlot(i, s, makeActive) {
     return true;
   } catch (e) { return false; }
 }
+/* 月初の控え:その月に初めて遊んだ時の家の様子を、この端末に直近十か月ぶん残す */
+const MONTH_KEY = 'tanba-shoya-monthly';
+const MONTH_N = 10;
+function readMonthly() { try { return JSON.parse(localStorage.getItem(MONTH_KEY) || '[]') || []; } catch (e) { return []; } }
+function writeMonthly(a) { try { localStorage.setItem(MONTH_KEY, JSON.stringify(a)); return true; } catch (e) { return false; } }
+function monthlyTick() {
+  if (!S) return;
+  const d = new Date(), ym = d.getFullYear() * 100 + d.getMonth() + 1;
+  const a = readMonthly();
+  if (a.some((x) => x.ym === ym)) return;
+  a.push({ ym, label: `${d.getFullYear()}年${d.getMonth() + 1}月`, meta: metaOf(S) });
+  a.sort((p, q) => p.ym - q.ym);
+  writeMonthly(a.slice(-MONTH_N));
+}
+function monthlyCards() {
+  const a = readMonthly().slice().reverse();
+  let h = `<div class="sec"><h3>月初の控え <small>直近${MONTH_N}か月ぶん、この端末にだけ残す</small></h3>`;
+  if (!a.length) return h + '<p class="note">まだ控えはない。月が替わってから遊ぶと、その月の初めの家の様子が書き留められる。</p></div>';
+  h += '<div class="slots">';
+  for (const x of a) {
+    const m = x.meta, c = UI.confirm === 'mon' + x.ym;
+    h += `<div class="slot"><div class="slot-h"><b>${esc(x.label)}</b></div><div class="sum">${esc(m.yago)} ${esc(m.name)} · ${m.ended ? '大往生' : E.eraOf(m.year).text + E.SEASONS[m.season]} · 身代${E.fmtMoney({ year: m.year, season: m.season }, m.assets)} · 暖簾${m.stores}軒</div><div class="acts"><button class="btn sm ghost ${c ? 'armed' : ''}" data-act="monthDel" data-ym="${x.ym}">${c ? '本当に消す' : '消す'}</button></div></div>`;
+  }
+  return h + '</div></div>';
+}
 function save() {
   if (!S) return;
   if (!writeSlot(SLOT, S, true) && !saveWarned) { saveWarned = true; toast('このブラウザには書き留められなかった。帳面の「写しを書き出す」で保管できる。'); }
+  try { monthlyTick(); } catch (e) { /* noop */ }
 }
 function loadSlot(i) { try { const t = localStorage.getItem(slotKey(i)); return t ? E.migrate(JSON.parse(t)) : null; } catch (e) { return null; } }
 function clearSlot(i) { try { localStorage.removeItem(slotKey(i)); } catch (e) { /* noop */ } const m = readMeta(); delete m[i]; if (m.active === i) delete m.active; writeMeta(m); }
@@ -4557,13 +4583,13 @@ function transportSVG(g, mode) {
     labels += `<text class="${cls}" x="${best.mx.toFixed(1)}" y="${(best.my - 5).toFixed(1)}" text-anchor="middle" transform="rotate(${a.toFixed(1)} ${best.mx.toFixed(1)} ${best.my.toFixed(1)})">${esc(txt)}</text>`;
   };
   for (const w of E.WATERWAYS) {
-    out += `<g><title>${esc(w.n)}</title><path class="m-water" d="${pathOf(g, w.pts)}"/></g>`;
+    out += `<g><title>口丹庄屋豪商傳 Ver.81</title><path class="m-water" d="${pathOf(g, w.pts)}"/></g>`;
     if (showLabels) labelAt(w.pts, w.n.replace(/(の筏流しと舟運|の舟運|の三十石船)$/, (m) => m === 'の三十石船' ? '三十石船' : '舟運').replace(/^(.*?)(舟運|三十石船)$/, '$1$2'), 'm-watername');
   }
   for (const kind of ['local', 'main']) {
     for (const r of E.ROADS.filter((x) => x.kind === kind)) {
       const pts = r.pts.map(E.placeLL).filter(Boolean);
-      out += `<g><title>${esc(r.n)}</title><path class="m-road ${kind}" d="${pathOf(g, pts)}"/></g>`;
+      out += `<g><title>口丹庄屋豪商傳 Ver.81</title><path class="m-road ${kind}" d="${pathOf(g, pts)}"/></g>`;
       if (showLabels) for (const p of r.pts) {
         if (!Array.isArray(p) || !p[2]) continue;
         const [x, y] = proj(g, p[0], p[1]);
@@ -4629,7 +4655,7 @@ function villageMark(g, id, big, k) {
   const C = 2 * Math.PI * rr;
   const n = storesAt(id).length + (d.town ? storesAt(d.town).length : 0);
   let s = `<g class="m-hit${selOn('village', id) || (d.town && selOn('town', d.town)) ? ' on' : ''}" data-act="sel" data-k="village" data-id="${id}" tabindex="0" role="button" aria-label="${esc(d.town ? E.townName(S, d.town) : E.vName(id))}">`;
-  s += `<title>${esc(d.town ? E.townName(S, d.town) + '(' + E.vName(id) + 'と町)' : E.vName(id))}(${d.area}) 石高${E.kokuOf(S, id)}石・影響力${Math.round(inf)}${v.shoya ? '・庄屋' : ''}${n ? '・店' + n + '軒' : ''}</title>`;
+  s += `<title>口丹庄屋豪商傳 Ver.81</title>`;
   s += `<circle class="m-sel" cx="${x}" cy="${y}" r="${rr + 6}"/>`;
   if (big || d.home) {
     s += `<circle class="m-ringbg" cx="${x}" cy="${y}" r="${rr}"/>`;
@@ -4661,7 +4687,7 @@ function townMark(g, id, x, y, size) {
   const h = size;
   const vk = T.vil && UI.map === 'mura';
   let s = `<g class="m-hit${selOn('town', id) || (T.vil && selOn('village', T.vil)) ? ' on' : ''}" data-act="sel" data-k="${vk ? 'village' : 'town'}" data-id="${vk ? T.vil : id}" tabindex="0" role="button" aria-label="${esc(E.townName(S, id))}">`;
-  s += `<title>${esc(E.townName(S, id))}${T.vil ? '(' + E.vName(T.vil) + 'と町・石高' + E.kokuOf(S, T.vil) + '石' + (S.villages[T.vil].shoya ? '・庄屋' : '') + ')' : ''}${n ? ' 店' + n + '軒' : ''}${open ? '' : '(' + T.from + '年開港)'}</title>`;
+  s += `<title>口丹庄屋豪商傳 Ver.81</title>`;
   s += `<rect class="m-sel" x="${x - h / 2 - 6}" y="${y - h / 2 - 6}" width="${h + 12}" height="${h + 12}"/>`;
   s += `<rect class="m-t${n ? ' mine' : ''}${open ? '' : ' closed'}" x="${x - h / 2}" y="${y - h / 2}" width="${h}" height="${h}" rx="2"/>`;
   if (n) s += `<text class="m-tcount" x="${x}" y="${y + 4.5}" text-anchor="middle">${n}</text>`;
@@ -5836,8 +5862,9 @@ function renderMenu() {
   if (!el) { el = document.createElement('div'); el.id = 'menu'; el.className = 'menu'; document.body.appendChild(el); }
   el.innerHTML = `<div class="menu-in" role="dialog" aria-modal="true" aria-label="帳面">
     <h2>帳面</h2>
-    <p class="note">帳面は四冊まで。いま遊んでいるのは帳面 ${SLOT_NAMES[SLOT]}で、季が進むたびにこのブラウザへ自動で書き留めている。いまの家をほかの帳面へ写しておけば、そこから別の道を試せる。</p>
+    <p class="note">帳面は六冊まで。いま遊んでいるのは帳面 ${SLOT_NAMES[SLOT]}で、季が進むたびにこのブラウザへ自動で書き留めている。いまの家をほかの帳面へ写しておけば、そこから別の道を試せる。</p>
     ${slotCards('menu')}
+    ${monthlyCards()}
     <details ${UI.menuText || UI.menuMsg ? 'open' : ''}><summary class="note">別の端末へ移す</summary>
       <div class="inline" style="margin-top:8px"><button class="btn sm" data-act="exportSave">写しを書き出す</button><button class="btn sm" data-act="copySave">写しを写し取る</button></div>
       <textarea id="saveText" aria-label="帳面の写し" placeholder="ここに写しを貼り付けて「読み込む」">${UI.menuText ? esc(UI.menuText) : ''}</textarea>
@@ -6007,6 +6034,12 @@ const ACT = {
     toast(`帳面 ${SLOT_NAMES[i]}を消した`);
     if (S) renderMenu(); else showStart();
   },
+  monthDel: (d) => {
+    const ym = +d.ym;
+    if (UI.confirm !== 'mon' + ym) { UI.confirm = 'mon' + ym; renderMenu(); return; }
+    UI.confirm = null; writeMonthly(readMonthly().filter((x) => x.ym !== ym));
+    toast('月初の控えを消した'); renderMenu();
+  },
   slotPick: (d) => { keepStartInputs(); UI.newSlot = +d.i; UI.confirm = null; showStart(); },
   menu: () => { UI.menu = true; UI.menuMsg = ''; UI.menuText = ''; renderMenu(); },
   menuClose: () => { UI.menu = false; UI.confirm = null; renderMenu(); },
@@ -6104,10 +6137,10 @@ function showStart() {
           <button class="btn big ${armed ? 'armed' : ''}" type="submit">${occupied ? (armed ? `本当に帳面 ${SLOT_NAMES[UI.newSlot]}を上書きして生まれる` : `帳面 ${SLOT_NAMES[UI.newSlot]}に上書きして生まれる`) : `この家に生まれる(帳面 ${SLOT_NAMES[UI.newSlot]})`}</button>
         </div>
       </form>
-      <div class="slotwrap"><div class="slottitle">帳面 <small>四冊まで書き留められる</small></div>${slotCards('start')}</div>
+      <div class="slotwrap"><div class="slottitle">帳面 <small>六冊まで書き留められる</small></div>${slotCards('start')}</div>
       <details><summary>遊び方</summary><ul>
         <li>一手は一季(春・夏・秋・冬)。「次の季へ」で進む。「一年」「五年」はまとめて進め、判断の要る出来事が起これば止まる。キーボードなら N で一季、Y で一年。</li>
-        <li>帳面は四冊まで。遊んでいる帳面には季ごとに自動で書き留める。遊んでいる途中で「帳面」を開けば、いまの家をほかの帳面へ写したり、別の帳面に切り替えたりできる。</li>
+        <li>帳面は六冊まで。遊んでいる帳面には季ごとに自動で書き留める。遊んでいる途中で「帳面」を開けば、いまの家をほかの帳面へ写したり、別の帳面に切り替えたりできる。</li>
         <li>商圏図で町を選んで店を出し、家族か番頭を差配に就ける。一人が受け持てる店は商才の段の数まで(三〜十。隣り合う土地の同じ商いは一つ、副業は数えない)で、受け持ちの店どうしは同じ土地か隣り合う土地に限る。村の差配は一人三か村まで。</li>
         <li>同じ町に何種の店を並べてもよい(併営)。隣り合う土地に同じ商いを出せば本店・分店となり、いくつ出しても暖簾は一つと数える。店は小店から大問屋まで五段(名だたる土地の名だたる商いは天下の大問屋まで八段)に広げられ、大きな店ほど差配に高い商才が要る。</li>
         <li>屋敷の頁で、本邸・別邸の屋敷・蔵・庭を二十段まで普請できる。駕籠を誂えれば、乗る者はその日のうちに行き来できる土地(平屋から宇多野まで駕籠で六時間、徒歩で九時間)の店を掛け持ちで受け持てる。町や村の頁に、平屋からの時間と使える舟を示す。</li>
