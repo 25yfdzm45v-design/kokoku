@@ -1,0 +1,22 @@
+{
+ "name": "帝國財閥列傳",
+ "short_name": "帝國財閥列傳",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1c1712",
+ "theme_color": "#1c1712",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

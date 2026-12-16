@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="口丹庄屋豪商伝"><meta name="theme-color" content="#b03a27"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
+<meta charset="utf-8">
 <title>口丹庄屋豪商傳 Ver.81</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3977,7 +3978,7 @@ function histEvents(s) {
   for (const h of HIST) if (h.y === s.year && h.s === s.season) { if (h.k === 'ikki') ik.push(h); else applyHist(s, h); }
   if (ik.length) applyIkki(s, ik);
   /* 参勤交代:毎年夏、大名行列の通る宿場町がにぎわう。文久の改革(1862)ののちは三年に一度、維新で終わる */
-  if (s.season === 1 && s.year < 1868 && (s.year < 1862 || s.year % 3 === 1)) {
+  if (s.season === 1 && s.year < 1868 && (s.year < 1863 || (s.year - 1863) % 3 === 0)) {
     const t = turnOf(s);
     for (const loc of SANKIN_TOWNS) for (const [ty, m] of [['kashi', 1.08], ['sake', 1.05], ['umatoi', 1.15]]) if (!s.booms[loc + ':' + ty]) s.booms[loc + ':' + ty] = { until: t, mult: m };
     if (s.stores.some(x => SANKIN_TOWNS.includes(x.loc))) log(s, '参勤交代の大名行列が街道の宿場を通り、宿場町の菓子・酒・馬の商いがにぎわう。', 'ev');
@@ -4434,12 +4435,13 @@ const MONTH_KEY = 'tanba-shoya-monthly';
 const MONTH_N = 10;
 function readMonthly() { try { return JSON.parse(localStorage.getItem(MONTH_KEY) || '[]') || []; } catch (e) { return []; } }
 function writeMonthly(a) { try { localStorage.setItem(MONTH_KEY, JSON.stringify(a)); return true; } catch (e) { return false; } }
-function monthlyTick() {
-  if (!S) return;
+function monthlyTick(st) {
+  const cur = st || S;
+  if (!cur) return;
   const d = new Date(), ym = d.getFullYear() * 100 + d.getMonth() + 1;
   const a = readMonthly();
   if (a.some((x) => x.ym === ym)) return;
-  a.push({ ym, label: `${d.getFullYear()}年${d.getMonth() + 1}月`, meta: metaOf(S) });
+  a.push({ ym, label: `${d.getFullYear()}年${d.getMonth() + 1}月`, meta: metaOf(cur) });
   a.sort((p, q) => p.ym - q.ym);
   writeMonthly(a.slice(-MONTH_N));
 }
@@ -4450,7 +4452,7 @@ function monthlyCards() {
   h += '<div class="slots">';
   for (const x of a) {
     const m = x.meta, c = UI.confirm === 'mon' + x.ym;
-    h += `<div class="slot"><div class="slot-h"><b>${esc(x.label)}</b></div><div class="sum">${esc(m.yago)} ${esc(m.name)} · ${m.ended ? '大往生' : E.eraOf(m.year).text + E.SEASONS[m.season]} · 身代${E.fmtMoney({ year: m.year, season: m.season }, m.assets)} · 暖簾${m.stores}軒</div><div class="acts"><button class="btn sm ghost ${c ? 'armed' : ''}" data-act="monthDel" data-ym="${x.ym}">${c ? '本当に消す' : '消す'}</button></div></div>`;
+    h += `<div class="slot"><div class="slot-h"><b>${esc(x.label)}</b>${m.at?` <small class="faint">${new Date(m.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} に記録</small>`:''}</div><div class="sum">${esc(m.yago)} ${esc(m.name)} · ${m.ended ? '大往生' : E.eraOf(m.year).text + E.SEASONS[m.season]} · 身代${E.fmtMoney({ year: m.year, season: m.season }, m.assets)} · 暖簾${m.stores}軒</div><div class="acts"><button class="btn sm ghost ${c ? 'armed' : ''}" data-act="monthDel" data-ym="${x.ym}">${c ? '本当に消す' : '消す'}</button></div></div>`;
   }
   return h + '</div></div>';
 }
@@ -6171,6 +6173,7 @@ function showStart() {
 
 function start(data) {
   migrateOldSave();
+  try { const s0 = loadSlot(readMeta().active || 1); if (s0) monthlyTick(s0); } catch (e) { /* noop */ }
   if (data && data.S) { S = E.migrate(data.S); SLOT = data.slot || readMeta().active || 1; Object.assign(UI, data.UI || {}); if (!MURA_VIEWS.some(([k]) => k === UI.muraView)) UI.muraView = 'kinkyo'; UI.stack = UI.stack || []; $('#start').hidden = true; renderAll(); return; }
   showStart();
 }
